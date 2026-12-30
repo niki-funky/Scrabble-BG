@@ -1,0 +1,11 @@
+{
+  "standard": 892447,
+  "expanded": 1177451,
+  "rare_only": 18093,
+  "new_conflicts_excluded": 367,
+  "dialect_entries": 2239,
+  "dialect_unique": 2232,
+  "dialect_existing": 1100,
+  "dialect_new": 1132,
+  "dialect_conflicts": 32
+}
