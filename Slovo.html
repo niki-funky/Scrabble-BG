@@ -358,10 +358,53 @@ body.dark .setup select{
  background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:12px 8px!important;
 }
 @media(forced-colors:active){.setup select,body.dark .setup select{appearance:auto;-webkit-appearance:auto;background-image:none!important;padding-right:10px}}
+
+/* Bonus hint at the right of the play button; preserve the centred rack on wide screens. */
+.play-controls{position:relative}
+#hintBtn{grid-area:hint;position:relative}
+#hintBtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.physical.amber{background:radial-gradient(ellipse at 34% 18%,#fff5b9 0%,#f8cb63 23%,#dc971e 55%,#a8660f 82%,#754108 100%)!important;color:#553309!important;text-shadow:0 1px 1px #fff3}
+#hintBtn:disabled{opacity:.52!important;filter:saturate(.35)}
+.hint-count{position:absolute;right:-5px;bottom:-4px;min-width:19px;height:19px;border-radius:12px;padding:0 4px;display:grid;place-items:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);font-size:11px;font-weight:800;text-shadow:none}
+@media(min-width:1320px) and (min-height:580px){
+ .play-controls.hints-enabled #hintBtn{position:absolute;grid-area:play;left:calc(100% + 15px);top:50%;transform:translateY(-50%)}
+ .play-controls.hints-enabled #hintBtn:active:not(:disabled){transform:translateY(calc(-50% + 4px))}
+}
+@media(max-width:1319px),(max-height:579px){
+ .play-controls.hints-enabled{grid-template-columns:57px minmax(0,auto) 57px 57px;grid-template-areas:"pass rack play hint" "tools tools tools tools";column-gap:10px}
+}
+@media(min-width:1200px) and (max-width:1319px) and (min-height:580px){.play-controls.hints-enabled{grid-template-areas:"pass rack play hint";padding-left:48px}}
+@media(max-width:600px){
+ body.in-game .play-controls.hints-enabled{grid-template-columns:40px minmax(0,auto) 40px 40px;column-gap:5px}
+ .play-controls.hints-enabled .rack{width:calc(7 * clamp(20px,6.1vw,36px) + 18px)}
+ .play-controls.hints-enabled .rack-tile{width:clamp(20px,6.1vw,36px);flex-basis:clamp(20px,6.1vw,36px)}
+ #hintBtn svg{width:21px;height:21px}
+ .hint-count{height:16px;min-width:16px;font-size:10px}
+}
+
+/* Original square bonus remains visible at the top-right of a placed tile. */
+body.in-game .cell.tile .val{right:1px;bottom:1px}
+.cell.tile .printed-bonus{
+ position:absolute;top:1px;right:1px;
+ font-size:clamp(5px,1.15cqw,9px);font-weight:850;line-height:1;
+ padding:0;pointer-events:none;
+ color:var(--bonus-color);background:transparent;
+}
+.cell.l2{--bonus-color:#d3e6ee}
+.cell.l3{--bonus-color:#9dc5d8}
+.cell.w2{--bonus-color:#f4dbca}
+.cell.w3{--bonus-color:#dba7a0}
+.cell.center{--bonus-color:#c9dcab}
+body.dark .cell.l2{--bonus-color:#8cbed6}
+body.dark .cell.l3{--bonus-color:#28668e}
+body.dark .cell.w2{--bonus-color:#d6a18a}
+body.dark .cell.w3{--bonus-color:#a04448}
+body.dark .cell.center{--bonus-color:#a7bf91}
+@media(max-width:600px){.cell.tile .printed-bonus{font-size:clamp(4px,1.05cqw,6px);padding:0;top:0}}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="logo" title="Слово">С</span><span class="brand-name">Слово</span></div><div class="head-actions"><button id="themeBtn" class="" title="Тъмен режим" aria-label="Тъмен режим" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></button><button id="rulesBtn" class="" title="Правила" aria-label="Правила" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-1 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></svg></button><button id="menuBtn" class="hidden" title="Меню" aria-label="Меню" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><span class="game-version" title="Версия на играта" aria-label="Версия 1.23">v1.23</span></header>
+<header><div class="brand"><span class="logo" title="Слово">С</span><span class="brand-name">Слово</span></div><div class="head-actions"><button id="themeBtn" class="" title="Тъмен режим" aria-label="Тъмен режим" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></button><button id="rulesBtn" class="" title="Правила" aria-label="Правила" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-1 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></svg></button><button id="menuBtn" class="hidden" title="Меню" aria-label="Меню" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><span class="game-version" title="Версия на играта" aria-label="Версия 1.28">v1.28</span></header>
 <main>
 <section id="setup" class="setup panel">
 <h1>Нова игра</h1><p>Нареждайте български думи, свързвайте буквите и събирайте точки.</p>
@@ -369,10 +412,11 @@ body.dark .setup select{
 <div style="margin-top:20px" class="section-label">Играчи</div><div id="playerFields"></div>
 <label class="checkrow"><input id="privateTurns" type="checkbox"> Пауза при смяна на играча</label>
 <div class="field" style="margin-top:14px"><label for="dictMode">Режим на речника</label><select id="dictMode"><option value="standard">Стандартен</option><option value="expanded">Разширен</option></select><div class="help-text" id="dictModeInfo" aria-live="polite"></div></div>
-<label class="checkrow"><input id="obsceneEnabled" type="checkbox"> Неприлични думи</label>
 <label class="checkrow"><input id="verify" type="checkbox" checked> Проверявай всички думи в речника</label>
-<label class="checkrow"><input id="allowExchange" type="checkbox" checked> Разреши размяна на букви</label>
+<label class="checkrow"><input id="allowHints" type="checkbox"> Разреши подсказки (1 в началото и по 1 на всеки 200 точки)</label>
 <label class="checkrow"><input id="tiltSetup" type="checkbox" checked> Леко наклонена дъска</label>
+<label class="checkrow"><input id="allowExchange" type="checkbox"> Разреши размяна на букви</label>
+<label class="checkrow"><input id="obsceneEnabled" type="checkbox"> Неприлични думи</label>
 <div class="help-text" id="loadText">Зареждане на речника…</div>
 <div class="setup-buttons"><button id="continueBtn" class="hidden">Продължи запазена игра</button><button id="startBtn" class="primary" disabled>Започни игра</button></div>
 </section>
@@ -381,7 +425,7 @@ body.dark .setup select{
 <div class="board-top"><div class="turn" id="turnLabel">Ход</div><div class="counter"><span id="timer" class="timer"></span></div></div>
 <div class="board-stage"><div id="boardFrame" class="board-frame tilted"><div id="board" class="board" aria-label="Игрално поле"></div></div>
 <div class="board-legend"><h2>Бонус полета</h2><div class="legend"><span><b style="background:#d3e6ee"></b>2× буква</span><span><b style="background:#9dc5d8"></b>3× буква</span><span><b style="background:#f4dbca"></b>2× дума</span><span><b style="background:#dba7a0"></b>3× дума</span><span>★ Начало</span></div></div><div class="board-bag"><div class="bag-illustration"><div id="bagCount" class="bag-number"></div></div><div class="bag-caption">Оставащи плочки</div><div id="bagJokers" class="bag-jokers"></div></div></div>
-<div class="rack-wrap"><div class="play-controls"><div class="mini-commands"><button id="undoBtn" class="" title="Прибери буквите" aria-label="Прибери буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12h-2"/></svg></button><button id="shuffleBtn" class="" title="Разбъркай буквите" aria-label="Разбъркай буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c5 0 7-12 12-12h3M17 2l4 4-4 4"/></svg></button><button id="exchangeBtn" class="" title="Размени букви" aria-label="Размени букви" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></button></div><button id="passBtn" class="physical red" title="Пропусни ход" aria-label="Пропусни ход" >→</button><div id="rack" class="rack" aria-label="Твоите букви"></div><button id="playBtn" class="primary physical green" title="Постави дума" aria-label="Постави дума" >✓</button></div><div id="status" class="status" role="status"></div></div>
+<div class="rack-wrap"><div class="play-controls"><div class="mini-commands"><button id="undoBtn" class="" title="Прибери буквите" aria-label="Прибери буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12h-2"/></svg></button><button id="shuffleBtn" class="" title="Разбъркай буквите" aria-label="Разбъркай буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c5 0 7-12 12-12h3M17 2l4 4-4 4"/></svg></button><button id="exchangeBtn" class="" title="Размени букви" aria-label="Размени букви" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></button></div><button id="passBtn" class="physical red" title="Пропусни ход" aria-label="Пропусни ход" >→</button><div id="rack" class="rack" aria-label="Твоите букви"></div><button id="playBtn" class="primary physical green" title="Постави дума" aria-label="Постави дума" >✓</button><button id="hintBtn" type="button" class="physical amber hidden" title="Подсказка" aria-label="Подсказка" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7l-.5 1h-7z"/></svg><span id="hintCount" class="hint-count">0</span></button></div><div id="status" class="status" role="status"></div></div>
 </div>
 <aside class="sidebar">
 <section class="panel score-panel"><h2>Резултат</h2><div id="scores"></div><div id="bagInfo" class="fineprint"></div><button id="finishBtn" class="danger hidden">Приключи играта</button><button id="finalResultsBtn" class="primary hidden">Крайно класиране</button></section>
@@ -394,13 +438,28 @@ body.dark .setup select{
 <dialog id="rulesDialog">
 <h2>Правила на „Слово“</h2>
 <h3>Начало</h3>
-<ul><li>Играят 2–4 души или компютърни играчи. Всеки получава 7 плочки от общата торба (100 букви и 2 жокера). Буквите на всички са видими.</li><li>Първата дума от поне 2 букви минава през ★ (двойна дума). Всеки следващ ход трябва да се свързва с вече поставена буква.</li></ul>
-<h3>Нареждане</h3>
-<ul><li>Постави първата буква. Втората фиксира реда или колоната. След това играта автоматично маркира следващото свободно поле надясно или надолу, прескачайки заетите. За добавяне отпред щракни върху маркираното поле вляво или отгоре, после върху буква от поставката. След поставяне автоматичната посока отново е надясно/надолу.</li><li>Всички нови плочки са на един ред или колона. Не може да нареждаш по диагонал или да сменяш посоката, докато има поне две нови плочки. Пресичащите се думи са допустими.</li><li>Натисни пробна буква на дъската, за да прибереш нея и следващите; при 0 или 1 буква посоката е свободна. „Прибери“ отменя всички пробни плочки. Можеш и да влачиш плочки до допустимото поле.</li><li>„Постави дума“ проверява и потвърждава хода. След него торбата автоматично допълва поставката до 7, ако има плочки. Щракни върху дума в историята, за да видиш мястото ѝ на дъската; второ щракване отменя маркировката.</li></ul>
-<h3>Допустими думи</h3>
-<ul><li>Български думи и граматични форми с 2–15 букви. Не се допускат собствени имена, съкращения, самостоятелни представки/наставки и изписвания с тире или апостроф. Чужда дума е допустима, ако е приета в българския речник.</li><li>Стандартен: основният правописен речник и допълнителни словоформи, без изрично означените като редки, остарели или диалектни (когато няма друга употреба). Разширен: включва и такива форми, както и допълнителни кандидати. Разделянето е автоматично, не е официален турнирен речник; възможни са пропуски и неточности. Режимът се избира при нова игра. Опцията „Неприлични думи“ разрешава подбрания списък с груби, вулгарни и обидни думи и в двата режима. По подразбиране е изключена; думи с обичайно неутрално значение се запазват. Настройката важи и за компютъра и се запазва с играта. „Лични корекции“ добавя или забранява думи, но не отменя изключената опция. Общата проверка на речника може да се изключи; ограничението за неприличните думи остава.</li></ul>
+<ul>
+<li>2–4 играчи (хора или компютър), дъска 15×15, обща торба със 100 букви и 2 жокера. Всеки получава 7 плочки. Буквите на всички са видими.</li>
+<li>Играе се по ред. Първата дума минава през ★; следващите ходове се свързват с вече поставена буква.</li>
+</ul>
+<h3>Нареждане и ход</h3>
+<ul>
+<li>Думите се четат отляво надясно или отгоре надолу. Новите плочки са на един ред или колона, без празнини; старите не се местят.</li>
+<li>Избери буква и поле или влачи плочките. Втората нова буква фиксира посоката; следващите полета се маркират автоматично. За дописване отпред избери маркираното поле вляво или отгоре.</li>
+<li>Щракни върху пробна плочка, за да прибереш нея и следващите. „Прибери“ връща всички; при 0 или 1 нова плочка посоката отново е свободна.</li>
+<li>Зеленият бутон ✓ потвърждава хода и допълва поставката до 7, докато има плочки. Червеният → пропуска хода. Щракване върху дума в историята показва мястото ѝ.</li>
+</ul>
+<h3>Речник</h3>
+<ul>
+<li>Думи и словоформи от 2 до 15 букви. По правило без собствени имена, съкращения, тирета и апострофи. Проверяват се всички нови и удължени думи, включително пресичащите.</li>
+<li>Стандартен: обичайни думи. Разширен: допълнителни, редки, диалектни и остарели форми. Речникът не е официален турнирен.</li>
+<li>„Неприлични думи“ е изключено по подразбиране и важи и за компютъра. „Корекции“ добавя или забранява думи. Общата проверка може да се изключи, но филтърът за неприлични думи остава.</li>
+</ul>
 <h3>Точкуване</h3>
-<ul><li>Събират се точките на всички новообразувани и удължени думи. Сините полета умножават новата буква по 2 или 3; червените умножават цялата дума по 2 или 3. Първо се прилагат бонусите за буква, после за дума. Полетата дават бонус само при първото поставяне на плочка върху тях; множителите за дума се умножават помежду си.</li><li>Използване на точно 7 плочки в един ход носи още 50 точки. Ако накрая имаш по-малко от 7, този бонус не се начислява.</li><li>Жокерът (◇) замества произволна буква, избрана при поставяне, и остава така до края. Самият той е 0 точки, дори върху бонус за буква; бонусът за дума действа.</li></ul>
+<ul>
+<li>Сумират се всички нови и удължени думи. Сините 2×/3× умножават буквата, червените — думата. ★ удвоява първата дума. Бонусите действат само при първо покриване; множителите за дума се умножават. Цветният знак върху плочката показва първоначалното бонус поле, не нов бонус.</li>
+<li>7 нови плочки в един ход носят +50 точки. Жокерът ◇ замества избрана буква до края и винаги струва 0 точки. Бонус за буква не го променя; бонус за дума действа.</li>
+</ul>
 <table class="rules-values"><thead><tr><th>Точки</th><th>Букви × брой</th></tr></thead><tbody>
 <tr><td>0</td><td>◇ ×2</td></tr>
 <tr><td>1</td><td>А ×9, О ×9, Е ×8, И ×8, Т ×5, Н ×4, П ×4, Р ×4, С ×4</td></tr>
@@ -411,14 +470,29 @@ body.dark .setup select{
 <tr><td>8</td><td>Ц ×1, Ш ×1, Ю ×1</td></tr>
 <tr><td>9</td><td>Ф ×1, Щ ×1, Ь ×1</td></tr>
 </tbody></table>
-<h3>Разбъркване, размяна и време</h3>
-<ul><li>„Разбъркай“ само пренарежда твоите плочки без загуба на ход.</li><li>„Размени“ е разрешено само ако е включено при създаването на играта и има поне 7 останали плочки в торбата. Настройката важи и за компютъра. Избери свои плочки, тегли същия брой случайни нови, после старите се връщат. Размяната и „Пропусни“ изразходват хода.</li><li>При включен таймер времето е за текущия играч; ако изтече, ходът се пропуска. Часовникът не начислява продължителни прекъсвания на браузъра или време в скрит раздел.</li></ul>
+<h3>Разбъркване и размяна</h3>
+<ul>
+<li>„Разбъркай“ пренарежда само твоите плочки, без загуба на ход.</li>
+<li>„Размени“ е изключено по подразбиране. При разрешена размяна и поне 7 плочки в торбата избери букви и потвърди: теглиш същия брой нови, връщаш старите и губиш хода. Правилото важи и за компютъра.</li>
+</ul>
+<h3>Време и подсказки</h3>
+<ul>
+<li>При изтичане на таймера ходът се пропуска. Тих сигнал звучи при 10, 3, 2 и 1 секунда; изключва се от менюто. Часовникът изчаква при скрит раздел, продължителен блокаж на браузъра, пауза между играчите и търсене на подсказка.</li>
+<li>Подсказките са изключени по подразбиране. Ако са разрешени, всеки човек има 1 в началото и още 1 при 200, 400, 600 и т.н. точки. Натрупват се.</li>
+<li>Жълтият бутон показва наличните подсказки и изиграва най-резултатния валиден ход с текущите букви. Ходът приключва. Търсенето няма фиксиран лимит; ако няма ход или е прекъснато, подсказката не се губи.</li>
+</ul>
 <h3>Край на играта</h3>
-<ul><li>При празна торба и играч без останали плочки играта приключва. От резултатите на останалите се вади сборът на неизползваните им букви. Играчът, изчерпал плочките си, получава същата сума като бонус.</li><li>Ако торбата е празна и няма възможни ходове, натиснете „Приключи играта“. Всеки губи стойността на своите оставащи плочки; няма получател на бонуса.</li><li>Победител е играчът с най-много крайни точки. При равенство участниците делят мястото си; резултатите се показват на почетна стълбичка.</li></ul>
+<ul>
+<li>При празна торба и играч без плочки играта приключва. Останалите губят стойността на своите плочки; завършилият получава същата сума като бонус.</li>
+<li>При празна торба и липса на възможни ходове натиснете „Приключи играта“ по общо съгласие. Всеки губи стойността на своите останали плочки, без бонус.</li>
+<li>Печели най-високият краен резултат. При равенство мястото е поделено.</li>
+</ul>
+<h3>Запазване</h3>
+<ul><li>Завършените ходове, избраните настройки и броят на подсказките се запазват автоматично в същия браузър. Играта работи офлайн.</li></ul>
 <div class="buttons"><button onclick="this.closest('dialog').close()" class="primary">Разбрах</button></div>
 </dialog>
 <dialog id="blankDialog"><h2>Избери буква за жокера</h2><div id="alphabet" class="alphabet"></div><div class="buttons"><button onclick="this.closest('dialog').close()">Отказ</button></div></dialog>
-<dialog id="menuDialog"><h2>Меню</h2><p>Играта се запазва автоматично на този браузър, ако той позволява локално съхранение.</p><label class="checkrow"><input id="tiltMenu" type="checkbox" checked> Леко наклонена дъска</label><div class="buttons"><button id="backSetup">Начален екран</button><button onclick="this.closest('dialog').close()" class="primary">Продължи</button></div></dialog>
+<dialog id="menuDialog"><h2>Меню</h2><p>Играта се запазва автоматично на този браузър, ако той позволява локално съхранение.</p><label class="checkrow"><input id="tiltMenu" type="checkbox" checked> Леко наклонена дъска</label><label class="checkrow"><input id="timerSoundMenu" type="checkbox" checked> Тих звук при изтичащо време</label><div class="buttons"><button id="backSetup">Начален екран</button><button onclick="this.closest('dialog').close()" class="primary">Продължи</button></div></dialog>
 <dialog id="dictDialog"><h2>Лични корекции</h2><p>Въведи по една дума на ред. Промените остават на този браузър и не променят оригиналния речник.</p><div class="field"><label>Допълнително разрешени думи</label><textarea id="addWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="field" style="margin-top:12px"><label>Забранени думи</label><textarea id="banWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="buttons"><button onclick="this.closest('dialog').close()">Отказ</button><button id="saveDict" class="primary">Запази</button></div></dialog>
 <dialog id="endDialog"><h2>Крайно класиране</h2><p id="finalWinner"></p><div id="finalScores" class="podium" aria-label="Почетна стълбичка"></div><div class="podium-base"></div><div class="buttons"><button id="newGame" class="primary">Нова игра</button><button onclick="this.closest('dialog').close()">Затвори</button></div></dialog>
 <script id="lexicon" type="text/plain">1ааа
@@ -1180049,6 +1180123,7 @@ function norm(w){return w.trim().normalize('NFC').toLowerCase().replace(/\u0301/
 function validFormat(w){return /^[а-я]{2,15}$/.test(w)}
 const MODE_NAMES={standard:'Стандартен',expanded:'Разширен'};
 let allLex=[],modeFlags=null,activeMode=null,activeObscene=false,modeCounts={standard:0,expanded:0},obsceneWords=[],obsceneSet=new Set();
+let hintRun=null;
 let manualTarget=-1,highlightedMove=-1,highlightedCells=new Set(),historyState=null,historyLength=-1,scoreSignature='',timerLast=0,timerMs=0;
 const cellSignatures=Array(N*N).fill(null);
 const formatCount=n=>new Intl.NumberFormat('bg-BG').format(n);
@@ -1180123,7 +1180198,7 @@ function showFinalResults(){if(!state?.finished)return;const final=(state.final|
  const step=document.createElement('div');step.className='podium-step';step.textContent=p.rank;item.append(person,name,score,deduct,step);$('finalScores').append(item)}
  if(!$('endDialog').open)$('endDialog').showModal()
 }
-function endGame(finisher=null){if(!state||state.finished)return;epoch++;disposeBotWorker();state.finished=true;privacy=false;$('privacy').classList.add('hidden');
+function endGame(finisher=null){if(!state||state.finished)return;epoch++;hintRun=null;disposeBotWorker();state.finished=true;privacy=false;$('privacy').classList.add('hidden');
  const remaining=state.players.map((p,i)=>i===finisher?0:p.rack.reduce((s,t)=>s+t.v,0));
  const transfer=finisher!==null?remaining.reduce((a,b)=>a+b,0):0;
  state.final=state.players.map((p,i)=>{const before=p.score;const deduction=remaining[i];const bonus=i===finisher?transfer:0;p.score=p.score-deduction+bonus;return {name:p.name,bot:p.bot,before,deduction,bonus,score:p.score}});
@@ -1180132,7 +1180207,15 @@ function endGame(finisher=null){if(!state||state.finished)return;epoch++;dispose
 function advance(scored=false,finished=false){state.stalls=scored?0:state.stalls+1;const old=state.turn;clearSelection();notice('');if(finished){endGame(old);return}state.turn=(state.turn+1)%state.players.length;state.remaining=state.seconds;startTurn();}
 function commit(placements){const result=evaluate(placements,state.verify);if(result.error){notice(result.error,true);return false}const p=player(),used=new Set([...placements.values()].map(t=>t.id));for(const[i,t]of placements)state.board[i]=t;p.rack=p.rack.filter(t=>!used.has(t.id));p.score+=result.score;history(result.words.join(' · '),result.score,result.words,result.lines);fill(p);advance(result.score>0,!p.rack.length&&!state.bag.length);return true;}
 function pass(reason='Пропуснат ход'){history(reason);advance(false);}
-function canAct(){return state&&!state.finished&&!privacy&&!player().bot&&!$('game').classList.contains('hidden')}
+function canAct(){return state&&!state.finished&&!privacy&&!hintRun&&!player().bot&&!$('game').classList.contains('hidden')}
+function hintAvailable(p=player()){return state?.allowHints===true&&!p.bot?Math.max(0,1+Math.floor(Math.max(0,p.score)/200)-(p.hintsUsed||0)):0}
+function updateHintButton(){
+ const enabled=state.allowHints===true, count=hintAvailable(), b=$('hintBtn');
+ b.classList.toggle('hidden',!enabled);b.closest('.play-controls').classList.toggle('hints-enabled',enabled);
+ $('hintCount').textContent=count;b.disabled=!canAct()||exchangeMode||count===0;
+ const next=(Math.floor(Math.max(0,player().score)/200)+1)*200;
+ buttonLabel('hintBtn',hintRun?'Търсене на най-резултатния ход…':count?'Подсказка: '+count+' налични. Изиграй най-добрия ход.':'Няма подсказки. Следваща при '+next+' точки.');
+}
 function moveDirection(){if(pending.size<2)return 0;const [first,second]=pending.keys(),[r1,c1]=rc(first),[r2,c2]=rc(second);return r1===r2?1:c1===c2?N:0}
 function edgeCell(d,side){if(!pending.size||!d)return -1;const line=lineAt(pending.keys().next().value,d,pending);return step(side<0?line[0]:line.at(-1),d,side)}
 function nextCell(){return edgeCell(moveDirection(),1)}
@@ -1180169,7 +1180252,16 @@ function renderBoard(){
   if(cellSignatures[i]===key)continue;
   cellSignatures[i]=key;
   const cls='cell '+B[i];delete el.dataset.direction;
-  if(t){el.className=cls+' tile'+(isPending?' pending':'');tileContent(el,t);el.title=(t.as||t.c).toUpperCase()+' · '+t.v+' т.'}
+  if(t){
+   el.className=cls+' tile'+(isPending?' pending':'');tileContent(el,t);el.title=(t.as||t.c).toUpperCase()+' · '+t.v+' т.';
+   const bonus=B[i];
+   if(bonus){
+    const tag=document.createElement('span');tag.className='printed-bonus';
+    tag.textContent=bonus.endsWith('3')?'3×':'2×';tag.setAttribute('aria-hidden','true');el.append(tag);
+    const label=({l2:'Двойна буква',l3:'Тройна буква',w2:'Двойна дума',w3:'Тройна дума',center:'Начало — двойна дума'})[bonus];
+    el.title+=' · '+label+(isPending?'':' (вече използван бонус)');
+   }
+  }
   else{
    el.className=cls;el.textContent=({l2:'2×',l3:'3×',w2:'2×',w3:'3×',center:'★'})[B[i]]||'';
    el.title=({l2:'Двойна буква',l3:'Тройна буква',w2:'Двойна дума',w3:'Тройна дума',center:'Начало'})[B[i]]||'';
@@ -1180181,7 +1180273,7 @@ function renderBoard(){
 function renderRack(){const rack=$('rack');rack.replaceChildren();if(!state||privacy||state.finished||player().bot){rack.textContent=!state.finished&&player()?.bot?'Компютърът обмисля хода си…':'';return}const used=new Set([...pending.values()].map(t=>t.id));for(const t of player().rack){const el=document.createElement('button');el.type='button';el.className='rack-tile'+(used.has(t.id)?' used':'')+(selected===t.id?' selected':'')+(exchangeIds.has(t.id)?' exchange':'');tileContent(el,t);el.draggable=!exchangeMode;el.setAttribute('aria-label','Буква '+(t.c==='?'?'жокер':t.c.toUpperCase())+', '+t.v+' точки');el.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));selected=t.id};el.onclick=()=>{if(!canAct())return;if(exchangeMode){exchangeIds.has(t.id)?exchangeIds.delete(t.id):exchangeIds.add(t.id)}else if(moveDirection()){const i=(manualTarget===prevCell()||manualTarget===nextCell())&&manualTarget!==-1?manualTarget:nextCell();if(i===-1)notice('Достигна края. Избери поле преди думата или потвърди хода.',true);else place(i,t.id);return}else selected=selected===t.id?null:t.id;renderRack();updateButtons()};rack.append(el)}}
 function buttonLabel(id,label){const b=$(id);b.title=label;b.setAttribute('aria-label',label)}
 function exchangeAllowed(){return !!state&&state.allowExchange!==false}
-function updateButtons(){const active=canAct();$('playBtn').disabled=!active||(!pending.size&&!exchangeMode)||(exchangeMode&&!exchangeIds.size);buttonLabel('playBtn',exchangeMode?'Потвърди размяна':'Постави дума');$('undoBtn').disabled=!active||(!pending.size&&!exchangeMode);$('shuffleBtn').disabled=!active||exchangeMode;$('exchangeBtn').disabled=!active||!exchangeAllowed()||state.bag.length<7||!!pending.size;buttonLabel('exchangeBtn',!exchangeAllowed()?'Размяната на букви е изключена за тази игра.':state.bag.length<7?'За размяна са необходими поне 7 плочки в торбата.':exchangeMode?'Отказ от размяна':'Размени букви (губиш хода)');$('exchangeBtn').innerHTML=exchangeMode?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg>';$('passBtn').disabled=!active||exchangeMode;}
+function updateButtons(){const active=canAct();$('playBtn').disabled=!active||(!pending.size&&!exchangeMode)||(exchangeMode&&!exchangeIds.size);buttonLabel('playBtn',exchangeMode?'Потвърди размяна':'Постави дума');$('undoBtn').disabled=!active||(!pending.size&&!exchangeMode);$('shuffleBtn').disabled=!active||exchangeMode;$('exchangeBtn').disabled=!active||!exchangeAllowed()||state.bag.length<7||!!pending.size;buttonLabel('exchangeBtn',!exchangeAllowed()?'Размяната на букви е изключена за тази игра.':state.bag.length<7?'За размяна са необходими поне 7 плочки в торбата.':exchangeMode?'Отказ от размяна':'Размени букви (губиш хода)');$('exchangeBtn').innerHTML=exchangeMode?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg>';$('passBtn').disabled=!active||exchangeMode;updateHintButton();}
 function renderScores(){
  const used=new Set([...pending.values()].map(t=>t.id));
  const signature=JSON.stringify([state.turn,state.finished,state.players.map(p=>[p.name,p.bot,p.score,p.rack.map(t=>[t.id,t.c])]),[...used]]);
@@ -1180260,6 +1180352,33 @@ function render(){
   if(moveDirection()&&nextCell()!==-1)$('status').textContent+=' · '+(moveDirection()===1?'→':'↓')+' Следваща буква';
  }
 }
+// A brief, low-volume notification generated locally, without loading sound files.
+let timerSoundEnabled=storageGet('slovo.sound.v1')?.enabled!==false,timerAudio=null;
+function unlockTimerAudio(){
+ if(!timerSoundEnabled||!(state?.seconds||Number($('seconds').value)))return;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+  if(!timerAudio||timerAudio.state==='closed')timerAudio=new Audio();
+  if(timerAudio.state==='suspended')timerAudio.resume().catch(()=>{});
+ }catch(_){}
+}
+function playTimerCue(n){
+ if(!timerSoundEnabled||!timerAudio||timerAudio.state!=='running'||document.hidden||hintRun||privacy||!state||state.finished||player().bot)return;
+ if(n!==10&&n!==3&&n!==2&&n!==1)return;
+ try{
+  const now=timerAudio.currentTime,osc=timerAudio.createOscillator(),gain=timerAudio.createGain();
+  osc.type='sine';osc.frequency.value=n===10?523:660;
+  gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.13);
+  osc.connect(gain);gain.connect(timerAudio.destination);osc.onended=()=>{osc.disconnect();gain.disconnect()};osc.start(now);osc.stop(now+.14);
+ }catch(_){}
+}
+$('timerSoundMenu').checked=timerSoundEnabled;
+$('timerSoundMenu').onchange=()=>{
+ timerSoundEnabled=$('timerSoundMenu').checked;storageSet('slovo.sound.v1',{enabled:timerSoundEnabled});
+ if(timerSoundEnabled)unlockTimerAudio();
+};
+// Browser audio policies require a real user gesture before the timer can sound.
+document.addEventListener('click',unlockTimerAudio,true);
 function renderTimer(){let t=$('timer');if(state.finished){t.textContent='';t.classList.remove('urgent');return}if(!state.seconds){t.textContent='';t.classList.remove('urgent');return}const n=state.remaining??state.seconds;t.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');t.classList.toggle('urgent',n<=10)}
 function startTimer(){
  clearInterval(timerHandle);
@@ -1180269,29 +1180388,29 @@ function startTimer(){
  timerHandle=setInterval(()=>{
   if(token!==epoch||privacy||state.finished||$('game').classList.contains('hidden'))return;
   const now=performance.now(),delta=now-timerLast;timerLast=now;
-  if(document.hidden)return;
+  if(document.hidden||hintRun)return;
   // A long event-loop stall is not playable time (e.g. native gesture or system freeze).
   if(delta<=850)timerMs=Math.max(0,timerMs-delta);
   const remaining=Math.ceil(timerMs/1000);
-  if(remaining!==state.remaining){state.remaining=remaining;renderTimer()}
+  if(remaining!==state.remaining){state.remaining=remaining;renderTimer();playTimerCue(remaining)}
   if(timerMs<=0){clearInterval(timerHandle);if($('blankDialog').open)$('blankDialog').close();pass('Времето изтече')}
  },200);
 }
 document.addEventListener('visibilitychange',()=>{timerLast=performance.now()});
-function startTurn(first=false){epoch++;if(botJob)disposeBotWorker();clearInterval(timerHandle);privacy=state.privateTurns&&!player().bot&&state.players.filter(p=>!p.bot).length>1;$('privacy').classList.toggle('hidden',!privacy);if(privacy)$('privacyTitle').textContent=player().name;save();render();startTimer();if(player().bot&&!state.finished){const token=epoch;window.setTimeout(()=>botMove(token),180)}}
+function startTurn(first=false){epoch++;hintRun=null;if(botJob)disposeBotWorker();clearInterval(timerHandle);privacy=state.privateTurns&&!player().bot&&state.players.filter(p=>!p.bot).length>1;$('privacy').classList.toggle('hidden',!privacy);if(privacy)$('privacyTitle').textContent=player().name;save();render();startTimer();if(player().bot&&!state.finished){const token=epoch;window.setTimeout(()=>botMove(token),180)}}
 function showGame(){highlightedMove=-1;highlightedCells.clear();historyState=null;scoreSignature='';document.body.classList.add('in-game');window.scrollTo(0,0); $('setup').classList.add('hidden');$('game').classList.remove('hidden');$('menuBtn').classList.remove('hidden');}
-function showMenu(){document.body.classList.remove('in-game');epoch++;disposeBotWorker();clearInterval(timerHandle);privacy=false;$('privacy').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.remove('hidden');$('menuBtn').classList.add('hidden');updateContinue()}
+function showMenu(){document.body.classList.remove('in-game');epoch++;hintRun=null;disposeBotWorker();clearInterval(timerHandle);privacy=false;$('privacy').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.remove('hidden');$('menuBtn').classList.add('hidden');updateContinue()}
 function setupPlayers(){const prev=[...$('playerFields').querySelectorAll('input')].map(e=>e.value),types=[...$('playerFields').querySelectorAll('select')].map(e=>e.value);$('playerFields').replaceChildren();for(let i=0;i<+$('numPlayers').value;i++){const row=document.createElement('div');row.className='player-config';const inp=document.createElement('input');inp.value=prev[i]||'Играч '+(i+1);inp.maxLength=25;inp.setAttribute('aria-label','Име на играч '+(i+1));const sel=document.createElement('select');sel.innerHTML='<option value="human">Човек</option><option value="bot">Компютър</option>';sel.value=types[i]||'human';sel.onchange=()=>{if(inp.value==='Играч '+(i+1)||inp.value==='Компютър '+(i+1))inp.value=(sel.value==='bot'?'Компютър ':'Играч ')+(i+1)};row.append(inp,sel);$('playerFields').append(row)}}
-function newState(){if(storageGet(SAVE)&&!confirm('Да започне нова игра? Текущата запазена игра ще бъде заменена.'))return;serial=0;const dictionaryMode=$('dictMode').value,obsceneEnabled=$('obsceneEnabled').checked;activateDictionary(dictionaryMode,obsceneEnabled);storageSet(MODE_PREF,dictionaryMode);state={version:2,dictionaryMode,obsceneEnabled,board:Array(N*N).fill(null),bag:bag(),players:[...$('playerFields').children].map((row,i)=>({name:row.children[0].value.trim()||'Играч '+(i+1),bot:row.children[1].value==='bot',score:0,rack:[]})),turn:0,seconds:+$('seconds').value,remaining:+$('seconds').value,verify:$('verify').checked,allowExchange:$('allowExchange').checked,privateTurns:$('privateTurns').checked,stalls:0,history:[],finished:false};if(state.players.every(p=>p.bot)){state.players[0].bot=false;state.players[0].name='Играч 1'}for(const p of state.players)fill(p);clearSelection();notice('');showGame();startTurn(true)}
+function newState(){if(storageGet(SAVE)&&!confirm('Да започне нова игра? Текущата запазена игра ще бъде заменена.'))return;serial=0;const dictionaryMode=$('dictMode').value,obsceneEnabled=$('obsceneEnabled').checked;activateDictionary(dictionaryMode,obsceneEnabled);storageSet(MODE_PREF,dictionaryMode);state={version:2,dictionaryMode,obsceneEnabled,board:Array(N*N).fill(null),bag:bag(),players:[...$('playerFields').children].map((row,i)=>({name:row.children[0].value.trim()||'Играч '+(i+1),bot:row.children[1].value==='bot',score:0,hintsUsed:0,rack:[]})),turn:0,seconds:+$('seconds').value,remaining:+$('seconds').value,verify:$('verify').checked,allowExchange:$('allowExchange').checked,allowHints:$('allowHints').checked,privateTurns:$('privateTurns').checked,stalls:0,history:[],finished:false};if(state.players.every(p=>p.bot)){state.players[0].bot=false;state.players[0].name='Играч 1'}for(const p of state.players)fill(p);clearSelection();notice('');showGame();startTurn(true)}
 function updateContinue(){const saved=storageGet(SAVE);$('continueBtn').disabled=!loaded;$('continueBtn').classList.toggle('hidden',!(saved&&saved.version===2&&Object.hasOwn(MODE_NAMES,saved.dictionaryMode)&&!saved.finished))}
-function resume(){const saved=storageGet(SAVE);if(!saved||saved.version!==2||!Object.hasOwn(MODE_NAMES,saved.dictionaryMode)||saved.finished)return;state=saved;state.obsceneEnabled=state.obsceneEnabled===true;activateDictionary(state.dictionaryMode,state.obsceneEnabled);serial=Math.max(0,...state.bag.map(t=>t.id),...state.board.filter(Boolean).map(t=>t.id),...state.players.flatMap(p=>p.rack.map(t=>t.id)));clearSelection();notice('');showGame();startTurn(true)}
+function resume(){const saved=storageGet(SAVE);if(!saved||saved.version!==2||!Object.hasOwn(MODE_NAMES,saved.dictionaryMode)||saved.finished)return;state=saved;state.obsceneEnabled=state.obsceneEnabled===true;state.allowHints=state.allowHints===true;for(const p of state.players)p.hintsUsed=Number.isSafeInteger(p.hintsUsed)&&p.hintsUsed>=0?p.hintsUsed:0;activateDictionary(state.dictionaryMode,state.obsceneEnabled);serial=Math.max(0,...state.bag.map(t=>t.id),...state.board.filter(Boolean).map(t=>t.id),...state.players.flatMap(p=>p.rack.map(t=>t.id)));clearSelection();notice('');showGame();startTurn(true)}
 function doExchange(){if(!exchangeAllowed())return;const p=player();if(!exchangeIds.size)return;if(state.bag.length<7){notice('За размяна в торбата трябва да има поне 7 плочки.',true);return}const old=p.rack.filter(t=>exchangeIds.has(t.id));p.rack=p.rack.filter(t=>!exchangeIds.has(t.id));fill(p);state.bag.push(...old);shuffle(state.bag);history('Размяна на '+old.length+(old.length===1?' буква':' букви'));advance(false)}
 function lowerBound(a,s,lo=0,hi=a.length){while(lo<hi){const m=(lo+hi)>>>1;if(a[m]<s)lo=m+1;else hi=m}return lo}
 function botStarts(){const occupied=state.board.some(Boolean),starts=[];for(const d of [1,N])for(let i=0;i<N*N;i++){const prev=step(i,d,-1);if(prev!==-1&&state.board[prev])continue;let pos=i,empties=0,dist=0,can=false,rank=100;while(pos!==-1&&empties<=RACK){if(!state.board[pos])empties++;if(empties>RACK)break;const contact=occupied?(!!state.board[pos]||[step(pos,d===1?N:1),step(pos,d===1?N:1,-1)].some(j=>j!==-1&&state.board[j])):(pos===MID*N+MID);if(contact){can=true;rank=Math.min(rank,dist);break}dist++;pos=step(pos,d)}if(can)starts.push({i,d,rank})}return starts.sort((a,b)=>a.rank-b.rank)}
-function* searchBot(rack){
- const starts=botStarts(), extra=[...allowed].filter(w=>optionAllows(w)&&!baseWordOK(w)&&!banned.has(w)).sort();let best=null,nodes=0,checks=0;const start=performance.now(),deadline=start+1600,limit=90000;let sliceEnd=start+10;
- const placeMap=new Map(),used=new Set();
- function crossOK(pos,d,c){const other=d===1?N:1;let left='',right='',j=step(pos,other,-1);while(j!==-1&&state.board[j]){left=letter(state.board[j])+left;j=step(j,other,-1)}j=step(pos,other);while(j!==-1&&state.board[j]){right+=letter(state.board[j]);j=step(j,other)}return (!left&&!right)||wordOK(left+c+right)}
+function* searchBot(rack,exact=false){
+ const starts=botStarts(), extra=[...allowed].filter(w=>optionAllows(w)&&!baseWordOK(w)&&!banned.has(w)).sort();let best=null,nodes=0,checks=0;const start=performance.now(),deadline=exact?Infinity:start+1600,limit=exact?Infinity:90000;let sliceEnd=start+10;
+ const placeMap=new Map(),used=new Set(),crossCache=new Map();
+ function crossOK(pos,d,c){const key=(d===1?'H':'V')+pos+c;if(crossCache.has(key))return crossCache.get(key);const other=d===1?N:1;let left='',right='',j=step(pos,other,-1);while(j!==-1&&state.board[j]){left=letter(state.board[j])+left;j=step(j,other,-1)}j=step(pos,other);while(j!==-1&&state.board[j]){right+=letter(state.board[j]);j=step(j,other)}const ok=(!left&&!right)||wordOK(left+c+right);crossCache.set(key,ok);return ok}
  function range(prefix,lo,hi,elo,ehi){const l=lowerBound(lex,prefix,lo,hi),h=lowerBound(lex,prefix+'\uffff',l,hi),el=lowerBound(extra,prefix,elo,ehi),eh=lowerBound(extra,prefix+'\uffff',el,ehi);return (l<h||el<eh)?[l,h,el,eh]:null}
  function* dfs(pos,d,prefix,lo,hi,elo,ehi){if(++nodes%160===0||performance.now()>=sliceEnd){yield 0;sliceEnd=performance.now()+10}if(nodes>limit||performance.now()>deadline)return;if(prefix.length>=2&&placeMap.size&&(pos===-1||!state.board[pos])&&wordOK(prefix)){
   const r=evaluate(placeMap,true);checks++;if(!r.error&&(!best||r.score>best.score))best={score:r.score,placements:new Map(placeMap)};
@@ -1180327,7 +1180446,7 @@ function createBotWorker(){
     if(m.type!=='search')return;
     try{
       state={board:m.board};allowed=new Set(m.allowed);banned=new Set(m.banned);
-      const gen=searchBot(m.rack);let result=gen.next();while(!result.done)result=gen.next();
+      const gen=searchBot(m.rack,m.exact===true);let result=gen.next();while(!result.done)result=gen.next();
       self.postMessage({token:m.token,best:result.value});
     }catch(error){self.postMessage({token:m.token,error:String(error)})}
     finally{state=null;allowed.clear();banned.clear()}
@@ -1180336,7 +1180455,7 @@ function createBotWorker(){
  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
  try{return new Worker(url,{name:'Slovo computer'})}finally{URL.revokeObjectURL(url)}
 }
-function requestBotSearch(token,rack){
+function requestBotSearch(token,rack,exact=false){
  if(botWorkerDisabled)return Promise.reject(new Error('Web Worker не е достъпен'));
  const workerKey=activeMode+"|"+(activeObscene?1:0);
  if(botWorker&&botWorkerMode!==workerKey)disposeBotWorker();
@@ -1180356,17 +1180475,17 @@ function requestBotSearch(token,rack){
  return new Promise((resolve,reject)=>{
   const w=botWorker;
   const job={token,resolve,reject,timeout:null};botJob=job;
-  job.timeout=setTimeout(()=>{if(botJob===job)disposeBotWorker('Web Worker не отговори')},12000);
-  try{w.postMessage({type:'search',token,board:state.board,rack,allowed:[...allowed],banned:[...banned]})}
+  if(!exact)job.timeout=setTimeout(()=>{if(botJob===job)disposeBotWorker('Web Worker не отговори')},12000);
+  try{w.postMessage({type:'search',token,board:state.board,rack,exact,allowed:[...allowed],banned:[...banned]})}
   catch(error){disposeBotWorker(String(error))}
  });
 }
 function botCurrent(token){return token===epoch&&state&&!state.finished&&player().bot&&!$('game').classList.contains('hidden')}
-async function searchBotFallback(token,rack){
- const gen=searchBot(rack);let result=gen.next();
+async function searchBotFallback(token,rack,exact=false,current=()=>botCurrent(token)){
+ const gen=searchBot(rack,exact);let result=gen.next();
  while(!result.done){
   await new Promise(resolve=>setTimeout(resolve,0));
-  if(!botCurrent(token)){gen.return();return null}
+  if(!current()){gen.return();return null}
   result=gen.next();
  }
  return result.value;
@@ -1180388,6 +1180507,34 @@ async function botMove(token){
  if(exchangeAllowed()&&state.bag.length>=7){const p=player(),n=Math.min(state.bag.length,Math.max(1,Math.min(3,p.rack.length)));exchangeIds=new Set(p.rack.slice(0,n).map(t=>t.id));doExchange()}
  else pass('Пропуснат ход');
 }
+async function useHint(){
+ if(!canAct()||exchangeMode||!hintAvailable())return;
+ const run={token:epoch,player:player(),revision:dictRevision};hintRun=run;
+ const current=()=>hintRun===run&&run.token===epoch&&state&&!state.finished&&player()===run.player;
+ updateButtons();notice('Търсене на най-резултатния ход…');
+ const rack=run.player.rack.slice();let best=null;
+ try{
+  // Yield first so the button and message paint before dictionary transfer.
+  await new Promise(resolve=>setTimeout(resolve,0));
+  if(!current())return;
+  try{best=await requestBotSearch(run.token,rack,true)}
+  catch(error){
+   if(!current())return;
+   if(!botWorkerDisabled){botWorkerDisabled=true;disposeBotWorker();console.warn('Слово: резервно търсене без Web Worker.',error)}
+   best=await searchBotFallback(run.token,rack,true,current);
+  }
+  if(!current())return;
+  if(run.revision!==dictRevision){notice('Речникът е променен. Опитай подсказката отново.',true);return}
+  if(!best){notice('Няма допустим ход. Подсказката е запазена.');return}
+  const result=evaluate(best.placements,true);
+  if(result.error||result.score!==best.score){notice('Ходът не е валиден. Подсказката е запазена.',true);return}
+  // Only a successful committed move spends a hint. Pending tiles remain in the rack until commit.
+  const p=run.player,previous=p.hintsUsed||0;p.hintsUsed=previous+1;
+  if(!commit(best.placements)){p.hintsUsed=previous;save();notice('Подсказката е запазена.',true)}
+ }catch(error){if(current())notice('Търсенето не завърши. Подсказката е запазена.',true)}
+ finally{if(hintRun===run){hintRun=null;updateButtons()}}
+}
+$('hintBtn').onclick=()=>{void useHint()};
 $('revealBtn').onclick=()=>{privacy=false;$('privacy').classList.add('hidden');render();startTimer()};
 $('playBtn').onclick=e=>{if(canAct()&&e.detail<=1){if(exchangeMode)doExchange();else commit(pending)}};
 $('undoBtn').onclick=()=>{if(canAct()){clearSelection();notice('');render()}};
