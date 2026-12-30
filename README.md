@@ -5,6 +5,7 @@
 A lightweight, fully offline Scrabble-style game in Bulgarian.
 Runs directly in your web browser without installation, internet
 connection or external dependencies.
+It can be played on mobile browser also.
 
 ## Features
 
