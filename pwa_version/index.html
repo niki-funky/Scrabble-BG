@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#1d6a53"><link rel="apple-touch-icon" href="./icon-192.png"><title>Слово — игра с думи</title>
+<style>
+:root{--ink:#172e29;--muted:#66756f;--bg:#f4f3ec;--panel:#fffefa;--line:#dedfd5;--green:#1d6a53;--green-dark:#144b3c;--tile:#f5e3b4;--shadow:0 12px 30px #213e2810}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:9px 14px;font-weight:650}button:hover:not(:disabled):not(.cell){border-color:var(--green);background:#e8f0e9}button:disabled{opacity:.42;cursor:not-allowed}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover:not(:disabled){background:var(--green-dark)}button.danger{color:#aa4035}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #85bfa3;outline-offset:2px}
+header{height:62px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 3vw;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-.7px}.logo{display:grid;place-items:center;width:34px;height:34px;color:#fff;background:var(--green);border-radius:8px;font-size:20px;box-shadow:2px 3px 0 #b5cbb7}.head-actions{display:flex;gap:7px}.head-actions button{font-size:13px;padding:7px 10px}.hidden{display:none!important}
+main{max-width:1260px;margin:auto;padding:20px 20px 26px}.setup{max-width:720px;margin:12px auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}.setup h1{font-size:31px;letter-spacing:-1px;margin:0 0 6px}.setup p{color:var(--muted);margin:0 0 20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;min-width:0}.field label,.section-label{font-size:13px;font-weight:700;color:var(--muted)}input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:white;padding:10px;color:var(--ink)}.player-config{display:grid;grid-template-columns:1fr 124px;gap:8px;margin:9px 0}.player-config input{font-weight:600}.setup-buttons{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}.checkrow{display:flex;align-items:center;gap:9px;margin:14px 0}.checkrow input{width:auto;accent-color:var(--green)}.help-text{color:var(--muted);font-size:12px}.game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.play-area{min-width:0}.board-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}.board-top .turn{font-weight:750;font-size:19px;letter-spacing:-.3px}.counter{font-size:13px;color:var(--muted);white-space:nowrap}.board-frame{padding:9px;background:#d9e3d6;border:1px solid #cad7c7;border-radius:12px;max-width:calc(100vh - 300px);min-width:min(100%,280px);margin:0 auto;box-shadow:var(--shadow)}.board{width:100%;aspect-ratio:1;container-type:inline-size;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr));gap:2px}.cell{display:grid;place-items:center;position:relative;min-width:0;min-height:0;border-radius:3px;background:#f8faf2;color:#38594c;border:none;padding:0;font-size:clamp(7px,1vw,11px);font-weight:750;line-height:1;text-align:center;user-select:none;touch-action:manipulation}.cell:hover{outline:2px solid #386b54;outline-offset:-2px;z-index:1}.cell.l2{background:#d3e6ee;color:#32637a}.cell.l3{background:#9dc5d8;color:#164763}.cell.w2{background:#f4dbca;color:#944a32}.cell.w3{background:#dba7a0;color:#752a29}.cell.center{background:#c9dcab;color:#375d30}.cell.tile,.rack-tile{background:var(--tile);border:1px solid #d5bd85;box-shadow:inset 0 -3px 0 #d9bf85;color:#372e20;font-size:clamp(11px,2.1vw,25px);font-weight:800;position:relative;display:grid;place-items:center;line-height:1}.cell.tile{font-size:clamp(10px,4.2cqw,22px)}.cell.tile .val{font-size:clamp(6px,1.3cqw,9px);right:2px;bottom:1px}.cell.pending{background:#fff0c8;border:2px solid #1d6a53;box-shadow:inset 0 -2px 0 #d9bf85}.tile .val,.rack-tile .val{position:absolute;right:3px;bottom:2px;font-size:clamp(6px,.75vw,10px);font-weight:650}.tile.blank,.rack-tile.blank{color:#8e744d}.rack-wrap{max-width:610px;margin:12px auto 0}.rack{display:flex;justify-content:center;gap:6px;min-height:55px;flex-wrap:nowrap;position:relative}.rack-tile{width:clamp(34px,6vw,51px);height:clamp(38px,6vw,55px);border-radius:7px;flex:0 1 51px;padding:0;touch-action:manipulation}.rack-tile.selected{transform:translateY(-4px);outline:3px solid var(--green);outline-offset:1px}.rack-tile.exchange{outline:3px solid #bd753c;outline-offset:1px}.rack-tile.used{visibility:hidden}.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin:6px 0 0}.legend b{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:3px;vertical-align:-1px}.actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:11px}.actions button{font-size:13px;padding:8px 11px}.status{min-height:25px;text-align:center;font-size:13px;font-weight:600;color:var(--green);margin:8px 0 0}.status.err{color:#b34333}.sidebar{display:grid;gap:13px}.sidebar .panel{padding:15px;box-shadow:none}.panel h2{font-size:14px;margin:0 0 11px;font-weight:750}.scoreline{padding:10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;display:flex;align-items:center;gap:8px}.scoreline.active{background:#e6f0e6;border-color:#94b59e}.avatar{width:28px;height:28px;background:#e8e5d8;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800}.scoreline.active .avatar{background:var(--green);color:white}.scoreline .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;font-size:13px}.scoreline .score{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--green)}.timer.urgent{color:#b34333}.history{max-height:210px;overflow:auto;display:grid;gap:5px}.history-item{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;justify-content:space-between;font-size:12px}.history-item:last-child{border:0}.history-item strong{display:block;font-size:13px;overflow-wrap:anywhere}.history-item small{color:var(--muted)}.dictionary-form{display:flex;gap:6px}.dictionary-form button{padding:7px 10px}.dictionary-form input{padding:8px;font-size:13px}.dict-result{font-size:13px;min-height:20px;margin-top:8px}.fineprint{font-size:11px;color:var(--muted);margin-top:7px}
+dialog{border:1px solid var(--line);border-radius:15px;padding:22px;width:min(92vw,480px);max-height:90vh;overflow:auto;color:var(--ink);background:var(--panel);box-shadow:0 20px 60px #1235}dialog::backdrop{background:#172e2977}dialog h2{margin:0 0 9px}dialog p{margin:8px 0;color:var(--muted)}dialog .buttons{display:flex;gap:8px;justify-content:flex-end;margin-top:17px}.alphabet{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0}.alphabet button{padding:10px 0}.rule-list{padding-left:20px}.privacy{position:fixed;inset:0;background:#172e29de;display:grid;place-items:center;z-index:10;padding:18px}.privacy .panel{text-align:center;width:min(420px,100%)}.privacy h2{font-size:26px;margin:0 0 9px}.privacy p{color:var(--muted)}.privacy button{margin-top:10px}
+@media(min-width:950px) and (max-height:800px){main{padding-top:10px}.board-frame{max-width:calc(100vh - 300px)}.board-top{margin-bottom:5px}.legend{margin-top:5px}.rack-wrap{margin-top:8px}}
+@media(max-width:850px){.game{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.sidebar .dict-panel{grid-column:span 2}.board-frame{max-width:min(100%,650px);min-width:0}.cell{font-size:clamp(7px,1.3vw,11px)}.tile .val,.rack-tile .val{font-size:9px}.board-top{max-width:650px;margin-left:auto;margin-right:auto}}@media(max-width:460px){main{padding:11px 6px}.fields{grid-template-columns:1fr}.panel{padding:14px}.board-frame{padding:5px}.board{gap:1px}.cell.tile .val{font-size:6px;right:1px;bottom:1px}.rack{gap:4px}.sidebar{grid-template-columns:1fr}.sidebar .dict-panel{grid-column:auto}.board-top .turn{font-size:16px}.head-actions button{font-size:12px;padding:6px}.brand{font-size:20px}.actions button{padding:8px;font-size:12px}}
+/* A lightweight tilted surface. Tiles and hit-testing remain normal DOM elements. */
+.board-frame.tilted{transform:perspective(1100px) rotateX(10deg);transform-origin:center center;background:#d9e3d6;border-bottom:5px solid #aebfa8;box-shadow:0 6px 0 #b5c3af,0 13px 20px #213e281a;margin-bottom:12px}
+@media(max-width:850px){.board-frame.tilted{transform:perspective(1250px) rotateX(5deg);margin:0 auto 10px;max-width:min(96%,650px)}}
+.cell.next-cell{outline:2px solid #1d6a53;outline-offset:-2px;box-shadow:inset 0 0 0 2px #cce8d3;z-index:2}
+.cell.next-cell::after{content:attr(data-direction);position:absolute;top:1px;left:2px;color:#1d6a53;font-size:10px;font-weight:900;line-height:1;pointer-events:none}
+
+/* Optional dark theme */
+body.dark{
+  --ink:#f0f3ef; --muted:#a6b5b4; --bg:#171e22; --panel:#222c31; --line:#38474c;
+  --green:#237b60; --green-dark:#17634b; --tile:#e9d29b; --shadow:0 12px 30px #0000003a;
+}
+body.dark{color-scheme:dark}
+body.dark button{color:var(--ink)}
+body.dark button:hover:not(:disabled):not(.cell){background:#354a45;border-color:#76b99f}
+body.dark button:focus-visible,body.dark input:focus-visible,body.dark select:focus-visible{outline-color:#89d6b3}
+body.dark input,body.dark select,body.dark textarea{background:#182226!important;color:var(--ink)!important;border-color:var(--line)!important}
+body.dark button.danger,body.dark .status.err{color:#ff9790}
+body.dark .board-frame,body.dark .board-frame.tilted{background:#465c56;border-color:#536f64;border-bottom-color:#2b423b}
+body.dark .board-frame.tilted{box-shadow:0 6px 0 #314740,0 13px 22px #0008}
+body.dark .cell{background:#749187;color:#162c25}
+body.dark .cell:hover{outline-color:#cae2cc}
+body.dark .cell.l2{background:#8cbed6;color:#102f40}
+body.dark .cell.l3{background:#28668e;color:#eef8ff}
+body.dark .cell.w2{background:#d6a18a;color:#452016}
+body.dark .cell.w3{background:#a04448;color:#fff4ec}
+body.dark .cell.center{background:#a7bf91;color:#273d26}
+body.dark .cell.tile,body.dark .rack-tile{background:var(--tile);border-color:#a98c53;box-shadow:inset 0 -3px 0 #bca26b;color:#382e1d}
+body.dark .cell.pending{background:#ffe5a0;border-color:#88d5ad;box-shadow:inset 0 -2px 0 #bfa466}
+body.dark .cell.next-cell{outline-color:#b3f0cb;box-shadow:inset 0 0 0 2px #c7f1cf}
+body.dark .cell.next-cell::after{color:#124b38}
+body.dark .rack-tile.selected{outline-color:#99deb8}
+body.dark .scoreline.active{background:#2b463c;border-color:#537a66}
+body.dark .avatar{background:#3b4c4a;color:#d4e4dc}
+body.dark .scoreline.active .avatar{background:#237b60}
+body.dark .status,body.dark .timer{color:#8fdbb5}
+body.dark .timer.urgent{color:#ff9790}
+body.dark .legend b{outline:1px solid #ffffff20}
+body.dark .logo{box-shadow:2px 3px 0 #466c58}
+/* Compact, always-visible racks in the score table. */
+.scoreline{align-items:flex-start;padding:8px;gap:7px}
+.scoreline .avatar{margin-top:2px;flex-shrink:0}
+.scoreline .score{flex-shrink:0;line-height:1.3}
+.score-person{display:flex;flex-direction:column;flex:1;min-width:0;gap:5px}
+.scoreline .name{display:block;max-width:100%;flex:none;line-height:1.25}
+.mini-rack{display:flex;flex-wrap:wrap;gap:3px;min-height:23px}
+.mini-tile{background:var(--tile);border:1px solid #d5bd85;box-shadow:inset 0 -2px 0 #d9bf85;color:#372e20;font-size:12px;line-height:1;font-weight:800;border-radius:4px;width:21px;height:23px;display:grid;place-items:center;user-select:none;position:relative}
+.mini-tile.used{opacity:.42}
+.mini-tile.blank{color:#8e744d}
+body.dark .mini-tile{background:var(--tile);border-color:#a98c53;box-shadow:inset 0 -2px 0 #bca26b;color:#382e1d}
+body.dark .mini-tile.blank{color:#786342}
+body.dark .legend span:nth-child(1) b{background:#8cbed6!important}
+body.dark .legend span:nth-child(2) b{background:#28668e!important}
+body.dark .legend span:nth-child(3) b{background:#d6a18a!important}
+body.dark .legend span:nth-child(4) b{background:#a04448!important}
+body.dark .cell.next-cell::after{color:#fff;background:#1d6a53;border-radius:2px;padding:1px}
+body.dark #dictResult{color:#ff9790}
+body.dark #dictResult.ok{color:#8fdbb5}
+@media(max-width:460px){.head-actions{gap:4px}.head-actions button{padding:5px 6px;font-size:11px}}
+/* Final podium, rendered from actual final scores. */
+#endDialog{width:min(94vw,690px);text-align:center}
+#endDialog h2{font-size:25px;letter-spacing:-.4px}
+#endDialog .buttons{justify-content:center;flex-wrap:wrap}
+.counter{white-space:normal;text-align:right}
+#finalWinner{font-size:15px;font-weight:700;color:var(--muted);margin:7px 0 18px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;min-height:240px;padding:8px 0 0}
+.podium-place{flex:1;max-width:145px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.podium-person{width:44px;height:44px;display:grid;place-items:center;border:2px solid #aeb9a8;border-radius:50%;background:#e5e9dd;color:#304e40;font-size:19px;font-weight:800}
+.podium-place.rank-1 .podium-person{background:#f3d982;border-color:#c49b38;color:#614109}
+.podium-place.rank-2 .podium-person{background:#dce4e4;border-color:#9cacae;color:#344b50}
+.podium-place.rank-3 .podium-person{background:#e9c7ab;border-color:#b67851;color:#684124}
+.podium-name{font-weight:750;font-size:14px;max-width:100%;overflow-wrap:anywhere;line-height:1.2}
+.podium-score{font-size:23px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.podium-deduction{font-size:11px;color:var(--muted);line-height:1.2;min-height:27px}
+.podium-step{width:100%;min-height:45px;padding:12px 3px 8px;display:flex;justify-content:center;align-items:center;border-radius:7px 7px 2px 2px;font-size:29px;font-weight:850;height:var(--step);background:#8aa798;color:#233c34;border-top:4px solid #b2c7b9;border-bottom:5px solid #647c71;box-shadow:0 6px 9px #0001}
+.rank-1 .podium-step{background:#d7ad50;color:#5d3e09;border-top-color:#f0d384;border-bottom-color:#b58a36}
+.rank-2 .podium-step{background:#abbabc;color:#34474a;border-top-color:#dbe4e4;border-bottom-color:#879a9c}
+.rank-3 .podium-step{background:#bd815c;color:#54321f;border-top-color:#e0ad88;border-bottom-color:#976143}
+.podium-base{height:6px;border-radius:3px;background:var(--line);margin:0 0 10px}
+#finishBtn{margin-top:5px;width:100%}
+#finalResultsBtn{margin-top:10px;width:100%}
+@media(max-width:460px){.podium{gap:4px;min-height:210px}.podium-person{width:35px;height:35px;font-size:15px}.podium-name{font-size:12px}.podium-score{font-size:19px}.podium-deduction{font-size:10px}.podium-step{font-size:23px}}
+#rulesDialog{width:min(94vw,620px)}
+#rulesDialog h3{margin:17px 0 5px;font-size:15px;color:var(--ink)}
+#rulesDialog ul{margin:0;padding-left:19px;color:var(--ink)}
+#rulesDialog li{margin:5px 0;font-size:13px;line-height:1.45}
+.rules-values{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0 5px;text-align:left}
+.rules-values td,.rules-values th{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.rules-values td:first-child{width:54px;font-weight:750;color:var(--green)}
+body.dark .rules-values td:first-child{color:#8fdbb5}
+/* Approved compact layout: static CSS, no animation or external assets. */
+.head-actions button,.mini-commands button{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;padding:8px;flex-shrink:0}
+.head-actions button svg,.mini-commands button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.brand .logo{width:41px;height:41px;font-size:23px}
+.board-top{justify-content:center;align-items:center;gap:22px;min-height:27px;margin:0 auto 8px;padding:0 6px}
+.board-top .turn{font-size:20px;text-align:center;overflow-wrap:anywhere;min-width:0}
+.board-top .counter{display:flex;align-items:center;flex-shrink:0}
+.board-top .timer{font-size:25px;line-height:1;font-weight:850;letter-spacing:-.6px;min-width:53px;text-align:center;font-variant-numeric:tabular-nums}
+.board-top .timer:empty{display:none}
+.board-stage{position:relative;display:grid;grid-template-areas:"bag legend" "board board";grid-template-columns:1fr 1fr;gap:6px;align-items:start}
+.board-frame{grid-area:board;max-width:min(100%,650px);width:100%;margin:0 auto;min-width:0}
+.board-bag{grid-area:bag;display:grid;justify-items:start;gap:6px;text-align:left;width:max-content}
+.bag-illustration{position:relative;width:79px;height:76px;margin-top:12px;background:linear-gradient(140deg,#88a79a,#42695c 78%);border:1px solid #9db8a8;border-radius:38% 38% 25% 25% / 34% 34% 22% 22%;box-shadow:inset 0 -7px 0 #315447,0 6px 10px #0002;display:grid;place-items:center}
+.bag-illustration::before{content:'';position:absolute;top:-16px;left:20px;width:37px;height:22px;border-radius:6px 6px 10px 10px;background:linear-gradient(#8fad9d,#527665);border:1px solid #9bb9a8;clip-path:polygon(0 0,100% 0,80% 100%,20% 100%)}
+.bag-illustration::after{content:'';position:absolute;left:21px;right:21px;top:0;height:4px;background:#d9c99e;border-radius:4px;box-shadow:8px 4px 0 -1px #d9c99e}
+.bag-number{font-size:31px;color:#fffbec;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
+.bag-caption{font-size:11px;color:var(--muted);white-space:nowrap}
+.bag-jokers{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:13px;color:var(--ink);font-weight:700;white-space:nowrap}
+.board-legend{grid-area:legend;justify-self:end;display:flex;flex-direction:column;gap:7px;align-items:flex-end;text-align:right;color:var(--muted);font-size:11px}
+.board-legend h2{margin:0 0 2px;font-size:12px;color:var(--ink)}
+.board-legend .legend{display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin:0;font-size:11px}
+.board-legend .legend span{display:flex;flex-direction:row-reverse;align-items:center;gap:5px}
+.board-legend .legend b{width:13px;height:13px;margin:0;flex-shrink:0}
+.rack-wrap{max-width:100%;margin:0 auto}
+.play-controls{display:grid;grid-template-columns:57px minmax(0,auto) 57px;grid-template-areas:"pass rack play" "tools tools tools";align-items:center;justify-content:center;column-gap:24px;row-gap:12px;min-height:60px}
+.mini-commands{grid-area:tools;display:flex;align-items:center;justify-content:center;gap:10px}
+.mini-commands button{width:43px;height:43px}
+.mini-commands button svg{width:25px;height:25px;stroke-width:1.9}
+#passBtn{grid-area:pass}
+#playBtn{grid-area:play}
+.play-controls .rack{grid-area:rack;width:332px;min-height:43px;gap:4px;align-items:center;text-align:center}
+.play-controls .rack-tile{width:44px;height:43px;flex:0 0 44px;font-size:30px;font-weight:850}
+.rack-tile .val{font-size:10px}
+.physical{position:relative;width:57px;height:57px;border-radius:50%!important;padding:0!important;display:grid;place-items:center;border:4px solid #53605e!important;box-shadow:0 4px 0 #111b20,0 7px 10px #0008,inset 0 1px 5px #fff8,inset 0 -5px 6px #0003!important;color:#fff!important;font-size:28px;line-height:1;font-weight:900;text-shadow:0 1px 2px #0005}
+.physical.green{background:radial-gradient(circle at 42% 26%,#6ce49a 0,#17a967 55%,#08683e 100%)!important}
+.physical.red{background:radial-gradient(circle at 42% 26%,#ff9892 0,#d84349 55%,#8d2630 100%)!important}
+.physical:disabled{opacity:.80!important;filter:saturate(.6)}
+.physical:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #111b20,inset 0 2px 6px #0003!important}
+.rack-wrap .status{font-size:12px;min-height:16px;text-align:center;margin:4px 0 0}
+.rack-wrap .status:empty{display:none}
+.history{max-height:160px;gap:0}
+.history-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) 40px;align-items:center;gap:10px;padding:9px 0;min-height:34px}
+.history-item strong{font-size:13px;overflow-wrap:anywhere}
+.history-item .history-player{font-size:11px;color:var(--muted);white-space:nowrap;max-width:100px;overflow:hidden;text-overflow:ellipsis}
+.history-item .history-points{text-align:right;font-size:13px;white-space:nowrap}
+@media(min-width:1200px) and (min-height:580px){
+ header{position:fixed;left:0;top:0;bottom:0;height:100vh;width:64px;flex-direction:column;justify-content:flex-start;align-items:center;padding:13px 10px;gap:23px;border-bottom:0;border-right:1px solid var(--line);z-index:4}
+ .brand{gap:0;justify-content:center}
+ .brand-name{display:none}
+ .head-actions{flex-direction:column;align-items:center;gap:11px}
+ .head-actions button svg{width:23px;height:23px}
+ main{max-width:none;margin-left:64px;padding:12px 13px 10px}
+ .game{grid-template-columns:minmax(0,1fr) clamp(280px,23vw,324px);gap:14px;align-items:start}
+ .board-top{max-width:100%;margin:0 auto}
+ .board-stage{display:block;width:100%;height:calc(100vh - 121px)}
+ .board-stage .board-frame{position:absolute;inset:0;margin:auto;max-width:none;width:min(78%,calc(100% - 224px),calc(100vh - 165px));height:max-content}
+ .board-stage .board-frame.tilted{inset:auto;left:50%;top:calc(50% - 35px);width:min(86%,calc(100% - 135px),calc((100vh - 135px)*1.10));margin:0;transform:translate(-50%,-50%) perspective(max(1600px,calc(100vh * 2.083333))) rotateX(28deg);transform-origin:center}
+ .board-bag{position:absolute;left:0;top:12px;width:103px;z-index:2}
+ .board-legend{position:absolute;right:0;top:13px;width:108px;z-index:2}
+ .cell{font-size:clamp(11px,2.1cqw,15px)}
+ .cell.tile{font-size:clamp(14px,4.2cqw,31px)}
+ .cell.tile .val{font-size:clamp(8px,1.4cqw,11px);right:3px;bottom:2px}
+ .play-controls{position:relative;grid-template-areas:"pass rack play";row-gap:0}
+ .mini-commands{position:absolute;left:1px;top:50%;transform:translateY(-50%);margin:0}
+ .sidebar{gap:12px;max-height:calc(100vh - 22px);overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+ .sidebar .panel{padding:10px}
+ .sidebar .panel h2{margin-bottom:7px}
+ .sidebar .scoreline{padding:6px;margin:5px 0}
+ .sidebar .score-person{gap:4px}
+ .sidebar .dict-panel .fineprint{margin-top:5px;font-size:11px}
+ .sidebar .dict-result:empty{min-height:0;margin:0}
+}
+@media(min-width:851px) and (max-width:1199px), (min-width:851px) and (max-height:579px){
+ .game{grid-template-columns:minmax(0,1fr)}
+ .sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .board-stage{max-width:800px;margin:auto}
+}
+@media(max-width:600px){
+ .board-top{gap:12px}
+ .board-top .turn{font-size:17px}
+ .board-top .timer{font-size:22px}
+ .board-stage{gap:8px}
+ .bag-illustration{width:66px;height:64px}
+ .bag-illustration::before{left:15px}
+ .bag-illustration::after{left:18px;right:18px}
+ .bag-number{font-size:26px}
+ .play-controls{grid-template-columns:40px minmax(0,auto) 40px;column-gap:7px}
+ .play-controls .rack{width:calc(7 * clamp(22px,6.6vw,36px) + 18px);gap:3px;min-height:37px}
+ .play-controls .rack-tile{width:clamp(22px,6.6vw,36px);height:40px;flex:0 0 clamp(22px,6.6vw,36px);font-size:24px}
+ .physical{width:40px;height:40px;font-size:21px;border-width:3px!important}
+ .brand .logo{width:34px;height:34px;font-size:20px}
+ .head-actions{gap:5px}
+ .head-actions button{width:36px;height:36px;padding:6px}
+}
+/* Fit the playing surface to the viewport; only individual panels may scroll. */
+body.in-game{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body.in-game header{flex:none}
+body.in-game main{flex:1 1 0;min-height:0;max-width:none;width:100%;margin:0;display:flex;flex-direction:column;padding:10px 12px 12px}
+body.in-game .game{height:100%;min-height:0;align-items:stretch;gap:12px;grid-template-columns:minmax(0,1fr) clamp(265px,24vw,324px)}
+body.in-game .play-area{min-height:0;min-width:0;display:flex;flex-direction:column;position:relative}
+body.in-game .board-top{flex:none;margin:0 auto 4px;min-height:27px}
+body.in-game .board-stage{flex:1 1 0;min-height:0;position:relative;width:100%;max-width:none;height:auto;display:block;margin:0;container-type:size}
+body.in-game .board-stage .board-frame{position:absolute;inset:auto;left:50%;top:50%;width:min(calc(100cqw - 218px),calc(100cqh - 12px));max-width:none;min-width:0;height:max-content;margin:0;transform:translate(-50%,-50%)}
+body.in-game .board-stage .board-frame.tilted{top:45.5%;width:min(86cqw,calc(100cqw - 135px),calc(100cqh * 1.10 - 18px));transform:translate(-50%,-50%) perspective(max(1600px,calc(100vh * 2.083333))) rotateX(28deg)}
+body.in-game .board-bag{position:absolute;left:0;top:12px;width:103px;z-index:2}
+body.in-game .board-legend{position:absolute;right:0;top:12px;width:108px;z-index:2}
+body.in-game .rack-wrap{flex:none;position:relative;width:100%;max-width:none;margin:0 auto;padding:0 0 7px}
+body.in-game .rack-wrap .status{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);z-index:5;width:max-content;max-width:95%;min-height:0;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 12px #0003;padding:5px 9px;pointer-events:none}
+body.in-game .rack-wrap .status:empty{display:none}
+body.in-game .sidebar{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:0;height:100%;max-height:none;overflow:hidden;padding:0}
+body.in-game .sidebar .panel{min-width:0;padding:10px;min-height:0;margin:0}
+body.in-game .sidebar .panel h2{flex:none;margin:0 0 7px}
+body.in-game .score-panel{display:flex;flex-direction:column;flex:0 1 auto;min-height:62px!important;overflow:hidden}
+body.in-game #scores{min-height:0;flex:0 1 auto;overflow-y:auto;scrollbar-width:thin}
+body.in-game .scoreline{padding:6px;margin:5px 0}
+body.in-game .score-person{gap:4px}
+body.in-game .score-panel .fineprint,body.in-game .score-panel button{flex:none}
+body.in-game .history-panel{display:flex;flex-direction:column;flex:1 1 0;min-height:84px!important;overflow:hidden}
+body.in-game .history{display:flex;flex-direction:column;flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;scrollbar-width:thin;gap:0}
+body.in-game .history-item{flex:none}
+body.in-game .dict-panel{flex:0 0 auto;overflow-y:auto;scrollbar-width:thin;max-height:48%;min-height:0}
+body.in-game .dict-panel .fineprint{font-size:11px;margin-top:5px}
+body.in-game .dict-result:empty{min-height:0;margin:0}
+/* Raised, illuminated hardware caps with a contrasting metallic bevel and base. */
+.physical{isolation:isolate;border:4px solid #71807a!important;border-top-color:#a6b0a7!important;border-bottom-color:#34413b!important;box-shadow:0 5px 0 #344039,0 6px 0 1px #1e2b25,0 10px 12px #10231d55,inset 0 2px 3px #ffffffac,inset 0 -7px 8px #0007!important;text-shadow:0 2px 2px #0007}
+.physical.green{background:radial-gradient(ellipse at 34% 18%,#c4ffe1 0%,#6be8a8 20%,#2bb979 48%,#138350 75%,#075234 100%)!important}
+.physical.red{background:radial-gradient(ellipse at 34% 18%,#ffded7 0%,#ff9186 20%,#e7434e 48%,#a92336 75%,#621925 100%)!important}
+body.dark .physical{border-color:#788985!important;border-top-color:#bac8c0!important;border-bottom-color:#425650!important;box-shadow:0 5px 0 #0c1516,0 6px 0 1px #657c73,0 9px 12px #000b,inset 0 2px 4px #fff9,inset 0 -7px 8px #0008!important}
+.physical:disabled{opacity:.88!important;filter:saturate(.65)}
+.physical:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #344039,0 2px 0 1px #53685d,inset 0 2px 6px #0005!important}
+@media(min-width:1200px) and (min-height:580px){
+ body.in-game main{margin-left:64px;width:calc(100% - 64px)}
+}
+@media(min-width:851px) and (max-width:1199px), (min-width:851px) and (max-height:579px){
+ body.in-game header{height:48px}
+ body.in-game main{padding:6px 9px 9px}
+ body.in-game .play-controls{row-gap:6px;min-height:0;column-gap:12px}
+ body.in-game .mini-commands button{width:29px;height:29px;padding:4px}
+ body.in-game .mini-commands button svg{width:19px;height:19px}
+ body.in-game .board-stage .board-frame{width:min(calc(100cqw - 180px),calc(100cqh - 12px))}
+ body.in-game .board-stage .board-frame.tilted{width:min(calc(100cqw - 115px),calc(100cqh * 1.10 - 18px))}
+ body.in-game .board-bag{width:83px}
+ body.in-game .board-legend{width:90px}
+ body.in-game .board-legend .legend{font-size:10px}
+}
+@media(max-width:850px){
+ body.in-game header{height:46px;padding:0 8px}
+ body.in-game main{padding:4px 6px 6px}
+ body.in-game .game{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.8fr) minmax(0,1fr);gap:7px}
+ body.in-game .board-top{min-height:21px;margin:0}
+ body.in-game .board-top .turn{font-size:16px}
+ body.in-game .board-top .timer{font-size:19px}
+ body.in-game .board-stage .board-frame{width:min(98cqw,calc(100cqh - 45px));top:calc(50% + 18px);padding:5px}
+ body.in-game .board-stage .board-frame.tilted{top:calc(50% + 15px);width:min(97cqw,calc((100cqh - 47px) * 1.08));transform:translate(-50%,-50%) perspective(1400px) rotateX(19deg)}
+ body.in-game .board-bag{top:3px;left:3px;width:auto;display:flex;align-items:center;gap:4px}
+ body.in-game .bag-illustration{width:33px;height:27px;margin:3px 0 0;border-radius:10px;box-shadow:inset 0 -3px 0 #315447}
+ body.in-game .bag-illustration::before,body.in-game .bag-illustration::after{display:none}
+ body.in-game .bag-number{font-size:17px}
+ body.in-game .bag-caption{display:none}
+ body.in-game .bag-jokers{padding:2px 4px;font-size:10px}
+ body.in-game .board-legend{width:auto;top:5px;right:3px}
+ body.in-game .board-legend h2{display:none}
+ body.in-game .board-legend .legend{flex-direction:row;gap:4px;max-width:224px;justify-content:flex-end;font-size:9px}
+ body.in-game .board-legend .legend span{gap:2px;white-space:nowrap}
+ body.in-game .board-legend .legend b{width:9px;height:9px}
+ body.in-game .play-controls{row-gap:4px;min-height:0}
+ body.in-game .mini-commands button{width:27px;height:27px;padding:3px}
+ body.in-game .mini-commands button svg{width:18px;height:18px}
+ body.in-game .rack-wrap{padding-bottom:5px}
+ body.in-game .sidebar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:5px}
+ body.in-game .sidebar .panel{padding:6px}
+ body.in-game .score-panel,body.in-game .history-panel{min-height:0!important}
+ body.in-game .dict-panel{grid-column:span 2;max-height:none}
+ body.in-game .dict-panel h2{margin-bottom:3px}
+ body.in-game .dict-panel .dictionary-form input{padding:5px}
+ body.in-game .dict-panel .dictionary-form button{padding:5px 8px}
+ body.in-game .scoreline{padding:3px;margin:3px 0;gap:3px}
+ body.in-game .scoreline .avatar{width:22px;height:22px}
+ body.in-game .mini-tile{width:15px;height:17px;font-size:10px}
+ body.in-game .scoreline .score{font-size:15px}
+ body.in-game .score-panel .fineprint{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+ body.in-game .history-item{gap:3px;grid-template-columns:minmax(0,1fr) minmax(0,auto) 25px;padding:4px 0;min-height:24px}
+ body.in-game .history-item strong,body.in-game .history-item .history-player{font-size:10px}
+ body.in-game .history-item .history-points{font-size:11px}
+}
+@media(max-width:360px){body.in-game .board-legend .legend{max-width:170px}body.in-game .board-legend .legend span{font-size:8px}}
+@media(max-height:460px) and (min-width:851px){
+ body.in-game .sidebar .panel{padding:6px}
+ body.in-game .score-panel{min-height:44px!important}
+ body.in-game .history-panel{min-height:72px!important}
+ body.in-game .dict-panel{max-height:45%}
+ body.in-game .board-bag,body.in-game .board-legend{top:4px}
+}
+
+/* Word check and corrections share the same aligned two-column form. */
+.dictionary-form{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px;align-items:start}
+.dictionary-form input{align-self:stretch}
+.dictionary-form button{width:100%;white-space:nowrap;align-self:start}
+.dictionary-form .dict-info{min-width:0;align-self:center;overflow-wrap:anywhere}
+.dictionary-form .dict-result{margin:0;min-height:0}
+.dictionary-form .dict-result:empty{display:none}
+body.in-game .dictionary-form .fineprint{margin-top:0;line-height:1.35}
+.dictionary-form .dict-result:not(:empty)+.fineprint{margin-top:4px}
+#dictEditBtn{background:#dce9db;border-color:#a9c2ad;color:#284f3e;font-size:13px;font-weight:700}
+#dictEditBtn:hover{background:#c5dec9;border-color:#88ad92}
+body.dark #dictEditBtn{background:#749187;border-color:#8ba89b;color:#142d25}
+body.dark #dictEditBtn:hover{background:#8aa99c;border-color:#a7c7b7}
+/* A soft, light cast shadow separates the bag from the dark background. */
+body.dark .bag-illustration{border-color:#78998c;border-bottom-color:#385a4e;box-shadow:inset 0 -7px 0 #315447,0 5px 4px #91b9a839,0 9px 13px #a4d5ba44}
+body.in-game .history{padding-inline-end:6px}
+@media(max-width:850px){body.dark.in-game .bag-illustration{box-shadow:inset 0 -3px 0 #315447,0 3px 6px #a4d5ba44}}
+/* Compact scores; matching history selection and two editable word ends. */
+body.in-game .scoreline{padding:9px 7px;gap:7px;align-items:center;margin:5px 0}
+body.in-game .scoreline .avatar{width:30px;height:34px;margin:0;flex-shrink:0;font-size:15px}
+body.in-game .score-person{display:block;min-width:0}
+body.in-game .mini-rack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;min-height:0}
+body.in-game .mini-tile{width:100%;height:auto;aspect-ratio:0.91;font-size:clamp(15px,1.3vw,20px);border-radius:5px;box-shadow:inset 0 -3px 0 #bca26b}
+body.in-game .scoreline .score{font-size:23px;margin-left:1px}
+.cell.history-mark{outline:3px solid #1699cb;outline-offset:-3px;z-index:2;box-shadow:inset 0 0 0 3px #1699cb,inset 0 -3px 0 #bca26b}
+body.dark .cell.history-mark{outline-color:#66d8ff;box-shadow:inset 0 0 0 3px #66d8ff,inset 0 -3px 0 #bca26b}
+.history-item.locatable{cursor:pointer;border-radius:6px;padding-left:7px}
+.history-item.locatable:hover{background:#e5f0f3}
+.history-item.history-active{background:#d6eaf2;color:#176087}
+.history-item.history-active .history-points,.history-item.history-active .history-player{color:#176087}
+body.dark .history-item.locatable:hover{background:#2c4148}
+body.dark .history-item.history-active{background:#24404c;color:#bcecff}
+body.dark .history-item.history-active .history-points,body.dark .history-item.history-active .history-player{color:#bcecff}
+.history-item.locatable:focus-visible{outline:2px solid #1699cb;outline-offset:-2px}
+.cell.prepend-cell{outline:2px solid #1d6a53;outline-offset:-2px;box-shadow:inset 0 0 0 2px #cce8d3;z-index:2}
+.cell.prepend-cell::after{content:attr(data-direction);position:absolute;top:1px;left:2px;color:#1d6a53;font-size:10px;font-weight:900;line-height:1;pointer-events:none}
+body.dark .cell.prepend-cell{outline-color:#b3f0cb;box-shadow:inset 0 0 0 2px #c7f1cf}
+body.dark .cell.prepend-cell::after{color:#fff;background:#1d6a53;border-radius:2px;padding:1px}
+.cell.target-selected{outline:3px solid #2b9464;outline-offset:-3px;box-shadow:inset 0 0 0 3px #a5e5bb}
+body.dark .cell.target-selected{outline-color:#e3ffe5;box-shadow:inset 0 0 0 3px #62dca0}
+@media(max-width:850px){
+ body.in-game .scoreline{padding:4px 3px;gap:3px}
+ body.in-game .scoreline .avatar{width:22px;height:25px;font-size:12px}
+ body.in-game .mini-rack{gap:2px}
+ body.in-game .mini-tile{font-size:clamp(9px,2.7vw,15px);border-radius:3px}
+ body.in-game .scoreline .score{font-size:15px}
+}
+/* Visible release number without consuming game area. */
+.game-version{font-size:11px;font-weight:400;color:#777b78;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;flex-shrink:0;letter-spacing:.1px}
+body.dark .game-version{color:#7d868b}
+@media(min-width:1200px) and (min-height:580px){.game-version{margin-top:auto;margin-bottom:3px;text-align:center}}
+@media(max-width:460px){.game-version{font-size:10px}header{gap:6px}}
+/* Keep native selects accessible, with a consistent inset chevron in both themes. */
+.setup select{
+ appearance:none;-webkit-appearance:none;padding-right:36px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23475850' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;
+}
+body.dark .setup select{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23dce8e4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:12px 8px!important;
+}
+@media(forced-colors:active){.setup select,body.dark .setup select{appearance:auto;-webkit-appearance:auto;background-image:none!important;padding-right:10px}}
+
+/* Bonus hint at the right of the play button; preserve the centred rack on wide screens. */
+.play-controls{position:relative}
+#hintBtn{grid-area:hint;position:relative}
+#hintBtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.physical.amber{background:radial-gradient(ellipse at 34% 18%,#fff5b9 0%,#f8cb63 23%,#dc971e 55%,#a8660f 82%,#754108 100%)!important;color:#553309!important;text-shadow:0 1px 1px #fff3}
+#hintBtn:disabled{opacity:.52!important;filter:saturate(.35)}
+.hint-count{position:absolute;right:-5px;bottom:-4px;min-width:19px;height:19px;border-radius:12px;padding:0 4px;display:grid;place-items:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);font-size:11px;font-weight:800;text-shadow:none}
+@media(min-width:1320px) and (min-height:580px){
+ .play-controls.hints-enabled #hintBtn{position:absolute;grid-area:play;left:calc(100% + 15px);top:50%;transform:translateY(-50%)}
+ .play-controls.hints-enabled #hintBtn:active:not(:disabled){transform:translateY(calc(-50% + 4px))}
+}
+@media(max-width:1319px),(max-height:579px){
+ .play-controls.hints-enabled{grid-template-columns:57px minmax(0,auto) 57px 57px;grid-template-areas:"pass rack play hint" "tools tools tools tools";column-gap:10px}
+}
+@media(min-width:1200px) and (max-width:1319px) and (min-height:580px){.play-controls.hints-enabled{grid-template-areas:"pass rack play hint";padding-left:48px}}
+@media(max-width:600px){
+ body.in-game .play-controls.hints-enabled{grid-template-columns:40px minmax(0,auto) 40px 40px;column-gap:5px}
+ .play-controls.hints-enabled .rack{width:calc(7 * clamp(20px,6.1vw,36px) + 18px)}
+ .play-controls.hints-enabled .rack-tile{width:clamp(20px,6.1vw,36px);flex-basis:clamp(20px,6.1vw,36px)}
+ #hintBtn svg{width:21px;height:21px}
+ .hint-count{height:16px;min-width:16px;font-size:10px}
+}
+
+/* Original square bonus remains visible at the top-right of a placed tile. */
+body.in-game .cell.tile .val{right:1px;bottom:1px}
+.cell.tile .printed-bonus{
+ position:absolute;top:1px;right:1px;
+ font-size:clamp(5px,1.15cqw,9px);font-weight:850;line-height:1;
+ padding:0;pointer-events:none;
+ color:var(--bonus-color);background:transparent;
+}
+.cell.l2{--bonus-color:#d3e6ee}
+.cell.l3{--bonus-color:#9dc5d8}
+.cell.w2{--bonus-color:#f4dbca}
+.cell.w3{--bonus-color:#dba7a0}
+.cell.center{--bonus-color:#c9dcab}
+body.dark .cell.l2{--bonus-color:#8cbed6}
+body.dark .cell.l3{--bonus-color:#28668e}
+body.dark .cell.w2{--bonus-color:#d6a18a}
+body.dark .cell.w3{--bonus-color:#a04448}
+body.dark .cell.center{--bonus-color:#a7bf91}
+@media(max-width:600px){.cell.tile .printed-bonus{font-size:clamp(4px,1.05cqw,6px);padding:0;top:0}}
+.net-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.net-actions button{flex:1;min-width:145px}.net-actions button:disabled{opacity:.42}
+#netDialog{width:min(94vw,570px);max-height:90dvh}#netDialog textarea{width:100%;resize:vertical;min-height:75px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:13px monospace;padding:9px;overflow-wrap:anywhere}
+#netDialog .field{margin:12px 0}#netDialog .buttons{flex-wrap:wrap}#netSeats{white-space:pre-line;font-size:13px;color:var(--muted);margin:8px 0}#netMessage{min-height:32px;font-size:13px;color:var(--ink)}#netGameBtn{padding:5px 9px;font-size:12px;margin-top:5px}
+@media(max-width:600px){#netDialog{padding:16px}.net-actions{gap:6px}.net-actions button{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo" title="Слово">С</span><span class="brand-name">Слово</span></div><div class="head-actions"><button id="themeBtn" class="" title="Тъмен режим" aria-label="Тъмен режим" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></button><button id="rulesBtn" class="" title="Правила" aria-label="Правила" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-1 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></svg></button><button id="menuBtn" class="hidden" title="Меню" aria-label="Меню" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><span class="game-version" title="Версия на играта" aria-label="Версия 1.29">v1.29</span></header>
+<main>
+<section id="setup" class="setup panel">
+<h1>Нова игра</h1><p>Нареждайте български думи, свързвайте буквите и събирайте точки.</p>
+<div class="fields"><div class="field"><label for="numPlayers">Брой играчи</label><select id="numPlayers"><option value="2">2 играчи</option><option value="3">3 играчи</option><option value="4">4 играчи</option></select></div><div class="field"><label for="seconds">Време за ход</label><select id="seconds"><option value="0">Без ограничение</option><option value="60">60 секунди</option><option value="90">90 секунди</option><option value="120">2 минути</option><option value="180">3 минути</option></select></div></div>
+<div style="margin-top:20px" class="section-label">Играчи</div><div id="playerFields"></div>
+<label class="checkrow"><input id="privateTurns" type="checkbox"> Пауза при смяна на играча</label>
+<div class="field" style="margin-top:14px"><label for="dictMode">Режим на речника</label><select id="dictMode"><option value="standard">Стандартен</option><option value="expanded">Разширен</option></select><div class="help-text" id="dictModeInfo" aria-live="polite"></div></div>
+<label class="checkrow"><input id="verify" type="checkbox" checked> Проверявай всички думи в речника</label>
+<label class="checkrow"><input id="allowHints" type="checkbox"> Разреши подсказки (1 в началото и по 1 на всеки 200 точки)</label>
+<label class="checkrow"><input id="tiltSetup" type="checkbox" checked> Леко наклонена дъска</label>
+<label class="checkrow"><input id="allowExchange" type="checkbox"> Разреши размяна на букви</label>
+<label class="checkrow"><input id="obsceneEnabled" type="checkbox"> Неприлични думи</label>
+<div class="help-text" id="loadText">Зареждане на речника…</div>
+<div class="setup-buttons"><button id="continueBtn" class="hidden">Продължи запазена игра</button><button id="startBtn" class="primary" disabled>Започни локална игра</button></div>
+<div class="net-actions"><button id="hostBtn" disabled>Създай онлайн игра</button><button id="joinBtn" disabled>Присъедини се</button></div>
+</section>
+<section id="game" class="game hidden">
+<div class="play-area">
+<div class="board-top"><div class="turn" id="turnLabel">Ход</div><div class="counter"><span id="timer" class="timer"></span></div></div>
+<div class="board-stage"><div id="boardFrame" class="board-frame tilted"><div id="board" class="board" aria-label="Игрално поле"></div></div>
+<div class="board-legend"><h2>Бонус полета</h2><div class="legend"><span><b style="background:#d3e6ee"></b>2× буква</span><span><b style="background:#9dc5d8"></b>3× буква</span><span><b style="background:#f4dbca"></b>2× дума</span><span><b style="background:#dba7a0"></b>3× дума</span><span>★ Начало</span></div></div><div class="board-bag"><div class="bag-illustration"><div id="bagCount" class="bag-number"></div></div><div class="bag-caption">Оставащи плочки</div><div id="bagJokers" class="bag-jokers"></div></div></div>
+<div class="rack-wrap"><div class="play-controls"><div class="mini-commands"><button id="undoBtn" class="" title="Прибери буквите" aria-label="Прибери буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12h-2"/></svg></button><button id="shuffleBtn" class="" title="Разбъркай буквите" aria-label="Разбъркай буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c5 0 7-12 12-12h3M17 2l4 4-4 4"/></svg></button><button id="exchangeBtn" class="" title="Размени букви" aria-label="Размени букви" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></button></div><button id="passBtn" class="physical red" title="Пропусни ход" aria-label="Пропусни ход" >→</button><div id="rack" class="rack" aria-label="Твоите букви"></div><button id="playBtn" class="primary physical green" title="Постави дума" aria-label="Постави дума" >✓</button><button id="hintBtn" type="button" class="physical amber hidden" title="Подсказка" aria-label="Подсказка" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7l-.5 1h-7z"/></svg><span id="hintCount" class="hint-count">0</span></button></div><div id="status" class="status" role="status"></div></div>
+</div>
+<aside class="sidebar">
+<section class="panel score-panel"><h2>Резултат</h2><div id="scores"></div><div id="bagInfo" class="fineprint"></div><button id="netGameBtn" class="hidden">Онлайн връзка</button><button id="finishBtn" class="danger hidden">Приключи играта</button><button id="finalResultsBtn" class="primary hidden">Крайно класиране</button></section>
+<section class="panel history-panel"><h2>Последни ходове</h2><div id="history" class="history"></div></section>
+<section class="panel dict-panel"><h2>Проверка на дума</h2><form id="dictForm" class="dictionary-form"><input id="dictInput" placeholder="Напиши дума…" autocomplete="off" lang="bg"><button type="submit">Провери</button><div class="dict-info"><div id="dictResult" class="dict-result" aria-live="polite"></div><div class="fineprint" id="dictCount"></div></div><button id="dictEditBtn" type="button" title="Лични корекции на речника">Корекции</button></form></section>
+</aside>
+</section>
+</main>
+<div id="privacy" class="privacy hidden"><div class="panel"><h2 id="privacyTitle"></h2><p>Предай лаптопа на следващия играч.</p><button id="revealBtn" class="primary">Започни хода</button></div></div>
+<dialog id="rulesDialog">
+<h2>Правила на „Слово“</h2>
+<h3>Начало</h3>
+<ul>
+<li>2–4 играчи (хора или компютър), дъска 15×15, обща торба със 100 букви и 2 жокера. Всеки получава 7 плочки. Буквите на всички са видими.</li>
+<li>Играе се по ред. Първата дума минава през ★; следващите ходове се свързват с вече поставена буква.</li>
+</ul>
+<h3>Нареждане и ход</h3>
+<ul>
+<li>Думите се четат отляво надясно или отгоре надолу. Новите плочки са на един ред или колона, без празнини; старите не се местят.</li>
+<li>Избери буква и поле или влачи плочките. Втората нова буква фиксира посоката; следващите полета се маркират автоматично. За дописване отпред избери маркираното поле вляво или отгоре.</li>
+<li>Щракни върху пробна плочка, за да прибереш нея и следващите. „Прибери“ връща всички; при 0 или 1 нова плочка посоката отново е свободна.</li>
+<li>Зеленият бутон ✓ потвърждава хода и допълва поставката до 7, докато има плочки. Червеният → пропуска хода. Щракване върху дума в историята показва мястото ѝ.</li>
+</ul>
+<h3>Речник</h3>
+<ul>
+<li>Думи и словоформи от 2 до 15 букви. По правило без собствени имена, съкращения, тирета и апострофи. Проверяват се всички нови и удължени думи, включително пресичащите.</li>
+<li>Стандартен: обичайни думи. Разширен: допълнителни, редки, диалектни и остарели форми. Речникът не е официален турнирен.</li>
+<li>„Неприлични думи“ е изключено по подразбиране и важи и за компютъра. „Корекции“ добавя или забранява думи. Общата проверка може да се изключи, но филтърът за неприлични думи остава.</li>
+</ul>
+<h3>Точкуване</h3>
+<ul>
+<li>Сумират се всички нови и удължени думи. Сините 2×/3× умножават буквата, червените — думата. ★ удвоява първата дума. Бонусите действат само при първо покриване; множителите за дума се умножават. Цветният знак върху плочката показва първоначалното бонус поле, не нов бонус.</li>
+<li>7 нови плочки в един ход носят +50 точки. Жокерът ◇ замества избрана буква до края и винаги струва 0 точки. Бонус за буква не го променя; бонус за дума действа.</li>
+</ul>
+<table class="rules-values"><thead><tr><th>Точки</th><th>Букви × брой</th></tr></thead><tbody>
+<tr><td>0</td><td>◇ ×2</td></tr>
+<tr><td>1</td><td>А ×9, О ×9, Е ×8, И ×8, Т ×5, Н ×4, П ×4, Р ×4, С ×4</td></tr>
+<tr><td>2</td><td>В ×4, Д ×4, М ×4, Б ×3, К ×3, Л ×3</td></tr>
+<tr><td>3</td><td>Г ×3, Ъ ×2</td></tr>
+<tr><td>4</td><td>Ж ×2, З ×2</td></tr>
+<tr><td>5</td><td>У ×3, Ч ×2, Я ×2, Й ×1, Х ×1</td></tr>
+<tr><td>8</td><td>Ц ×1, Ш ×1, Ю ×1</td></tr>
+<tr><td>9</td><td>Ф ×1, Щ ×1, Ь ×1</td></tr>
+</tbody></table>
+<h3>Разбъркване и размяна</h3>
+<ul>
+<li>„Разбъркай“ пренарежда само твоите плочки, без загуба на ход.</li>
+<li>„Размени“ е изключено по подразбиране. При разрешена размяна и поне 7 плочки в торбата избери букви и потвърди: теглиш същия брой нови, връщаш старите и губиш хода. Правилото важи и за компютъра.</li>
+</ul>
+<h3>Време и подсказки</h3>
+<ul>
+<li>При изтичане на таймера ходът се пропуска. Тих сигнал звучи при 10, 3, 2 и 1 секунда; изключва се от менюто. Часовникът изчаква при скрит раздел, продължителен блокаж на браузъра, пауза между играчите и търсене на подсказка.</li>
+<li>Подсказките са изключени по подразбиране. Ако са разрешени, всеки човек има 1 в началото и още 1 при 200, 400, 600 и т.н. точки. Натрупват се.</li>
+<li>Жълтият бутон показва наличните подсказки и изиграва най-резултатния валиден ход с текущите букви. Ходът приключва. Търсенето няма фиксиран лимит; ако няма ход или е прекъснато, подсказката не се губи.</li>
+</ul>
+<h3>Край на играта</h3>
+<ul>
+<li>При празна торба и играч без плочки играта приключва. Останалите губят стойността на своите плочки; завършилият получава същата сума като бонус.</li>
+<li>При празна торба и липса на възможни ходове натиснете „Приключи играта“ по общо съгласие. Всеки губи стойността на своите останали плочки, без бонус.</li>
+<li>Печели най-високият краен резултат. При равенство мястото е поделено.</li>
+</ul>
+<h3>Онлайн игра</h3><ul><li>Домакинът избира играчите и изпраща отделна покана на всеки човек. Гостът поставя поканата и връща отговора. Домакинът поставя отговора и стартира, когато всички са свързани.</li><li>Ходовете, торбата, точките и часовникът се управляват от домакина. При прекъсване играта изчаква; използвайте „Онлайн връзка“ за нова покана. Не затваряйте играта на домакина. Онлайн играта не заменя локалния запис.</li><li>Няма сървър за играта. Използва се WebRTC и публичен STUN; при някои мрежи директното свързване може да не е възможно. Корекциите на домакина важат за всички.</li></ul>
+<h3>Запазване</h3>
+<ul><li>Завършените ходове, избраните настройки и броят на подсказките се запазват автоматично в същия браузър. Играта работи офлайн.</li></ul>
+<div class="buttons"><button onclick="this.closest('dialog').close()" class="primary">Разбрах</button></div>
+</dialog>
+<dialog id="blankDialog"><h2>Избери буква за жокера</h2><div id="alphabet" class="alphabet"></div><div class="buttons"><button onclick="this.closest('dialog').close()">Отказ</button></div></dialog>
+<dialog id="menuDialog"><h2>Меню</h2><p>Играта се запазва автоматично на този браузър, ако той позволява локално съхранение.</p><label class="checkrow"><input id="tiltMenu" type="checkbox" checked> Леко наклонена дъска</label><label class="checkrow"><input id="timerSoundMenu" type="checkbox" checked> Тих звук при изтичащо време</label><div class="buttons"><button id="backSetup">Начален екран</button><button onclick="this.closest('dialog').close()" class="primary">Продължи</button></div></dialog>
+<dialog id="dictDialog"><h2>Лични корекции</h2><p>Въведи по една дума на ред. Промените остават на този браузър и не променят оригиналния речник.</p><div class="field"><label>Допълнително разрешени думи</label><textarea id="addWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="field" style="margin-top:12px"><label>Забранени думи</label><textarea id="banWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="buttons"><button onclick="this.closest('dialog').close()">Отказ</button><button id="saveDict" class="primary">Запази</button></div></dialog>
+<dialog id="endDialog"><h2>Крайно класиране</h2><p id="finalWinner"></p><div id="finalScores" class="podium" aria-label="Почетна стълбичка"></div><div class="podium-base"></div><div class="buttons"><button id="newGame" class="primary">Нова игра</button><button onclick="this.closest('dialog').close()">Затвори</button></div></dialog>
+<dialog id="netDialog"><h2>Онлайн игра</h2><p id="netMessage" role="status" aria-live="polite"></p><div id="netSeats"></div>
+<div id="netHost" class="hidden"><div class="field"><label for="netSeat">Играч за покана</label><select id="netSeat"></select></div><button id="netOffer">Създай покана</button></div>
+<div id="netGuest" class="hidden"><p>Копирай поканата от домакина в полето по-долу.</p></div>
+<div class="field"><label for="netIn">Получен код (покана или отговор)</label><textarea id="netIn" autocomplete="off" autocapitalize="off" spellcheck="false" rows="3"></textarea></div>
+<div class="buttons"><button id="netAnswer">Генерирай отговор</button><button id="netAccept">Приеми отговор</button></div>
+<div class="field"><label for="netOut">Код за изпращане</label><textarea id="netOut" readonly rows="3"></textarea><button id="netCopy">Копирай кода</button></div>
+<p class="fineprint">Изпрати кода лично на приятеля си. Не е необходим акаунт.</p>
+<div class="buttons"><button id="netClose">Назад</button><button id="netStart" class="primary" disabled>Започни игра</button></div></dialog>
+<script id="lexicon" type="text/plain"></script>
+<script id="obsceneLexicon" type="text/plain">абдал
+абдали
+амфети
+анусу
+балък
+баси
+безмозъчен
+безмозъчни
+безмозъчно
+боклуко
+будала
+бътплъг
+вагинян
+гадино
+гадняр
+гадняри
+гаднярка
+гаргамел
+гейлорд
+глопак
+глопаци
+глупак
+глупако
+глупаци
+глупачка
+глупачки
+глупендер
+гнусар
+говнар
+говнари
+говнарка
+говно
+говното
+говняв
+говнян
+говняна
+говняната
+говняни
+говняните
+говняния
+говняният
+говняно
+говняното
+говняр
+говняри
+говнярите
+говнярю
+говняря
+говнярят
+грозофил
+гъз
+гъза
+гъзла
+гъзоблизец
+гъзове
+гъзовете
+гъзолизач
+гъзолизача
+гъзолизачи
+гъзолизачите
+гъзолизачо
+гъзолизачът
+гъзолизец
+гъзолизеца
+гъзолизецо
+гъзолизецът
+гъзолизци
+гъзолизците
+гъзът
+гьотверен
+гьотферен
+дебил
+дееба
+дейба
+джвръкла
+джендераст
+дизгинин
+дилдо
+допара
+дрисня
+дришла
+дришльо
+дришльовци
+дрольо
+дръгел
+дупара
+духачка
+еакулирам
+еба
+ебава
+ебавай
+ебавайки
+ебавайте
+ебавал
+ебавала
+ебавалата
+ебавали
+ебавалите
+ебавалия
+ебавалият
+ебавало
+ебавалото
+ебавам
+ебаваме
+ебаван
+ебавана
+ебаваната
+ебавани
+ебаваните
+ебавания
+ебаваният
+ебавано
+ебаваното
+ебават
+ебавате
+ебавах
+ебаваха
+ебавахме
+ебавахте
+ебаваш
+ебаваше
+ебаващ
+ебаваща
+ебаващата
+ебаващи
+ебаващите
+ебаващия
+ебаващият
+ебаващо
+ебаващото
+ебавка
+ебавката
+ебавки
+ебавките
+ебал
+ебала
+ебалата
+ебали
+ебалите
+ебалия
+ебалият
+ебалник
+ебалника
+ебалнико
+ебалникът
+ебалници
+ебалниците
+ебало
+ебалото
+ебан
+ебана
+ебаната
+ебане
+ебанета
+ебанетата
+ебането
+ебани
+ебаните
+ебания
+ебаният
+ебано
+ебаното
+ебаси
+ебат
+ебати
+ебах
+ебаха
+ебахме
+ебахте
+ебач
+ебача
+ебачи
+ебачите
+ебачо
+ебачът
+ебе
+ебейки
+ебели
+ебем
+ебете
+ебеш
+ебеше
+еби
+екстаси
+загубеняк
+загубеняци
+задник
+задника
+задници
+заеба
+заебава
+заебавай
+заебавам
+заебават
+заебаваш
+заебал
+заебала
+заебалата
+заебали
+заебалите
+заебалия
+заебалият
+заебало
+заебалото
+заебан
+заебана
+заебаната
+заебани
+заебаните
+заебания
+заебаният
+заебано
+заебаното
+заебат
+заебах
+заебаха
+заебахме
+заебахте
+заебе
+заебели
+заебем
+заебете
+заебеш
+заебеше
+заеби
+заебял
+заебяла
+заебяло
+заебях
+заебяха
+заебяхме
+заебяхте
+заскакао
+зленца
+злета
+ибем
+иби
+ибъ
+идиот
+идиоте
+идиоти
+идиотка
+идиотки
+идиотски
+идиотщина
+изеба
+изебал
+изебала
+изебалата
+изебали
+изебалите
+изебалия
+изебалият
+изебало
+изебалото
+изебан
+изебана
+изебаната
+изебани
+изебаните
+изебания
+изебаният
+изебано
+изебаното
+изебат
+изебах
+изебаха
+изебахме
+изебахте
+изебе
+изебели
+изебем
+изебете
+изебеш
+изебеше
+изеби
+изебял
+изебяла
+изебяло
+изебях
+изебяха
+изебяхме
+изебяхте
+изклатеняк
+изпедерасил
+изрод
+изроди
+изсера
+изсерат
+изсере
+изсерели
+изсерем
+изсерете
+изсереш
+изсереше
+изсери
+изсерял
+изсеряла
+изсеряло
+изсерях
+изсеряха
+изсеряхме
+изсеряхте
+изсра
+изсрал
+изсрала
+изсралата
+изсрали
+изсралите
+изсралия
+изсралият
+изсрало
+изсралото
+изсран
+изсрана
+изсраната
+изсрани
+изсраните
+изсрания
+изсраният
+изсрано
+изсраното
+изсрах
+изсраха
+изсрахме
+изсрахте
+йебанье
+капут
+капути
+келеш
+келеши
+келешче
+кефсиз
+кешкеме
+клиторис
+клитур
+кловн
+ковра
+копелдак
+копелдаци
+копеле
+копеленца
+копеленце
+копелета
+копиле
+кор
+кретен
+кретени
+кретенка
+кретенски
+кретену
+кривопишков
+куеер
+кур
+кура
+курац
+курва
+курвалък
+курвалъка
+курвалъкът
+курвалъци
+курвалъците
+курвар
+курвари
+курварин
+курварина
+курварино
+курваринът
+курварите
+курварски
+курварства
+курварствай
+курварствайки
+курварствайте
+курварствал
+курварствала
+курварствалата
+курварствали
+курварствалите
+курварствалия
+курварствалият
+курварствало
+курварствалото
+курварствам
+курварстваме
+курварстват
+курварствата
+курварствате
+курварствах
+курварстваха
+курварствахме
+курварствахте
+курварстваш
+курварстваше
+курварстващ
+курварстваща
+курварстващата
+курварстващи
+курварстващите
+курварстващия
+курварстващият
+курварстващо
+курварстващото
+курварство
+курварството
+курварствува
+курварствувай
+курварствувайки
+курварствувайте
+курварствувал
+курварствувала
+курварствували
+курварствувалия
+курварствувало
+курварствувам
+курварствуваме
+курварствуват
+курварствувате
+курварствувах
+курварствуваха
+курварствувахме
+курварствувахте
+курварствуваш
+курварствуваше
+курварствуващ
+курварствуваща
+курварствуващи
+курварствуващия
+курварствуващо
+курварче
+курварчета
+курварчетата
+курварчето
+курварю
+курваря
+курварят
+курвата
+курве
+курвенска
+курвенската
+курвенски
+курвенските
+курвенския
+курвенският
+курвенско
+курвенското
+курвенца
+курвенцата
+курвенце
+курвенцето
+курветата
+курветина
+курветината
+курветини
+курветините
+курветино
+курвето
+курви
+курвиметър
+курвите
+курвичка
+курвичката
+курвичке
+курвички
+курвичките
+курво
+курвоазие
+курвоазиета
+курвоазиетата
+курвоазието
+курволяк
+курволяка
+курволякът
+курволяци
+курволяците
+курец
+куро
+курове
+куровете
+курцоглави
+курът
+лайна
+лайнар
+лайнари
+лайнарите
+лайнарка
+лайнарска
+лайнарската
+лайнарски
+лайнарските
+лайнарския
+лайнарският
+лайнарско
+лайнарското
+лайнарщина
+лайнарщината
+лайнарщини
+лайнарщините
+лайнарю
+лайнаря
+лайнарят
+лайната
+лайнен
+лайнена
+лайнената
+лайнени
+лайнените
+лайнения
+лайненият
+лайнено
+лайненото
+лайненца
+лайненцата
+лайненце
+лайненцето
+лайно
+лайномет
+лайното
+лайношак
+лайноядец
+лайноядеца
+лайноядецо
+лайноядецът
+лайноядци
+лайноядците
+лайнце
+лайнян
+лайняна
+лайняната
+лайняни
+лайняните
+лайняния
+лайняният
+лайняно
+лайняното
+лайняр
+лесбо
+лсд
+льохман
+мадо
+майната
+малоумен
+малоумна
+малоумни
+малоумник
+малоумница
+малоумници
+малоумно
+мамалюга
+мамурлук
+манаф
+марикон
+мафетамин
+мет
+мизерник
+миндил
+мирене
+мочко
+мръсник
+мръсница
+мръсници
+мухльо
+мухльовци
+мъде
+мъди
+мъдо
+мъдьо
+мъдя
+мърла
+мърли
+мърльо
+мърльовци
+наеба
+наебал
+наебала
+наебалата
+наебали
+наебалите
+наебалия
+наебалият
+наебало
+наебалото
+наебан
+наебана
+наебаната
+наебани
+наебаните
+наебания
+наебаният
+наебано
+наебаното
+наебат
+наебах
+наебаха
+наебахме
+наебахте
+наебе
+наебели
+наебем
+наебете
+наебеш
+наебеше
+наеби
+наебял
+наебяла
+наебяло
+наебях
+наебяха
+наебяхме
+наебяхте
+накозен
+накозена
+накозено
+насера
+насерат
+насере
+насерели
+насерем
+насерете
+насереш
+насереше
+насери
+насерял
+насеряла
+насеряло
+насерях
+насеряха
+насеряхме
+насеряхте
+насра
+насрал
+насрала
+насралата
+насрали
+насралите
+насралия
+насралият
+насрало
+насралото
+насран
+насрана
+насраната
+насрани
+насраните
+насрания
+насраният
+насрано
+насраното
+насрах
+насраха
+насрахме
+насрахте
+нахуйник
+нашушена
+негър
+недоебан
+недоебана
+недоебаната
+недоебани
+недоебаните
+недоебания
+недоебаният
+недоебано
+недоебаното
+недоклатен
+недоклатена
+недоклатени
+олигофрен
+олигофрени
+осера
+осерат
+осере
+осерели
+осерем
+осерете
+осереш
+осереше
+осери
+осерял
+осеряла
+осеряло
+осерях
+осеряха
+осеряхме
+осеряхте
+осра
+осрал
+осрала
+осралата
+осрали
+осралите
+осралия
+осралият
+осрало
+осралото
+осран
+осрана
+осраната
+осрани
+осраните
+осрания
+осраният
+осрано
+осраното
+осрах
+осраха
+осрахме
+осрахте
+откачалка
+отрепка
+отрепки
+отрепко
+педегей
+педер
+педерас
+педераски
+педераслъци
+педераст
+педераста
+педерасте
+педерасти
+педерастиера
+педерастии
+педерастиите
+педерастийка
+педерастийката
+педерастийки
+педерастийките
+педерастите
+педерастия
+педерастията
+педерастка
+педерастката
+педерастки
+педерастките
+педерасткия
+педерасткият
+педерастко
+педерасткото
+педерастлък
+педерастлъка
+педерастлъкът
+педерастлъци
+педерастлъците
+педерастче
+педерастчета
+педерастчетата
+педерастчето
+педерастът
+педерахулник
+педеру
+педеруга
+педеругата
+педеруги
+педеругите
+педеруго
+педерунгел
+пеерас
+пидал
+пидали
+пикла
+пикльо
+пикльовци
+пиклю
+пикоч
+пимпек
+писс
+пиче
+пичка
+пичкарлък
+пичката
+пичке
+пички
+пичките
+пичко
+пишонка
+повращам
+посера
+посерат
+посере
+посерели
+посерем
+посерете
+посереш
+посереше
+посери
+посерял
+посеряла
+посеряло
+посерях
+посеряха
+посеряхме
+посеряхте
+посра
+посрал
+посрала
+посралата
+посрали
+посралите
+посралия
+посралият
+посрало
+посралото
+посран
+посрана
+посраната
+посрани
+посраните
+посрания
+посраният
+посрано
+посраното
+посрах
+посраха
+посрахме
+посрахте
+потка
+потки
+прееба
+преебава
+преебавай
+преебавайки
+преебавайте
+преебавал
+преебавала
+преебавалата
+преебавали
+преебавалите
+преебавалия
+преебавалият
+преебавало
+преебавалото
+преебавам
+преебаваме
+преебаван
+преебавана
+преебаваната
+преебавани
+преебаваните
+преебавания
+преебаваният
+преебавано
+преебаваното
+преебават
+преебавате
+преебавах
+преебаваха
+преебавахме
+преебавахте
+преебаваш
+преебаваше
+преебаващ
+преебаваща
+преебаващата
+преебаващи
+преебаващите
+преебаващия
+преебаващият
+преебаващо
+преебаващото
+преебал
+преебала
+преебалата
+преебали
+преебалите
+преебалия
+преебалият
+преебало
+преебалото
+преебан
+преебана
+преебаната
+преебани
+преебаните
+преебания
+преебаният
+преебано
+преебаното
+преебат
+преебах
+преебаха
+преебахме
+преебахте
+преебе
+преебели
+преебем
+преебете
+преебеш
+преебеше
+прееби
+преебял
+преебяла
+преебяло
+преебях
+преебяха
+преебяхме
+преебяхте
+прирубница
+проклетство
+простак
+простако
+простаци
+простачка
+простачки
+проститутке
+пръдва
+пръдвай
+пръдвайки
+пръдвайте
+пръдвал
+пръдвала
+пръдвалата
+пръдвали
+пръдвалите
+пръдвалия
+пръдвалият
+пръдвало
+пръдвалото
+пръдвам
+пръдваме
+пръдват
+пръдвате
+пръдвах
+пръдваха
+пръдвахме
+пръдвахте
+пръдваш
+пръдваше
+пръдващ
+пръдваща
+пръдващата
+пръдващи
+пръдващите
+пръдващия
+пръдващият
+пръдващо
+пръдващото
+пръдла
+пръдлата
+пръдли
+пръдлив
+пръдлива
+пръдливата
+пръдливи
+пръдливите
+пръдливия
+пръдливият
+пръдливо
+пръдливото
+пръдлите
+пръдльо
+пръдльовци
+пръдльовците
+пръдльото
+пръдна
+пръднал
+пръднала
+пръдналата
+пръднали
+пръдналите
+пръдналия
+пръдналият
+пръднало
+пръдналото
+пръднат
+пръднах
+пръднаха
+пръднахме
+пръднахте
+пръдне
+пръднел
+пръднела
+пръднели
+пръднело
+пръднем
+пръднете
+пръднех
+пръднеха
+пръднехме
+пръднехте
+пръднеш
+пръднеше
+пръдни
+пръдните
+пръдня
+пръднята
+путе
+путка
+путката
+путки
+путките
+путко
+путо
+путчица
+путчицата
+путчице
+путчици
+путчиците
+путьо
+пърдейки
+пърдели
+пърделите
+пърделия
+пърделият
+пърдене
+пърденета
+пърденетата
+пърденето
+пърдени
+пърдените
+пърдете
+пърдеше
+пърди
+пърдим
+пърдите
+пърдиш
+пърдя
+пърдял
+пърдяла
+пърдялата
+пърдяло
+пърдялото
+пърдян
+пърдяна
+пърдяната
+пърдяния
+пърдяният
+пърдяно
+пърдяното
+пърдят
+пърдях
+пърдяха
+пърдяхме
+пърдяхте
+пърдящ
+пърдяща
+пърдящата
+пърдящи
+пърдящите
+пърдящия
+пърдящият
+пърдящо
+пърдящото
+ракун
+ритка
+садомазо
+самоубиство
+селчо
+сера
+серат
+сере
+серейки
+серели
+серем
+серете
+сереш
+сереше
+сери
+серял
+серяла
+серяло
+серях
+серяха
+серяхме
+серяхте
+сиренясал
+сиса
+скапаняк
+скапаняци
+смешник
+смешнико
+смотаняк
+смотаняци
+смотанячка
+смрадливец
+смрадливци
+сополанко
+сополанковци
+спароток
+спектърнет
+спермовоз
+спермозавър
+сра
+срал
+срала
+сралата
+срали
+сралите
+сралия
+сралият
+срало
+сралото
+сран
+срана
+сраната
+сране
+сранета
+сранетата
+срането
+срани
+сраните
+срания
+сраният
+срано
+сраното
+срах
+сраха
+срахме
+срахте
+тапанар
+тапанари
+тапанарски
+тапанарско
+татар
+ташак
+ташака
+ташакът
+тъпак
+тъпако
+тъпанар
+тъпанари
+тъпанарка
+тъпанарски
+тъпанарско
+тъпаци
+тъпачка
+тъпачки
+тъпотия
+тъпунгер
+тъпчо
+убиство
+уй
+умрети
+урод
+уроди
+усерко
+усра
+усран
+факю
+федърка
+фекалира
+феллате
+фистинг
+хамас
+хемероиди
+хенджоб
+хенди
+хой
+хуй
+хуйне
+хуйня
+хуйове
+хуйовете
+хуйче
+хуйчета
+хуя
+хуят
+хюмнар
+хюмне
+цици
+чекиджии
+чекиджиите
+чекиджийо
+чекиджийска
+чекиджийската
+чекиджийски
+чекиджийските
+чекиджийския
+чекиджийският
+чекиджийско
+чекиджийското
+чекиджия
+чекиджията
+чекии
+чекиите
+чекия
+чекията
+червераст
+чикибоец
+чикиджии
+чикиджия
+чикии
+чикий
+чикия
+чифут
+чоребе
+шаврантия
+шафрантия
+швестер
+швестерка
+шееба
+шейба
+шибан
+шибана
+шибаната
+шибане
+шибането
+шибани
+шибаните
+шибания
+шибаният
+шибанията
+шибано
+шибаното
+шибаняк
+шибаняка
+шибаняко
+шибанякът
+шибаняци
+шибаняците
+шматка
+шматко
+шунда
+шундата
+шунди
+шундите
+шундичка
+шундичката
+шундичке
+шундички
+шундичките
+шундо
+щпендел
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), N=15, MID=7, RACK=7, ALL='абвгдежзийклмнопрстуфхцчшщъьюя';
+const LETTERS={а:[9,1],б:[3,2],в:[4,2],г:[3,3],д:[4,2],е:[8,1],ж:[2,4],з:[2,4],и:[8,1],й:[1,5],к:[3,2],л:[3,2],м:[4,2],н:[4,1],о:[9,1],п:[4,1],р:[4,1],с:[4,1],т:[5,1],у:[3,5],ф:[1,9],х:[1,5],ц:[1,8],ч:[2,5],ш:[1,8],щ:[1,9],ъ:[2,3],ь:[1,9],ю:[1,8],я:[2,5],'?':[2,0]};
+const BAG_TOTAL=Object.values(LETTERS).reduce((sum,[n])=>sum+n,0);
+const SAVE='slovo.game.v2', CUSTOM='slovo.dict.v1', MODE_PREF='slovo.dict.mode.v1'; let lex=[],dict=new Set(),allowed=new Set(),banned=new Set(),state=null,pending=new Map(),selected=null,exchangeMode=false,exchangeIds=new Set(),privacy=false,epoch=0,timerHandle=null,lastNotice='',loaded=false,serial=0;
+// Manual signaling; one reliable encrypted data channel per remote seat.
+const NET_PROTOCOL='SLOVO-1.29', NET_STUN=[{urls:'stun:stun.l.google.com:19302'}];
+let net=null,netWake=null,netWakePending=false;
+async function netKeepAwake(){if(!net?.started||state?.finished||document.hidden||!navigator.wakeLock||netWake||netWakePending)return;netWakePending=true;try{const lock=await navigator.wakeLock.request('screen');if(!net?.started||state?.finished||document.hidden){await lock.release();return}netWake=lock;lock.addEventListener('release',()=>{if(netWake===lock)netWake=null})}catch{}finally{netWakePending=false}}
+function netReleaseAwake(){const lock=netWake;netWake=null;lock?.release().catch(()=>{})}
+document.addEventListener('visibilitychange',netKeepAwake);
+const netOpen=p=>p?.dc?.readyState==='open'&&Date.now()-p.seen<10000;
+function netReady(){return !net||net.role==='host'&&net.slots.every(i=>netOpen(net.peers.get(i)))||net.role==='guest'&&netOpen(net.peer)&&net.ready===true}
+function netCanAct(){return !net||netReady()&&!net.waiting&&state.turn===net.seat}
+function netStatus(s){$('netMessage').textContent=s}
+function netCode(obj){return btoa(JSON.stringify(obj))}
+function netDecode(s,kind){if(s.length>200000)throw Error('Кодът е прекалено дълъг.');let m;try{m=JSON.parse(atob(s.trim().replace(/\s/g,'')))}catch{throw Error('Невалиден код.')}if(m.p!==NET_PROTOCOL||m.kind!==kind||!Number.isInteger(m.seat)||m.seat<1||m.seat>3||typeof m.sid!=='string'||m.sdp?.type!==kind||typeof m.sdp.sdp!=='string')throw Error('Невалиден код или различна версия.');return m}
+function netSend(p,m){if(p?.dc?.readyState!=='open')return false;try{const s=JSON.stringify(m);if(s.length>2000000)throw Error('Прекалено голямо съобщение');for(let i=0;i<s.length;i+=10000)p.dc.send(JSON.stringify([i+10000>=s.length,s.slice(i,i+10000)]));return true}catch{return false}}
+function netBroadcast(m){if(net?.role==='host')for(const p of net.peers.values())netSend(p,m)}
+function netSnapshot(){if(net?.role!=='host'||!net.started||!state)return;net.rev++;netBroadcast({type:'state',rev:net.rev,state,ready:netReady(),allow:[...allowed],ban:[...banned]})}
+function netUpdate(){if(!net)return;
+ if(net.role==='host'){
+  const ready=netReady();$('netSeats').textContent=net.slots.map(i=>net.names[i]+' — '+(netOpen(net.peers.get(i))?'свързан':'изчакване')).join('\n');
+  $('netStart').disabled=net.started||!ready;$('netOffer').disabled=!!net.busy||netOpen(net.peers.get(+$('netSeat').value));$('netAccept').disabled=!!net.busy||!net.peers.get(+$('netSeat').value);
+  if(net.started&&ready!==net.lastReady){net.lastReady=ready;netBroadcast({type:'clock',rev:net.rev,remaining:state.remaining,ready,busy:!!hintRun});if(!ready){epoch++;hintRun=null;disposeBotWorker();clearInterval(timerHandle)}else{netSnapshot();startTimer();if(player().bot&&!state.finished&&netReady()&&net?.role!=='guest'){const token=epoch;setTimeout(()=>botMove(token),180)}}if(!$('game').classList.contains('hidden')){updateButtons();renderRack()}}
+ }else{
+  $('netSeats').textContent=netOpen(net.peer)?'Връзка с домакина':'Изчакване на домакина';
+ }
+ if(net.started&&state){if(state.finished)netReleaseAwake();else void netKeepAwake();const ready=netReady();$('bagInfo').textContent=ready?'Онлайн · '+state.players[net.seat].name:'Онлайн · връзката е прекъсната / пауза';$('netGameBtn').classList.remove('hidden');if(!ready&&$('blankDialog').open)$('blankDialog').close()}
+}
+function netClosePeer(p){if(!p)return;try{p.dc?.close();p.pc.close()}catch{}}
+function netLeave(){const n=net;net=null;netReleaseAwake();if(!n)return;clearInterval(n.loop);if(n.role==='host')for(const p of n.peers.values())netClosePeer(p);else{netClosePeer(n.peer);const custom=storageGet(CUSTOM)||{};allowed=new Set(custom.allow||[]);banned=new Set(custom.ban||[]);dictRevision++}if($('netDialog').open)$('netDialog').close();$('netGameBtn').classList.add('hidden');$('dictEditBtn').disabled=false}
+function netLoop(){if(!net)return;if(net.role==='host'){netUpdate();if(net.started)netBroadcast({type:'clock',rev:net.rev,remaining:state.remaining,ready:netReady(),busy:!!hintRun});else netBroadcast({type:'ping'})}else{netSend(net.peer,{type:'ping'});const ready=netReady();if(net.started&&ready!==net.lastReady){net.lastReady=ready;updateButtons();renderRack()}netUpdate()}}
+function netAttach(p,dc){p.dc=dc;p.seen=Date.now();dc.onopen=()=>{p.seen=Date.now();if(net?.role==='host'&&net.peers.get(p.seat)===p){netUpdate();if(net.started){netSend(p,{type:'state',rev:net.rev,state,ready:netReady(),allow:[...allowed],ban:[...banned]});netUpdate()}}else if(net?.peer===p){netStatus('Свързан. Изчакай домакинът да започне.');netUpdate()}};dc.onclose=()=>{p.seen=0;netUpdate()};dc.onerror=()=>{p.seen=0;netUpdate()};dc.onmessage=e=>{if(!net||net.role==='host'&&net.peers.get(p.seat)!==p||net.role==='guest'&&net.peer!==p)return;try{const f=JSON.parse(e.data);if(!Array.isArray(f)||typeof f[0]!=='boolean'||typeof f[1]!=='string')return;p.buf=(p.buf||'')+f[1];if(p.buf.length>2000000){p.buf='';return}if(!f[0])return;const m=JSON.parse(p.buf);p.buf='';p.seen=Date.now();netReceive(p,m)}catch{p.buf=''}}}
+function netPeer(seat){const pc=new RTCPeerConnection({iceServers:NET_STUN});const p={pc,seat,seen:Date.now(),buf:''};pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))p.seen=0;if(pc.connectionState==='failed')netStatus('Директната връзка не се установи. Опитай нова покана или друга мрежа.');netUpdate()};return p}
+async function netGather(pc){if(pc.iceGatheringState==='complete')return;await new Promise(resolve=>{let t;const done=()=>{clearTimeout(t);pc.removeEventListener('icegatheringstatechange',check);resolve()};const check=()=>{if(pc.iceGatheringState==='complete')done()};pc.addEventListener('icegatheringstatechange',check);t=setTimeout(done,12000);check()})}
+function netView(role){$('netAnswer').classList.toggle('hidden',role!=='guest');$('netAccept').classList.toggle('hidden',role!=='host');$('netStart').classList.toggle('hidden',role!=='host');$('netHost').classList.toggle('hidden',role!=='host');$('netGuest').classList.toggle('hidden',role!=='guest');$('netMessage').textContent='';$('netOut').value='';$('netIn').value='';$('netSeats').textContent='';$('netDialog').showModal()}
+function netHostLobby(){if(!loaded)return;if(!window.RTCPeerConnection){alert('Браузърът не поддържа WebRTC.');return}if(net)netLeave();const rows=[...$('playerFields').children];const slots=rows.map((r,i)=>i>0&&r.children[1].value==='human'?i:-1).filter(i=>i>0);if(!slots.length||rows[0].children[1].value==='bot'){alert('За онлайн игра играч 1 и поне още един трябва да са хора.');return}
+ net={role:'host',seat:0,sid:Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16)).join('-'),slots,names:rows.map((r,i)=>r.children[0].value.trim()||'Играч '+(i+1)),peers:new Map(),rev:0,started:false};$('netSeat').replaceChildren();for(const i of slots){const o=document.createElement('option');o.value=i;o.textContent=net.names[i];$('netSeat').append(o)}netView('host');net.loop=setInterval(netLoop,1000);netUpdate();netStatus('Избери играч и създай покана. Изпрати кода и постави получения отговор.')
+}
+function netGuestLobby(){if(!loaded)return;if(!window.RTCPeerConnection){alert('Браузърът не поддържа WebRTC.');return}if(net)netLeave();net={role:'guest',seat:-1,rev:-1,started:false,ready:false};netView('guest');net.loop=setInterval(netLoop,1000);netStatus('Постави поканата от домакина и му изпрати генерирания отговор.')}
+async function netOffer(){const n=net;if(!n||n.role!=='host'||n.busy)return;const seat=+$('netSeat').value;if(netOpen(n.peers.get(seat)))return;n.busy=true;netUpdate();$('netOut').value='';$('netIn').value='';netStatus('Създаване на покана… (до 12 сек.)');
+ try{netClosePeer(n.peers.get(seat));const p=netPeer(seat);n.peers.set(seat,p);netAttach(p,p.pc.createDataChannel('slovo'));await p.pc.setLocalDescription(await p.pc.createOffer());await netGather(p.pc);if(net!==n)return;if(!p.pc.localDescription.sdp.includes('a=candidate:'))throw Error('Не са намерени мрежови адреси. Провери връзката и опитай отново.');p.offer=netCode({p:NET_PROTOCOL,kind:'offer',sid:n.sid,seat,sdp:p.pc.localDescription.toJSON()});$('netOut').value=p.offer;netStatus('Изпрати поканата на избрания играч и постави неговия отговор.')}catch(e){if(net===n)netStatus('Неуспешна покана: '+e.message)}finally{n.busy=false;if(net===n)netUpdate()}}
+async function netAnswer(){const n=net;if(!n||n.role!=='guest'||n.busy)return;n.busy=true;$('netAnswer').disabled=true;try{const m=netDecode($('netIn').value,'offer');netClosePeer(n.peer);n.ready=false;n.rev=-1;n.sid=m.sid;n.seat=m.seat;const p=netPeer(m.seat);n.peer=p;p.pc.ondatachannel=e=>netAttach(p,e.channel);netStatus('Създаване на отговор… (до 12 сек.)');await p.pc.setRemoteDescription(m.sdp);await p.pc.setLocalDescription(await p.pc.createAnswer());await netGather(p.pc);if(net!==n)return;if(!p.pc.localDescription.sdp.includes('a=candidate:'))throw Error('Не са намерени мрежови адреси. Провери връзката и опитай отново.');$('netOut').value=netCode({p:NET_PROTOCOL,kind:'answer',sid:n.sid,seat:n.seat,sdp:p.pc.localDescription.toJSON()});netStatus('Изпрати отговора на домакина.')}catch(e){if(net===n)netStatus('Грешка: '+e.message)}finally{n.busy=false;$('netAnswer').disabled=false}}
+async function netAccept(){const n=net;if(!n||n.role!=='host'||n.busy)return;n.busy=true;netUpdate();try{const m=netDecode($('netIn').value,'answer'),p=n.peers.get(m.seat);if(m.sid!==n.sid||m.seat!==+$('netSeat').value||!p||p.pc.signalingState!=='have-local-offer')throw Error('Отговорът не е за тази покана.');await p.pc.setRemoteDescription(m.sdp);if(net===n)netStatus('Свързване…')}catch(e){if(net===n)netStatus('Грешка: '+e.message)}finally{n.busy=false;if(net===n)netUpdate()}}
+function netRequest(action,payload={}){if(net?.role!=='guest'||!canAct())return;net.waiting=true;updateButtons();if(!netSend(net.peer,{type:'act',rev:net.rev,action,...payload})){net.waiting=false;notice('Връзката е прекъсната.',true);updateButtons()}}
+function netReceive(p,m){if(!m||typeof m.type!=='string')return;
+ if(m.type==='ping'){netSend(p,{type:'pong'});return}if(m.type==='pong')return;
+ if(net.role==='host'){
+  if(m.type!=='act'||!net.started)return;
+  const reject=msg=>netSend(p,{type:'error',message:msg,rev:net.rev});
+  if(!netReady()||hintRun||state.finished||state.turn!==p.seat||m.rev!==net.rev)return reject('Ходът вече не е активен.');
+  if(m.action==='pass'){pass();return}
+  if(m.action==='hint'){if(!hintAvailable())return reject('Няма подсказки.');void useHint(true).then(()=>{if(net?.role==='host'&&net.rev===m.rev)reject(lastNotice||'Подсказката е запазена.')});return}
+  if(m.action==='play'){
+   if(!Array.isArray(m.tiles)||m.tiles.length<1||m.tiles.length>7)return reject('Невалиден ход.');
+   const placements=new Map(),used=new Set();
+   for(const a of m.tiles){if(!a||!Number.isInteger(a.i)||a.i<0||a.i>=225||state.board[a.i]||placements.has(a.i)||used.has(a.id))return reject('Невалидни полета.');const t=player().rack.find(t=>t.id===a.id);if(!t||t.c==='?'&&(typeof a.as!=='string'||a.as.length!==1||!ALL.includes(a.as)))return reject('Невалидна плочка.');used.add(t.id);placements.set(a.i,t.c==='?'?{...t,as:a.as}:t)}
+   const r=evaluate(placements,state.verify);if(r.error)return reject(r.error);commit(placements);return
+  }
+  if(m.action==='exchange'){if(!exchangeAllowed()||state.bag.length<7||!Array.isArray(m.ids)||!m.ids.length||m.ids.length>7||new Set(m.ids).size!==m.ids.length||!m.ids.every(id=>player().rack.some(t=>t.id===id)))return reject('Невалидна размяна.');exchangeIds=new Set(m.ids);doExchange();return}
+  return reject('Непознат ход.');
+ }
+ if(m.type==='state'){
+  if(!Number.isInteger(m.rev)||m.rev<net.rev||!m.state||m.state.version!==2||!Array.isArray(m.state.board)||m.state.board.length!==225||!Array.isArray(m.state.players)||!m.state.players[net.seat])return;
+  const first=!net.started;net.started=true;net.ready=m.ready===true;net.waiting=false;net.rev=m.rev;epoch++;clearInterval(timerHandle);clearSelection();if($('blankDialog').open)$('blankDialog').close();
+  state=m.state;allowed=new Set(Array.isArray(m.allow)?m.allow:[]);banned=new Set(Array.isArray(m.ban)?m.ban:[]);if(first||activeMode!==state.dictionaryMode||activeObscene!==state.obsceneEnabled)activateDictionary(state.dictionaryMode,state.obsceneEnabled);privacy=false;$('privacy').classList.add('hidden');if(first||$('game').classList.contains('hidden'))showGame();if($('netDialog').open)$('netDialog').close();$('dictEditBtn').disabled=true;notice('');render();netUpdate();if(state.finished)showFinalResults();return
+ }
+ if(m.type==='clock'&&net.started&&m.rev===net.rev){const before=net.ready,old=state.remaining;net.ready=m.ready===true;state.remaining=m.remaining;renderTimer();if(state.turn===net.seat&&old!==m.remaining)playTimerCue(m.remaining);if(before!==net.ready){updateButtons();renderRack()}if(m.busy&&net.waiting)notice('Търсене на най-резултатния ход…');netUpdate();return}
+ if(m.type==='error'&&m.rev===net.rev){net.waiting=false;notice(m.message,true);updateButtons()}
+}
+function netDialogAgain(){if(!net)return;netView(net.role);if(net.role==='host')$('netOut').value=net.peers.get(+$('netSeat').value)?.offer||'';netUpdate();netStatus(net.role==='host'?'При прекъсване създай нова покана за същия играч.':'При прекъсване постави новата покана от домакина.')}
+function netSetupUI(){
+ $('hostBtn').onclick=netHostLobby;$('joinBtn').onclick=netGuestLobby;$('netOffer').onclick=netOffer;$('netAnswer').onclick=netAnswer;$('netAccept').onclick=netAccept;$('netGameBtn').onclick=netDialogAgain;
+ $('netSeat').onchange=()=>{$('netOut').value=net?.peers?.get(+$('netSeat').value)?.offer||'';$('netIn').value='';netUpdate()};
+ $('netCopy').onclick=async()=>{const el=$('netOut');if(!el.value)return;try{await navigator.clipboard.writeText(el.value);netStatus('Кодът е копиран.')}catch{el.focus();el.select();netStatus('Копирай маркирания код.')}};
+ $('netStart').onclick=()=>{if(net?.role!=='host'||!netReady()||net.started)return;net.started=true;net.lastReady=true;$('netDialog').close();newState(true)};
+ $('netClose').onclick=()=>{if(net?.started)$('netDialog').close();else netLeave()};
+ $('netDialog').addEventListener('cancel',e=>{e.preventDefault();if(net?.started)$('netDialog').close();else netLeave()});
+}
+
+function storageGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+function storageSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+function storageRemove(k){try{localStorage.removeItem(k)}catch{}}
+function norm(w){return w.trim().normalize('NFC').toLowerCase().replace(/\u0301/g,'')}
+function validFormat(w){return /^[а-я]{2,15}$/.test(w)}
+const MODE_NAMES={standard:'Стандартен',expanded:'Разширен'};
+let allLex=[],modeFlags=null,activeMode=null,activeObscene=false,modeCounts={standard:0,expanded:0},obsceneWords=[],obsceneSet=new Set();
+let hintRun=null;
+let manualTarget=-1,highlightedMove=-1,highlightedCells=new Set(),historyState=null,historyLength=-1,scoreSignature='',timerLast=0,timerMs=0;
+const cellSignatures=Array(N*N).fill(null);
+const formatCount=n=>new Intl.NumberFormat('bg-BG').format(n);
+function dictionaryCounts(mode,include=false){return modeCounts[mode]+(include?obsceneWords.length:0)}
+function mergeSorted(a,b){const out=[];let i=0,j=0;while(i<a.length&&j<b.length){if(a[i]<b[j])out.push(a[i++]);else if(b[j]<a[i])out.push(b[j++]);else{out.push(a[i++]);j++}}while(i<a.length)out.push(a[i++]);while(j<b.length)out.push(b[j++]);return out}
+function activateDictionary(mode,include=false){
+  if(!Object.hasOwn(MODE_NAMES,mode))mode='standard';
+  include=include===true;
+  if(activeMode!==mode||activeObscene!==include){
+    const base=allLex.filter((w,i)=>(mode==='expanded'||modeFlags[i]===1)&&!obsceneSet.has(w));
+    lex=include?mergeSorted(base,obsceneWords):base;
+    dict=new Set(lex);activeMode=mode;activeObscene=include;
+  }
+  $('dictCount').textContent=MODE_NAMES[mode]+(include?' + неприлични':'')+' · '+formatCount(lex.length)+' словоформи';
+  $('dictResult').textContent='';$('dictInput').value='';
+}
+function refreshModeInfo(){
+ const mode=$('dictMode').value,include=$('obsceneEnabled').checked;
+ for(const m of ['standard','expanded'])$('dictMode').querySelector('[value="'+m+'"]').textContent=MODE_NAMES[m]+' · '+formatCount(dictionaryCounts(m,include));
+ $('dictModeInfo').textContent=mode==='expanded'?'Включва и редки, диалектни, остарели и други допълнителни форми.':'Без изрично означени редки, остарели и диалектни форми, когато няма друга употреба.';
+ $('loadText').textContent='Готово · '+formatCount(dictionaryCounts(mode,include))+' словоформи · изцяло офлайн';
+}
+function baseWordOK(w){return dict.has(w)}
+function optionAllows(w){return activeObscene||!obsceneSet.has(w)}
+function wordOK(w){return validFormat(w)&&optionAllows(w)&&!banned.has(w)&&(allowed.has(w)||baseWordOK(w))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function bag(){return shuffle(Object.entries(LETTERS).flatMap(([c,[n,v]])=>Array.from({length:n},()=>({id:++serial,c,v}))))}
+function bonusAt(r,c){if(r===MID&&c===MID)return 'center';const x=Math.abs(r-MID),y=Math.abs(c-MID),a=Math.min(x,y),b=Math.max(x,y);
+ if((a===0&&b===7)||(a===5&&b===5))return 'w3';
+ if((a===3&&b===6)||(a===2&&b===2)||(a===0&&b===4)||(a===7&&b===7))return 'w2';
+ if((a===1&&b===5)||(a===3&&b===3)||(a===4&&b===7))return 'l3';
+ if((a===0&&b===2)||(a===1&&b===7)||(a===2&&b===5)||(a===4&&b===4)||(a===1&&b===3))return 'l2';
+ return '';}
+const B=Array.from({length:N*N},(_,i)=>bonusAt(Math.floor(i/N),i%N));
+function rc(i){return [Math.floor(i/N),i%N]}
+function step(i,d,s=1){const[r,c]=rc(i);let nr=r+(d===N?s:0),nc=c+(d===1?s:0);return nr>=0&&nr<N&&nc>=0&&nc<N?nr*N+nc:-1}
+function tileAt(i,placements){return placements.get(i)||state.board[i]}
+function letter(t){return t.as||t.c}
+function lineAt(i,d,placements){let start=i,prev;while((prev=step(start,d,-1))!==-1&&tileAt(prev,placements))start=prev;let ids=[],p=start;while(p!==-1&&tileAt(p,placements)){ids.push(p);p=step(p,d)}return ids;}
+function evaluate(placements,check=true){if(!placements.size)return {error:'Постави поне една буква.'};const ids=[...placements.keys()],rows=ids.map(i=>rc(i)[0]),cols=ids.map(i=>rc(i)[1]);const horizontal=rows.every(v=>v===rows[0]),vertical=cols.every(v=>v===cols[0]);if(!horizontal&&!vertical)return {error:'Буквите трябва да са в един ред или колона.'};
+ if(ids.some(i=>state.board[i]))return {error:'Това поле вече е заето.'};
+ const occupied=state.board.some(Boolean);if(!occupied&&!placements.has(MID*N+MID))return {error:'Първата дума трябва да минава през ★.'};
+ if(occupied&&!ids.some(i=>[step(i,1),step(i,1,-1),step(i,N),step(i,N,-1)].some(j=>j!==-1&&state.board[j])))return {error:'Свържи думата с вече поставена буква.'};
+ const dir=horizontal?1:N, main=lineAt(ids[0],dir,placements);
+ if(!ids.every(i=>main.includes(i)))return {error:'Не оставяй празнини между буквите.'};
+ const lines=[];if(main.length>1)lines.push(main);for(const i of ids){const cross=lineAt(i,dir===1?N:1,placements);if(cross.length>1)lines.push(cross)}
+ if(!lines.length)return {error:'Думата трябва да има поне две букви.'};
+ const words=lines.map(line=>line.map(i=>letter(tileAt(i,placements))).join(''));
+ const excluded=words.filter(w=>!optionAllows(w));if(excluded.length)return {error:'Неприличните думи са изключени.',bad:excluded};
+ if(check){const bad=words.filter(w=>!wordOK(w));if(bad.length)return {error:'Непозната дума: '+bad.map(w=>w.toUpperCase()).join(', ')+'.',bad}}
+ let score=0;for(const line of lines){let base=0,mult=1;for(const i of line){let v=tileAt(i,placements).v;if(placements.has(i)){if(B[i]==='l2')v*=2;if(B[i]==='l3')v*=3;if(B[i]==='w2'||B[i]==='center')mult*=2;if(B[i]==='w3')mult*=3}base+=v}score+=base*mult}
+ if(placements.size===RACK)score+=50;return {words,score,lines};}
+function fill(p){while(p.rack.length<RACK&&state.bag.length)p.rack.push(state.bag.pop())}
+function player(){return state.players[state.turn]}
+function notice(msg,err=false){lastNotice=msg;$('status').textContent=msg;$('status').classList.toggle('err',err)}
+function clearSelection(){pending.clear();selected=null;manualTarget=-1;exchangeMode=false;exchangeIds.clear()}
+function save(){if(!state)return;if(net){if(net.role==='host')netSnapshot();netUpdate();return;}const ok=storageSet(SAVE,state);$('bagInfo').textContent=(ok?'Автоматично запазване · офлайн':'Локалното запазване е недостъпно в този браузър.')}
+function history(action,score=0,words=[],lines=[]){
+ state.history.push({name:player().name,action,score,words,cells:[...new Set(lines.flat())]});
+ if(lines.length){highlightedMove=-1;highlightedCells.clear()}
+}
+function showFinalResults(){if(!state?.finished)return;const final=(state.final||state.players.map(p=>({name:p.name,score:p.score,before:p.score,deduction:0,bot:p.bot}))).slice().sort((a,b)=>b.score-a.score);let lastScore=null,rank=0;
+ final.forEach((p,i)=>{if(i===0||p.score!==lastScore)rank=i+1;p.rank=rank;lastScore=p.score});
+ const winners=final.filter(p=>p.rank===1);
+ $('finalWinner').textContent=winners.length===1?'Победител: '+winners[0].name:'Общо първо място: '+winners.map(p=>p.name).join(' и ');
+ const order=final.length>1?[final[1],final[0],...final.slice(2)]:final;
+ $('finalScores').replaceChildren();for(const p of order){const item=document.createElement('div');item.className='podium-place rank-'+p.rank;item.style.setProperty('--step',(p.rank===1?116:p.rank===2?85:p.rank===3?62:42)+'px');
+ const person=document.createElement('div');person.className='podium-person';person.textContent=p.bot?'К':p.name.slice(0,1).toUpperCase();
+ const name=document.createElement('div');name.className='podium-name';name.textContent=p.name;
+ const score=document.createElement('div');score.className='podium-score';score.textContent=p.score+' т.';
+ const deduct=document.createElement('div');deduct.className='podium-deduction';deduct.textContent=p.bonus?'+'+p.bonus+' т. бонус':p.deduction?'−'+p.deduction+' т. от букви':'Без приспадане';
+ const step=document.createElement('div');step.className='podium-step';step.textContent=p.rank;item.append(person,name,score,deduct,step);$('finalScores').append(item)}
+ if(!$('endDialog').open)$('endDialog').showModal()
+}
+function endGame(finisher=null){if(!state||state.finished)return;epoch++;hintRun=null;disposeBotWorker();state.finished=true;privacy=false;$('privacy').classList.add('hidden');
+ const remaining=state.players.map((p,i)=>i===finisher?0:p.rack.reduce((s,t)=>s+t.v,0));
+ const transfer=finisher!==null?remaining.reduce((a,b)=>a+b,0):0;
+ state.final=state.players.map((p,i)=>{const before=p.score;const deduction=remaining[i];const bonus=i===finisher?transfer:0;p.score=p.score-deduction+bonus;return {name:p.name,bot:p.bot,before,deduction,bonus,score:p.score}});
+ clearSelection();clearInterval(timerHandle);save();render();notice('Играта приключи.');showFinalResults()
+}
+function advance(scored=false,finished=false){state.stalls=scored?0:state.stalls+1;const old=state.turn;clearSelection();notice('');if(finished){endGame(old);return}state.turn=(state.turn+1)%state.players.length;state.remaining=state.seconds;startTurn();}
+function commit(placements){const result=evaluate(placements,state.verify);if(result.error){notice(result.error,true);return false}const p=player(),used=new Set([...placements.values()].map(t=>t.id));for(const[i,t]of placements)state.board[i]=t;p.rack=p.rack.filter(t=>!used.has(t.id));p.score+=result.score;history(result.words.join(' · '),result.score,result.words,result.lines);fill(p);advance(result.score>0,!p.rack.length&&!state.bag.length);return true;}
+function pass(reason='Пропуснат ход'){history(reason);advance(false);}
+function canAct(){return state&&!state.finished&&!privacy&&!hintRun&&!player().bot&&!$('game').classList.contains('hidden')&&netCanAct()}
+function hintAvailable(p=player()){return state?.allowHints===true&&!p.bot?Math.max(0,1+Math.floor(Math.max(0,p.score)/200)-(p.hintsUsed||0)):0}
+function updateHintButton(){
+ const enabled=state.allowHints===true, count=hintAvailable(net?state.players[net.seat]:player()), b=$('hintBtn');
+ b.classList.toggle('hidden',!enabled);b.closest('.play-controls').classList.toggle('hints-enabled',enabled);
+ $('hintCount').textContent=count;b.disabled=!canAct()||exchangeMode||count===0;
+ const next=(Math.floor(Math.max(0,player().score)/200)+1)*200;
+ buttonLabel('hintBtn',hintRun?'Търсене на най-резултатния ход…':count?'Подсказка: '+count+' налични. Изиграй най-добрия ход.':'Няма подсказки. Следваща при '+next+' точки.');
+}
+function moveDirection(){if(pending.size<2)return 0;const [first,second]=pending.keys(),[r1,c1]=rc(first),[r2,c2]=rc(second);return r1===r2?1:c1===c2?N:0}
+function edgeCell(d,side){if(!pending.size||!d)return -1;const line=lineAt(pending.keys().next().value,d,pending);return step(side<0?line[0]:line.at(-1),d,side)}
+function nextCell(){return edgeCell(moveDirection(),1)}
+function prevCell(){return edgeCell(moveDirection(),-1)}
+function placementError(i){
+ if(!pending.size)return '';
+ if(pending.size===1){const first=pending.keys().next().value,[r1,c1]=rc(first),[r2,c2]=rc(i);const d=r1===r2?1:c1===c2?N:0;
+  if(!d)return 'Втората буква трябва да е в същия ред или колона.';
+  if(i!==edgeCell(d,1)&&i!==edgeCell(d,-1))return 'Избери съседното свободно поле, без да оставяш празнини.';
+  return '';
+ }
+ return i===nextCell()||i===prevCell()?'':'Продължи само в маркирано поле преди или след думата.';
+}
+function addPending(i,t){pending.set(i,t);selected=null;manualTarget=-1;render()}
+function place(i,id){
+ if(!canAct()||i<0||i>=N*N||state.board[i]||pending.has(i)||exchangeMode)return;
+ const t=player().rack.find(t=>t.id===id);if(!t||[...pending.values()].some(p=>p.id===id))return;
+ const error=placementError(i);if(error){notice(error,true);return}
+ if(t.c==='?'){const dia=$('blankDialog'),token=epoch;$('alphabet').replaceChildren();for(const c of ALL){const btn=document.createElement('button');btn.textContent=c.toUpperCase();btn.onclick=()=>{dia.close();if(token===epoch&&canAct()&&!tileAt(i,pending)&&!placementError(i)&&player().rack.some(x=>x.id===t.id))addPending(i,{...t,as:c})};$('alphabet').append(btn)}dia.showModal()}else addPending(i,t)
+}
+function cellClick(i){
+ if(!canAct()||exchangeMode)return;
+ if(pending.has(i)){selected=pending.get(i).id;manualTarget=-1;let remove=false;for(const k of pending.keys()){if(k===i)remove=true;if(remove)pending.delete(k)}if(!pending.size)notice('');render();return}
+ if(selected!==null){place(i,selected);return}
+ if(moveDirection()&&(i===nextCell()||i===prevCell())){manualTarget=i;renderBoard();notice(i===prevCell()?'Избери буква за началото на думата.':'Избери следващата буква.')}
+}
+function tileContent(el,t){el.textContent=(t.as||t.c).replace('?','◇').toUpperCase();const v=document.createElement('span');v.className='val';v.textContent=t.v;el.append(v);if(t.c==='?')el.classList.add('blank')}
+const cells=[];function buildBoard(){for(let i=0;i<N*N;i++){let el=document.createElement('button');el.className='cell';el.type='button';el.setAttribute('aria-label','Поле '+(rc(i)[0]+1)+', '+(rc(i)[1]+1));el.onclick=()=>cellClick(i);el.ondragover=e=>{if(canAct())e.preventDefault()};el.ondrop=e=>{e.preventDefault();const id=Number(e.dataTransfer.getData('text/plain'));if(id)place(i,id)};$('board').append(el);cells.push(el)}}
+function renderBoard(){
+ const target=nextCell(),before=prevCell(),d=moveDirection();
+ for(let i=0;i<cells.length;i++){
+  const el=cells[i],t=tileAt(i,pending),isPending=pending.has(i),mark=highlightedCells.has(i),isNext=i===target,isPrev=i===before,isSelected=i===manualTarget;
+  const key=(t?[t.id,letter(t),t.v,isPending].join(':'):'empty')+'|'+mark+'|'+isNext+'|'+isPrev+'|'+isSelected+'|'+(isNext||isPrev?d:0);
+  if(cellSignatures[i]===key)continue;
+  cellSignatures[i]=key;
+  const cls='cell '+B[i];delete el.dataset.direction;
+  if(t){
+   el.className=cls+' tile'+(isPending?' pending':'');tileContent(el,t);el.title=(t.as||t.c).toUpperCase()+' · '+t.v+' т.';
+   const bonus=B[i];
+   if(bonus){
+    const tag=document.createElement('span');tag.className='printed-bonus';
+    tag.textContent=bonus.endsWith('3')?'3×':'2×';tag.setAttribute('aria-hidden','true');el.append(tag);
+    const label=({l2:'Двойна буква',l3:'Тройна буква',w2:'Двойна дума',w3:'Тройна дума',center:'Начало — двойна дума'})[bonus];
+    el.title+=' · '+label+(isPending?'':' (вече използван бонус)');
+   }
+  }
+  else{
+   el.className=cls;el.textContent=({l2:'2×',l3:'3×',w2:'2×',w3:'3×',center:'★'})[B[i]]||'';
+   el.title=({l2:'Двойна буква',l3:'Тройна буква',w2:'Двойна дума',w3:'Тройна дума',center:'Начало'})[B[i]]||'';
+   if(isNext||isPrev){el.classList.add(isNext?'next-cell':'prepend-cell');el.dataset.direction=isNext?(d===1?'→':'↓'):(d===1?'←':'↑');el.title=(isPrev?'Добави буква преди думата':'Следващо поле')+(el.title?' · '+el.title:'');if(isSelected)el.classList.add('target-selected')}
+  }
+  if(mark)el.classList.add('history-mark');
+ }
+}
+function renderRack(){const rack=$('rack');rack.replaceChildren();if(!state||privacy||state.finished||(!net&&player().bot)){rack.textContent=!state?.finished&&player()?.bot?'Компютърът обмисля хода си…':'';return}const used=new Set([...pending.values()].map(t=>t.id));for(const t of (net?state.players[net.seat]:player()).rack){const el=document.createElement('button');el.type='button';el.className='rack-tile'+(used.has(t.id)?' used':'')+(selected===t.id?' selected':'')+(exchangeIds.has(t.id)?' exchange':'');tileContent(el,t);el.draggable=canAct()&&!exchangeMode;el.disabled=!!net&&!canAct();el.setAttribute('aria-label','Буква '+(t.c==='?'?'жокер':t.c.toUpperCase())+', '+t.v+' точки');el.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));selected=t.id};el.onclick=()=>{if(!canAct())return;if(exchangeMode){exchangeIds.has(t.id)?exchangeIds.delete(t.id):exchangeIds.add(t.id)}else if(moveDirection()){const i=(manualTarget===prevCell()||manualTarget===nextCell())&&manualTarget!==-1?manualTarget:nextCell();if(i===-1)notice('Достигна края. Избери поле преди думата или потвърди хода.',true);else place(i,t.id);return}else selected=selected===t.id?null:t.id;renderRack();updateButtons()};rack.append(el)}}
+function buttonLabel(id,label){const b=$(id);b.title=label;b.setAttribute('aria-label',label)}
+function exchangeAllowed(){return !!state&&state.allowExchange!==false}
+function updateButtons(){const active=canAct();$('playBtn').disabled=!active||(!pending.size&&!exchangeMode)||(exchangeMode&&!exchangeIds.size);buttonLabel('playBtn',exchangeMode?'Потвърди размяна':'Постави дума');$('undoBtn').disabled=!active||(!pending.size&&!exchangeMode);$('shuffleBtn').disabled=!active||exchangeMode;$('exchangeBtn').disabled=!active||!exchangeAllowed()||state.bag.length<7||!!pending.size;buttonLabel('exchangeBtn',!exchangeAllowed()?'Размяната на букви е изключена за тази игра.':state.bag.length<7?'За размяна са необходими поне 7 плочки в торбата.':exchangeMode?'Отказ от размяна':'Размени букви (губиш хода)');$('exchangeBtn').innerHTML=exchangeMode?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg>';$('passBtn').disabled=!active||exchangeMode;updateHintButton();}
+function renderScores(){
+ const used=new Set([...pending.values()].map(t=>t.id));
+ const signature=JSON.stringify([state.turn,state.finished,state.players.map(p=>[p.name,p.bot,p.score,p.rack.map(t=>[t.id,t.c])]),[...used]]);
+ if(signature===scoreSignature)return;
+ scoreSignature=signature;
+ const scores=$('scores');scores.replaceChildren();
+ state.players.forEach((p,i)=>{
+  const item=document.createElement('div');item.className='scoreline'+(i===state.turn&&!state.finished?' active':'');item.title=p.name;
+  const av=document.createElement('span');av.className='avatar';av.textContent=(p.bot?'К':'')+(i+1);av.title=p.name;av.setAttribute('aria-label',p.name);
+  const points=document.createElement('span');points.className='score';points.textContent=p.score;
+  const person=document.createElement('div');person.className='score-person';const mini=document.createElement('div');mini.className='mini-rack';mini.setAttribute('aria-label','Букви на '+p.name);
+  for(const t of p.rack){const tile=document.createElement('span');tile.className='mini-tile'+(i===state.turn&&used.has(t.id)?' used':'')+(t.c==='?'?' blank':'');tile.textContent=t.c==='?'?'◇':t.c.toUpperCase();tile.title=t.c==='?'?'Жокер':t.c.toUpperCase()+' · '+t.v+' т.';mini.append(tile)}
+  person.append(mini);item.append(av,person,points);scores.append(item)
+ });
+ const activeScore=scores.querySelector('.scoreline.active');
+ if(activeScore&&scores.scrollHeight>scores.clientHeight){const panel=scores.getBoundingClientRect(),row=activeScore.getBoundingClientRect();if(row.bottom>panel.bottom)scores.scrollTop+=row.bottom-panel.bottom;else if(row.top<panel.top)scores.scrollTop+=row.top-panel.top}
+}
+function moveCells(h){
+ // Coordinates are exact for new moves. Old saves can be located only if each word has one unambiguous match.
+ if(Array.isArray(h.cells)&&h.cells.length)return h.cells.filter(i=>Number.isInteger(i)&&i>=0&&i<N*N&&state.board[i]);
+ if(!h.words?.length)return [];
+ const answer=new Set();
+ for(const w of h.words){
+  const found=[];
+  for(const d of [1,N])for(let i=0;i<N*N;i++){
+   let at=i,ids=[];
+   for(const c of w){if(at===-1||!state.board[at]||letter(state.board[at])!==c)break;ids.push(at);at=step(at,d)}
+   if(ids.length===w.length)found.push(ids);
+  }
+  if(found.length!==1)return [];
+  found[0].forEach(i=>answer.add(i));
+ }
+ return [...answer];
+}
+function selectHistory(index,locations){
+ if(highlightedMove===index){highlightedMove=-1;highlightedCells.clear()}
+ else{highlightedMove=index;highlightedCells=new Set(locations)}
+ for(const row of $('history').querySelectorAll('[data-move]')){
+  const active=Number(row.dataset.move)===highlightedMove;row.classList.toggle('history-active',active);row.setAttribute('aria-pressed',String(active));
+ }
+ renderBoard()
+}
+function renderHistory(){
+ if(historyState===state&&historyLength===state.history.length)return;
+ historyState=state;historyLength=state.history.length;
+ const list=$('history');list.replaceChildren();
+ const begin=Math.max(0,state.history.length-30);
+ for(let index=state.history.length-1;index>=begin;index--){
+  const h=state.history[index],item=document.createElement('div');item.className='history-item';
+  const strong=document.createElement('strong');strong.textContent=h.action;
+  const small=document.createElement('small');small.className='history-player';small.textContent='('+h.name+')';small.title=h.name;
+  const score=document.createElement('b');score.className='history-points';score.textContent=(h.score?'+':'')+h.score;
+  const locations=moveCells(h);
+  if(locations.length){
+   item.classList.add('locatable');item.dataset.move=String(index);item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label','Покажи '+h.action+' на дъската');item.title='Покажи думата на дъската';item.setAttribute('aria-pressed',String(index===highlightedMove));
+   if(index===highlightedMove)item.classList.add('history-active');
+   item.onclick=()=>selectHistory(index,locations);item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectHistory(index,locations)}};
+  }else if(h.words?.length)item.title='Мястото на този стар ход не е еднозначно.';
+  item.append(strong,small,score);list.append(item);
+ }
+ if(!state.history.length)list.textContent='Все още няма ходове.';
+}
+function render(){
+ if(!state)return;
+ renderBoard();renderRack();updateButtons();
+ $('turnLabel').textContent=state.finished?'Край на играта':'На ход: '+player().name;
+ $('bagCount').textContent=state.bag.length;const jokers=state.bag.filter(t=>t.c==='?').length;
+ $('bagJokers').textContent='◇ '+jokers+(jokers===1?' жокер':' жокера');
+ $('bagCount').title='Оставащи плочки и жокери в торбата (първоначално '+BAG_TOTAL+' плочки, 2 жокера).';
+ $('finishBtn').classList.toggle('hidden',state.finished||state.bag.length!==0||net?.role==='guest');$('finalResultsBtn').classList.toggle('hidden',!state.finished);
+ renderTimer();renderScores();renderHistory();
+ if(pending.size&&!exchangeMode){
+  const r=evaluate(pending,state.verify);
+  if(!r.error)notice(r.words.join(' · ').toUpperCase()+' — '+r.score+' т.');
+  else if(r.bad)notice(r.error,true);else notice('Подреди думата и потвърди хода.');
+  if(moveDirection()&&nextCell()!==-1)$('status').textContent+=' · '+(moveDirection()===1?'→':'↓')+' Следваща буква';
+ }
+}
+// A brief, low-volume notification generated locally, without loading sound files.
+let timerSoundEnabled=storageGet('slovo.sound.v1')?.enabled!==false,timerAudio=null;
+function unlockTimerAudio(){
+ if(!timerSoundEnabled||!(state?.seconds||Number($('seconds').value)))return;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+  if(!timerAudio||timerAudio.state==='closed')timerAudio=new Audio();
+  if(timerAudio.state==='suspended')timerAudio.resume().catch(()=>{});
+ }catch(_){}
+}
+function playTimerCue(n){
+ if(!timerSoundEnabled||!timerAudio||timerAudio.state!=='running'||document.hidden||hintRun||privacy||!state||state.finished||player().bot)return;
+ if(n!==10&&n!==3&&n!==2&&n!==1)return;
+ try{
+  const now=timerAudio.currentTime,osc=timerAudio.createOscillator(),gain=timerAudio.createGain();
+  osc.type='sine';osc.frequency.value=n===10?523:660;
+  gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.13);
+  osc.connect(gain);gain.connect(timerAudio.destination);osc.onended=()=>{osc.disconnect();gain.disconnect()};osc.start(now);osc.stop(now+.14);
+ }catch(_){}
+}
+$('timerSoundMenu').checked=timerSoundEnabled;
+$('timerSoundMenu').onchange=()=>{
+ timerSoundEnabled=$('timerSoundMenu').checked;storageSet('slovo.sound.v1',{enabled:timerSoundEnabled});
+ if(timerSoundEnabled)unlockTimerAudio();
+};
+// Browser audio policies require a real user gesture before the timer can sound.
+document.addEventListener('click',unlockTimerAudio,true);
+function renderTimer(){let t=$('timer');if(state.finished){t.textContent='';t.classList.remove('urgent');return}if(!state.seconds){t.textContent='';t.classList.remove('urgent');return}const n=state.remaining??state.seconds;t.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');t.classList.toggle('urgent',n<=10)}
+function startTimer(){
+ clearInterval(timerHandle);
+ if(!state.seconds||privacy||state.finished||player().bot||net?.role==='guest'||!netReady())return;
+ const token=epoch;
+ timerMs=Math.max(0,(state.remaining??state.seconds)*1000);timerLast=performance.now();
+ timerHandle=setInterval(()=>{
+  if(token!==epoch||privacy||state.finished||$('game').classList.contains('hidden'))return;
+  const now=performance.now(),delta=now-timerLast;timerLast=now;
+  if(document.hidden||hintRun||!netReady())return;
+  // A long event-loop stall is not playable time (e.g. native gesture or system freeze).
+  if(delta<=850)timerMs=Math.max(0,timerMs-delta);
+  const remaining=Math.ceil(timerMs/1000);
+  if(remaining!==state.remaining){state.remaining=remaining;renderTimer();playTimerCue(remaining)}
+  if(timerMs<=0){clearInterval(timerHandle);if($('blankDialog').open)$('blankDialog').close();pass('Времето изтече')}
+ },200);
+}
+document.addEventListener('visibilitychange',()=>{timerLast=performance.now()});
+function startTurn(first=false){epoch++;hintRun=null;if(botJob)disposeBotWorker();clearInterval(timerHandle);privacy=state.privateTurns&&!player().bot&&state.players.filter(p=>!p.bot).length>1;$('privacy').classList.toggle('hidden',!privacy);if(privacy)$('privacyTitle').textContent=player().name;save();render();startTimer();if(player().bot&&!state.finished){const token=epoch;window.setTimeout(()=>botMove(token),180)}}
+function showGame(){highlightedMove=-1;highlightedCells.clear();historyState=null;scoreSignature='';document.body.classList.add('in-game');window.scrollTo(0,0); $('setup').classList.add('hidden');$('game').classList.remove('hidden');$('menuBtn').classList.remove('hidden');}
+function showMenu(){netLeave();document.body.classList.remove('in-game');epoch++;hintRun=null;disposeBotWorker();clearInterval(timerHandle);privacy=false;$('privacy').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.remove('hidden');$('menuBtn').classList.add('hidden');updateContinue()}
+function setupPlayers(){const prev=[...$('playerFields').querySelectorAll('input')].map(e=>e.value),types=[...$('playerFields').querySelectorAll('select')].map(e=>e.value);$('playerFields').replaceChildren();for(let i=0;i<+$('numPlayers').value;i++){const row=document.createElement('div');row.className='player-config';const inp=document.createElement('input');inp.value=prev[i]||'Играч '+(i+1);inp.maxLength=25;inp.setAttribute('aria-label','Име на играч '+(i+1));const sel=document.createElement('select');sel.innerHTML='<option value="human">Човек</option><option value="bot">Компютър</option>';sel.value=types[i]||'human';sel.onchange=()=>{if(inp.value==='Играч '+(i+1)||inp.value==='Компютър '+(i+1))inp.value=(sel.value==='bot'?'Компютър ':'Играч ')+(i+1)};row.append(inp,sel);$('playerFields').append(row)}}
+function newState(online=false){online=online===true;if(!online&&storageGet(SAVE)&&!confirm('Да започне нова игра? Текущата запазена игра ще бъде заменена.'))return;serial=0;const dictionaryMode=$('dictMode').value,obsceneEnabled=$('obsceneEnabled').checked;activateDictionary(dictionaryMode,obsceneEnabled);storageSet(MODE_PREF,dictionaryMode);state={version:2,dictionaryMode,obsceneEnabled,board:Array(N*N).fill(null),bag:bag(),players:[...$('playerFields').children].map((row,i)=>({name:row.children[0].value.trim()||'Играч '+(i+1),bot:row.children[1].value==='bot',score:0,hintsUsed:0,rack:[]})),turn:0,seconds:+$('seconds').value,remaining:+$('seconds').value,verify:$('verify').checked,allowExchange:$('allowExchange').checked,allowHints:$('allowHints').checked,privateTurns:!online&&$('privateTurns').checked,stalls:0,history:[],finished:false};if(state.players.every(p=>p.bot)){state.players[0].bot=false;state.players[0].name='Играч 1'}for(const p of state.players)fill(p);clearSelection();notice('');showGame();$('dictEditBtn').disabled=online;startTurn(true)}
+function updateContinue(){const saved=storageGet(SAVE);$('continueBtn').disabled=!loaded;$('continueBtn').classList.toggle('hidden',!(saved&&saved.version===2&&Object.hasOwn(MODE_NAMES,saved.dictionaryMode)&&!saved.finished))}
+function resume(){const saved=storageGet(SAVE);if(!saved||saved.version!==2||!Object.hasOwn(MODE_NAMES,saved.dictionaryMode)||saved.finished)return;state=saved;state.obsceneEnabled=state.obsceneEnabled===true;state.allowHints=state.allowHints===true;for(const p of state.players)p.hintsUsed=Number.isSafeInteger(p.hintsUsed)&&p.hintsUsed>=0?p.hintsUsed:0;activateDictionary(state.dictionaryMode,state.obsceneEnabled);serial=Math.max(0,...state.bag.map(t=>t.id),...state.board.filter(Boolean).map(t=>t.id),...state.players.flatMap(p=>p.rack.map(t=>t.id)));clearSelection();notice('');showGame();startTurn(true)}
+function doExchange(){if(!exchangeAllowed())return;const p=player();if(!exchangeIds.size)return;if(state.bag.length<7){notice('За размяна в торбата трябва да има поне 7 плочки.',true);return}const old=p.rack.filter(t=>exchangeIds.has(t.id));p.rack=p.rack.filter(t=>!exchangeIds.has(t.id));fill(p);state.bag.push(...old);shuffle(state.bag);history('Размяна на '+old.length+(old.length===1?' буква':' букви'));advance(false)}
+function lowerBound(a,s,lo=0,hi=a.length){while(lo<hi){const m=(lo+hi)>>>1;if(a[m]<s)lo=m+1;else hi=m}return lo}
+function botStarts(){const occupied=state.board.some(Boolean),starts=[];for(const d of [1,N])for(let i=0;i<N*N;i++){const prev=step(i,d,-1);if(prev!==-1&&state.board[prev])continue;let pos=i,empties=0,dist=0,can=false,rank=100;while(pos!==-1&&empties<=RACK){if(!state.board[pos])empties++;if(empties>RACK)break;const contact=occupied?(!!state.board[pos]||[step(pos,d===1?N:1),step(pos,d===1?N:1,-1)].some(j=>j!==-1&&state.board[j])):(pos===MID*N+MID);if(contact){can=true;rank=Math.min(rank,dist);break}dist++;pos=step(pos,d)}if(can)starts.push({i,d,rank})}return starts.sort((a,b)=>a.rank-b.rank)}
+function* searchBot(rack,exact=false){
+ const starts=botStarts(), extra=[...allowed].filter(w=>optionAllows(w)&&!baseWordOK(w)&&!banned.has(w)).sort();let best=null,nodes=0,checks=0;const start=performance.now(),deadline=exact?Infinity:start+1600,limit=exact?Infinity:90000;let sliceEnd=start+10;
+ const placeMap=new Map(),used=new Set(),crossCache=new Map();
+ function crossOK(pos,d,c){const key=(d===1?'H':'V')+pos+c;if(crossCache.has(key))return crossCache.get(key);const other=d===1?N:1;let left='',right='',j=step(pos,other,-1);while(j!==-1&&state.board[j]){left=letter(state.board[j])+left;j=step(j,other,-1)}j=step(pos,other);while(j!==-1&&state.board[j]){right+=letter(state.board[j]);j=step(j,other)}const ok=(!left&&!right)||wordOK(left+c+right);crossCache.set(key,ok);return ok}
+ function range(prefix,lo,hi,elo,ehi){const l=lowerBound(lex,prefix,lo,hi),h=lowerBound(lex,prefix+'\uffff',l,hi),el=lowerBound(extra,prefix,elo,ehi),eh=lowerBound(extra,prefix+'\uffff',el,ehi);return (l<h||el<eh)?[l,h,el,eh]:null}
+ function* dfs(pos,d,prefix,lo,hi,elo,ehi){if(++nodes%160===0||performance.now()>=sliceEnd){yield 0;sliceEnd=performance.now()+10}if(nodes>limit||performance.now()>deadline)return;if(prefix.length>=2&&placeMap.size&&(pos===-1||!state.board[pos])&&wordOK(prefix)){
+  const r=evaluate(placeMap,true);checks++;if(!r.error&&(!best||r.score>best.score))best={score:r.score,placements:new Map(placeMap)};
+ }
+ if(pos===-1||prefix.length>=N)return;
+ const existing=state.board[pos];if(existing){const w=prefix+letter(existing),rs=range(w,lo,hi,elo,ehi);if(rs)yield* dfs(step(pos,d),d,w,...rs);return}
+ if(used.size>=rack.length)return;
+ const seen=new Set();for(const t of rack){if(used.has(t.id)||seen.has(t.c))continue;seen.add(t.c);for(const c of t.c==='?'?ALL:t.c){if(performance.now()>=sliceEnd){yield 0;sliceEnd=performance.now()+10}if(performance.now()>deadline)return;const w=prefix+c,rs=range(w,lo,hi,elo,ehi);if(!rs||!crossOK(pos,d,c))continue;
+  used.add(t.id);placeMap.set(pos,t.c==='?'?{...t,as:c}:t);yield* dfs(step(pos,d),d,w,...rs);placeMap.delete(pos);used.delete(t.id);if(nodes>limit||performance.now()>deadline)return;}
+ }}
+ for(const {i,d} of starts){yield* dfs(i,d,'',0,lex.length,0,extra.length);placeMap.clear();used.clear();if(performance.now()>deadline||nodes>limit)break;}
+ return best;
+}
+
+// Only the computational search runs in the worker; the main thread owns game state.
+// Keep one worker per game, send its sorted dictionary once, and send small board/rack snapshots per turn.
+let botWorker=null,botWorkerMode=null,botJob=null,botWorkerDisabled=false,dictRevision=0;
+function disposeBotWorker(reason='Прекратено търсене'){
+ const w=botWorker,job=botJob;botWorker=null;botWorkerMode=null;botJob=null;
+ if(w)w.terminate();
+ if(job){clearTimeout(job.timeout);job.reject(new Error(reason))}
+}
+function createBotWorker(){
+ const helpers=[validFormat,optionAllows,wordOK,rc,step,tileAt,letter,lineAt,evaluate,lowerBound,botStarts,searchBot];
+ const code=[
+  "'use strict';",
+  'const N='+N+', MID='+MID+', RACK='+RACK+', ALL='+JSON.stringify(ALL)+', B='+JSON.stringify(B)+';',
+  'let lex=[],state=null,allowed=new Set(),banned=new Set(),activeObscene=false,obsceneSet=new Set();',
+  'function baseWordOK(w){return lex[lowerBound(lex,w)]===w}',
+  ...helpers.map(f=>f.toString()),
+  `self.onmessage=({data:m})=>{
+    if(m.type==='init'){lex=m.words.split('\\n');activeObscene=m.obsceneEnabled===true;obsceneSet=new Set(m.restricted);return}
+    if(m.type!=='search')return;
+    try{
+      state={board:m.board};allowed=new Set(m.allowed);banned=new Set(m.banned);
+      const gen=searchBot(m.rack,m.exact===true);let result=gen.next();while(!result.done)result=gen.next();
+      self.postMessage({token:m.token,best:result.value});
+    }catch(error){self.postMessage({token:m.token,error:String(error)})}
+    finally{state=null;allowed.clear();banned.clear()}
+  };`
+ ].join('\n');
+ const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+ try{return new Worker(url,{name:'Slovo computer'})}finally{URL.revokeObjectURL(url)}
+}
+function requestBotSearch(token,rack,exact=false){
+ if(botWorkerDisabled)return Promise.reject(new Error('Web Worker не е достъпен'));
+ const workerKey=activeMode+"|"+(activeObscene?1:0);
+ if(botWorker&&botWorkerMode!==workerKey)disposeBotWorker();
+ if(!botWorker){
+  const w=createBotWorker();botWorker=w;botWorkerMode=workerKey;
+  w.onmessage=({data:m})=>{
+   const job=botJob;if(w!==botWorker||!job||m.token!==job.token)return;
+   if(m.error){disposeBotWorker(m.error);return}
+   botJob=null;clearTimeout(job.timeout);job.resolve(m.best);
+  };
+  w.onerror=e=>{if(w===botWorker){e.preventDefault();disposeBotWorker(e.message||'Грешка в Web Worker')}};
+  w.onmessageerror=()=>{if(w===botWorker)disposeBotWorker('Грешка при обмена с Web Worker')};
+  // A string avoids copying an enormous array of individual strings. The worker uses binary
+  // search over its sorted list instead of allocating a second dictionary Set.
+  w.postMessage({type:'init',words:lex.join('\n'),obsceneEnabled:activeObscene,restricted:obsceneWords});
+ }
+ return new Promise((resolve,reject)=>{
+  const w=botWorker;
+  const job={token,resolve,reject,timeout:null};botJob=job;
+  if(!exact)job.timeout=setTimeout(()=>{if(botJob===job)disposeBotWorker('Web Worker не отговори')},12000);
+  try{w.postMessage({type:'search',token,board:state.board,rack,exact,allowed:[...allowed],banned:[...banned]})}
+  catch(error){disposeBotWorker(String(error))}
+ });
+}
+function botCurrent(token){return netReady()&&token===epoch&&state&&!state.finished&&player().bot&&!$('game').classList.contains('hidden')}
+async function searchBotFallback(token,rack,exact=false,current=()=>botCurrent(token)){
+ const gen=searchBot(rack,exact);let result=gen.next();
+ while(!result.done){
+  await new Promise(resolve=>setTimeout(resolve,0));
+  if(!current()){gen.return();return null}
+  result=gen.next();
+ }
+ return result.value;
+}
+async function botMove(token){
+ if(!botCurrent(token))return;
+ notice('Компютърът търси дума…');
+ const rack=player().rack.slice(),revision=dictRevision;let best=null;
+ try{best=await requestBotSearch(token,rack)}
+ catch(error){
+  if(!botCurrent(token))return;
+  if(!botWorkerDisabled){botWorkerDisabled=true;disposeBotWorker();console.warn('Слово: резервно търсене без Web Worker.',error)}
+  best=await searchBotFallback(token,rack);
+ }
+ if(!botCurrent(token))return;
+ // A correction made during the search takes effect before committing a move.
+ if(revision!==dictRevision){void botMove(token);return}
+ if(best&&evaluate(best.placements,true).score===best.score&&commit(best.placements))return;
+ if(exchangeAllowed()&&state.bag.length>=7){const p=player(),n=Math.min(state.bag.length,Math.max(1,Math.min(3,p.rack.length)));exchangeIds=new Set(p.rack.slice(0,n).map(t=>t.id));doExchange()}
+ else pass('Пропуснат ход');
+}
+async function useHint(remote=false){
+ if((!remote&&!canAct()||remote&&(!netReady()||hintRun||state.finished||player().bot))||exchangeMode||!hintAvailable())return;
+ const run={token:epoch,player:player(),revision:dictRevision};hintRun=run;
+ const current=()=>hintRun===run&&run.token===epoch&&state&&!state.finished&&player()===run.player;
+ updateButtons();notice('Търсене на най-резултатния ход…');
+ const rack=run.player.rack.slice();let best=null;
+ try{
+  // Yield first so the button and message paint before dictionary transfer.
+  await new Promise(resolve=>setTimeout(resolve,0));
+  if(!current())return;
+  try{best=await requestBotSearch(run.token,rack,true)}
+  catch(error){
+   if(!current())return;
+   if(!botWorkerDisabled){botWorkerDisabled=true;disposeBotWorker();console.warn('Слово: резервно търсене без Web Worker.',error)}
+   best=await searchBotFallback(run.token,rack,true,current);
+  }
+  if(!current())return;
+  if(run.revision!==dictRevision){notice('Речникът е променен. Опитай подсказката отново.',true);return}
+  if(!best){notice('Няма допустим ход. Подсказката е запазена.');return}
+  const result=evaluate(best.placements,true);
+  if(result.error||result.score!==best.score){notice('Ходът не е валиден. Подсказката е запазена.',true);return}
+  // Only a successful committed move spends a hint. Pending tiles remain in the rack until commit.
+  const p=run.player,previous=p.hintsUsed||0;p.hintsUsed=previous+1;
+  if(!commit(best.placements)){p.hintsUsed=previous;save();notice('Подсказката е запазена.',true)}
+ }catch(error){if(current())notice('Търсенето не завърши. Подсказката е запазена.',true)}
+ finally{if(hintRun===run){hintRun=null;updateButtons()}}
+}
+$('hintBtn').onclick=()=>{if(net?.role==='guest')netRequest('hint');else void useHint()};
+$('revealBtn').onclick=()=>{privacy=false;$('privacy').classList.add('hidden');render();startTimer()};
+$('playBtn').onclick=e=>{if(canAct()&&e.detail<=1){if(net?.role==='guest'){if(exchangeMode)netRequest('exchange',{ids:[...exchangeIds]});else netRequest('play',{tiles:[...pending].map(([i,t])=>({i,id:t.id,as:t.as}))})}else if(exchangeMode)doExchange();else commit(pending)}};
+$('undoBtn').onclick=()=>{if(canAct()){clearSelection();notice('');render()}};
+$('shuffleBtn').onclick=()=>{if(canAct()){shuffle(player().rack);selected=null;if(net?.role!=='guest')save();render()}};
+$('exchangeBtn').onclick=()=>{if(!canAct()||!exchangeAllowed())return;if(state.bag.length<7){notice('За размяна в торбата трябва да има поне 7 плочки.',true);return}exchangeMode=!exchangeMode;exchangeIds.clear();selected=null;notice(exchangeMode?'Избери буквите за размяна.':'');renderRack();updateButtons()};
+$('passBtn').onclick=e=>{if(canAct()&&e.detail<=1){if(net?.role==='guest')netRequest('pass');else pass()}};
+const interactionArea=e=>e.target.closest?.('.board,.rack,.play-controls,.history,.score-panel');
+for(const type of ['contextmenu','auxclick'])$('game').addEventListener(type,e=>{if(interactionArea(e))e.preventDefault()});
+$('game').addEventListener('mousedown',e=>{if(e.button!==0&&interactionArea(e))e.preventDefault()});
+$('dictMode').onchange=()=>{storageSet(MODE_PREF,$('dictMode').value);if(loaded)refreshModeInfo()};$('obsceneEnabled').onchange=()=>{if(loaded)refreshModeInfo()};$('numPlayers').onchange=setupPlayers;$('startBtn').onclick=()=>newState();$('continueBtn').onclick=()=>{if(loaded)resume()};
+$('rulesBtn').onclick=()=>{$('rulesDialog').showModal()};$('menuBtn').onclick=()=>$('menuDialog').showModal();
+$('finishBtn').onclick=()=>{if(!state||state.finished||state.bag.length!==0||net?.role==='guest'||!netReady())return;if(confirm('Да приключите играта? От точките на всеки играч ще бъдат извадени стойностите на останалите му букви.'))endGame(null)};$('finalResultsBtn').onclick=showFinalResults;$('backSetup').onclick=()=>{if(net&&!confirm('Да напуснеш онлайн играта?'))return;if(!net)save();$('menuDialog').close();showMenu()};$('newGame').onclick=()=>{$('endDialog').close();if(!net)storageRemove(SAVE);showMenu()};
+$('dictForm').onsubmit=e=>{e.preventDefault();const w=norm($('dictInput').value);$('dictResult').textContent=!validFormat(w)?'Въведи от 2 до 15 български букви.':wordOK(w)?'✓ '+w.toUpperCase()+' — допустима дума.':!optionAllows(w)?'✕ '+w.toUpperCase()+' — неприличните думи са изключени.':'✕ '+w.toUpperCase()+' — не е в речника.';$('dictResult').classList.toggle('ok',wordOK(w));$('dictResult').style.color=wordOK(w)?(document.body.classList.contains('dark')?'#8fdbb5':'var(--green)'):(document.body.classList.contains('dark')?'#ff9790':'#b34333')};
+$('dictEditBtn').onclick=()=>{$('addWords').value=[...allowed].sort().join('\n');$('banWords').value=[...banned].sort().join('\n');$('dictDialog').showModal()};
+$('saveDict').onclick=()=>{const parse=s=>new Set(s.split(/\s+/).map(norm).filter(validFormat));allowed=parse($('addWords').value);banned=parse($('banWords').value);dictRevision++;const ok=storageSet(CUSTOM,{allow:[...allowed],ban:[...banned]});$('dictDialog').close();$('dictResult').textContent=ok?'Корекциите са запазени.':'Корекциите са само за текущата сесия.';};
+document.addEventListener('keydown',e=>{if(!canAct()||document.querySelector('dialog[open]')||['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.key==='Escape'){clearSelection();notice('');render()}});
+function applyLook(tilted){$('boardFrame').classList.toggle('tilted',tilted);$('tiltSetup').checked=tilted;$('tiltMenu').checked=tilted;storageSet('slovo.look.v1',{tilted})}
+$('tiltSetup').onchange=()=>applyLook($('tiltSetup').checked);$('tiltMenu').onchange=()=>applyLook($('tiltMenu').checked);
+applyLook(storageGet('slovo.look.v1')?.tilted!==false);
+function applyTheme(dark){document.body.classList.toggle('dark',dark);buttonLabel('themeBtn',dark?'Светъл режим':'Тъмен режим');$('themeBtn').innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>';$('themeBtn').setAttribute('aria-pressed',String(dark));storageSet('slovo.theme.v1',{dark});if($('dictResult').textContent&&$('dictInput').value){const ok=wordOK(norm($('dictInput').value));$('dictResult').style.color=ok?(dark?'#8fdbb5':'var(--green)'):(dark?'#ff9790':'#b34333')}}
+$('themeBtn').onclick=()=>applyTheme(!document.body.classList.contains('dark'));
+applyTheme(storageGet('slovo.theme.v1')?.dark!==false);
+setupPlayers();buildBoard();updateContinue();netSetupUI();
+$('dictMode').value=storageGet(MODE_PREF)==='expanded'?'expanded':'standard';
+setTimeout(async()=>{try{
+ let raw=$('lexicon').textContent;
+ if(!raw.trim()){
+  const response=await fetch('./dictionary.txt.gz');if(!response.ok)throw Error('Речникът не е достъпен.');
+  const bytes=new Uint8Array(await response.arrayBuffer());raw=bytes[0]===31&&bytes[1]===139?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(bytes);
+ }
+ allLex=raw.trim().split('\n');$('lexicon').remove();
+ obsceneWords=$('obsceneLexicon').textContent.trim().split('\n').filter(Boolean);$('obsceneLexicon').remove();obsceneSet=new Set(obsceneWords);
+ modeFlags=new Uint8Array(allLex.length);
+ for(let i=0;i<allLex.length;i++){const f=Number(allLex[i][0]);modeFlags[i]=f;allLex[i]=allLex[i].slice(1);if(!obsceneSet.has(allLex[i])){modeCounts.expanded++;if(f===1)modeCounts.standard++}}
+ const custom=storageGet(CUSTOM)||{};allowed=new Set(custom.allow||[]);banned=new Set(custom.ban||[]);
+ activateDictionary($('dictMode').value,$('obsceneEnabled').checked);refreshModeInfo();$('startBtn').disabled=false;$('hostBtn').disabled=false;$('joinBtn').disabled=false;loaded=true;updateContinue();
+}catch(e){$('loadText').textContent='Речникът не се зареди. Презареди страницата.';console.error(e)}},30);
+if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+ if('serviceWorker' in navigator&&document.querySelector('link[rel="manifest"]'))navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Офлайн кеш:',e));
+}
+</script>
+</body></html>

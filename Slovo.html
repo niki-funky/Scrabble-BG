@@ -401,10 +401,15 @@ body.dark .cell.w2{--bonus-color:#d6a18a}
 body.dark .cell.w3{--bonus-color:#a04448}
 body.dark .cell.center{--bonus-color:#a7bf91}
 @media(max-width:600px){.cell.tile .printed-bonus{font-size:clamp(4px,1.05cqw,6px);padding:0;top:0}}
+.net-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.net-actions button{flex:1;min-width:145px}.net-actions button:disabled{opacity:.42}
+#netDialog{width:min(94vw,570px);max-height:90dvh}#netDialog textarea{width:100%;resize:vertical;min-height:75px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:13px monospace;padding:9px;overflow-wrap:anywhere}
+#netDialog .field{margin:12px 0}#netDialog .buttons{flex-wrap:wrap}#netSeats{white-space:pre-line;font-size:13px;color:var(--muted);margin:8px 0}#netMessage{min-height:32px;font-size:13px;color:var(--ink)}#netGameBtn{padding:5px 9px;font-size:12px;margin-top:5px}
+@media(max-width:600px){#netDialog{padding:16px}.net-actions{gap:6px}.net-actions button{font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="logo" title="Слово">С</span><span class="brand-name">Слово</span></div><div class="head-actions"><button id="themeBtn" class="" title="Тъмен режим" aria-label="Тъмен режим" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></button><button id="rulesBtn" class="" title="Правила" aria-label="Правила" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-1 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></svg></button><button id="menuBtn" class="hidden" title="Меню" aria-label="Меню" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><span class="game-version" title="Версия на играта" aria-label="Версия 1.28">v1.28</span></header>
+<header><div class="brand"><span class="logo" title="Слово">С</span><span class="brand-name">Слово</span></div><div class="head-actions"><button id="themeBtn" class="" title="Тъмен режим" aria-label="Тъмен режим" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></button><button id="rulesBtn" class="" title="Правила" aria-label="Правила" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-1 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></svg></button><button id="menuBtn" class="hidden" title="Меню" aria-label="Меню" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><span class="game-version" title="Версия на играта" aria-label="Версия 1.29">v1.29</span></header>
 <main>
 <section id="setup" class="setup panel">
 <h1>Нова игра</h1><p>Нареждайте български думи, свързвайте буквите и събирайте точки.</p>
@@ -418,7 +423,8 @@ body.dark .cell.center{--bonus-color:#a7bf91}
 <label class="checkrow"><input id="allowExchange" type="checkbox"> Разреши размяна на букви</label>
 <label class="checkrow"><input id="obsceneEnabled" type="checkbox"> Неприлични думи</label>
 <div class="help-text" id="loadText">Зареждане на речника…</div>
-<div class="setup-buttons"><button id="continueBtn" class="hidden">Продължи запазена игра</button><button id="startBtn" class="primary" disabled>Започни игра</button></div>
+<div class="setup-buttons"><button id="continueBtn" class="hidden">Продължи запазена игра</button><button id="startBtn" class="primary" disabled>Започни локална игра</button></div>
+<div class="net-actions"><button id="hostBtn" disabled>Създай онлайн игра</button><button id="joinBtn" disabled>Присъедини се</button></div>
 </section>
 <section id="game" class="game hidden">
 <div class="play-area">
@@ -428,7 +434,7 @@ body.dark .cell.center{--bonus-color:#a7bf91}
 <div class="rack-wrap"><div class="play-controls"><div class="mini-commands"><button id="undoBtn" class="" title="Прибери буквите" aria-label="Прибери буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12h-2"/></svg></button><button id="shuffleBtn" class="" title="Разбъркай буквите" aria-label="Разбъркай буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c5 0 7-12 12-12h3M17 2l4 4-4 4"/></svg></button><button id="exchangeBtn" class="" title="Размени букви" aria-label="Размени букви" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></button></div><button id="passBtn" class="physical red" title="Пропусни ход" aria-label="Пропусни ход" >→</button><div id="rack" class="rack" aria-label="Твоите букви"></div><button id="playBtn" class="primary physical green" title="Постави дума" aria-label="Постави дума" >✓</button><button id="hintBtn" type="button" class="physical amber hidden" title="Подсказка" aria-label="Подсказка" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7l-.5 1h-7z"/></svg><span id="hintCount" class="hint-count">0</span></button></div><div id="status" class="status" role="status"></div></div>
 </div>
 <aside class="sidebar">
-<section class="panel score-panel"><h2>Резултат</h2><div id="scores"></div><div id="bagInfo" class="fineprint"></div><button id="finishBtn" class="danger hidden">Приключи играта</button><button id="finalResultsBtn" class="primary hidden">Крайно класиране</button></section>
+<section class="panel score-panel"><h2>Резултат</h2><div id="scores"></div><div id="bagInfo" class="fineprint"></div><button id="netGameBtn" class="hidden">Онлайн връзка</button><button id="finishBtn" class="danger hidden">Приключи играта</button><button id="finalResultsBtn" class="primary hidden">Крайно класиране</button></section>
 <section class="panel history-panel"><h2>Последни ходове</h2><div id="history" class="history"></div></section>
 <section class="panel dict-panel"><h2>Проверка на дума</h2><form id="dictForm" class="dictionary-form"><input id="dictInput" placeholder="Напиши дума…" autocomplete="off" lang="bg"><button type="submit">Провери</button><div class="dict-info"><div id="dictResult" class="dict-result" aria-live="polite"></div><div class="fineprint" id="dictCount"></div></div><button id="dictEditBtn" type="button" title="Лични корекции на речника">Корекции</button></form></section>
 </aside>
@@ -487,6 +493,7 @@ body.dark .cell.center{--bonus-color:#a7bf91}
 <li>При празна торба и липса на възможни ходове натиснете „Приключи играта“ по общо съгласие. Всеки губи стойността на своите останали плочки, без бонус.</li>
 <li>Печели най-високият краен резултат. При равенство мястото е поделено.</li>
 </ul>
+<h3>Онлайн игра</h3><ul><li>Домакинът избира играчите и изпраща отделна покана на всеки човек. Гостът поставя поканата и връща отговора. Домакинът поставя отговора и стартира, когато всички са свързани.</li><li>Ходовете, торбата, точките и часовникът се управляват от домакина. При прекъсване играта изчаква; използвайте „Онлайн връзка“ за нова покана. Не затваряйте играта на домакина. Онлайн играта не заменя локалния запис.</li><li>Няма сървър за играта. Използва се WebRTC и публичен STUN; при някои мрежи директното свързване може да не е възможно. Корекциите на домакина важат за всички.</li></ul>
 <h3>Запазване</h3>
 <ul><li>Завършените ходове, избраните настройки и броят на подсказките се запазват автоматично в същия браузър. Играта работи офлайн.</li></ul>
 <div class="buttons"><button onclick="this.closest('dialog').close()" class="primary">Разбрах</button></div>
@@ -495,6 +502,14 @@ body.dark .cell.center{--bonus-color:#a7bf91}
 <dialog id="menuDialog"><h2>Меню</h2><p>Играта се запазва автоматично на този браузър, ако той позволява локално съхранение.</p><label class="checkrow"><input id="tiltMenu" type="checkbox" checked> Леко наклонена дъска</label><label class="checkrow"><input id="timerSoundMenu" type="checkbox" checked> Тих звук при изтичащо време</label><div class="buttons"><button id="backSetup">Начален екран</button><button onclick="this.closest('dialog').close()" class="primary">Продължи</button></div></dialog>
 <dialog id="dictDialog"><h2>Лични корекции</h2><p>Въведи по една дума на ред. Промените остават на този браузър и не променят оригиналния речник.</p><div class="field"><label>Допълнително разрешени думи</label><textarea id="addWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="field" style="margin-top:12px"><label>Забранени думи</label><textarea id="banWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="buttons"><button onclick="this.closest('dialog').close()">Отказ</button><button id="saveDict" class="primary">Запази</button></div></dialog>
 <dialog id="endDialog"><h2>Крайно класиране</h2><p id="finalWinner"></p><div id="finalScores" class="podium" aria-label="Почетна стълбичка"></div><div class="podium-base"></div><div class="buttons"><button id="newGame" class="primary">Нова игра</button><button onclick="this.closest('dialog').close()">Затвори</button></div></dialog>
+<dialog id="netDialog"><h2>Онлайн игра</h2><p id="netMessage" role="status" aria-live="polite"></p><div id="netSeats"></div>
+<div id="netHost" class="hidden"><div class="field"><label for="netSeat">Играч за покана</label><select id="netSeat"></select></div><button id="netOffer">Създай покана</button></div>
+<div id="netGuest" class="hidden"><p>Копирай поканата от домакина в полето по-долу.</p></div>
+<div class="field"><label for="netIn">Получен код (покана или отговор)</label><textarea id="netIn" autocomplete="off" autocapitalize="off" spellcheck="false" rows="3"></textarea></div>
+<div class="buttons"><button id="netAnswer">Генерирай отговор</button><button id="netAccept">Приеми отговор</button></div>
+<div class="field"><label for="netOut">Код за изпращане</label><textarea id="netOut" readonly rows="3"></textarea><button id="netCopy">Копирай кода</button></div>
+<p class="fineprint">Изпрати кода лично на приятеля си. Не е необходим акаунт.</p>
+<div class="buttons"><button id="netClose">Назад</button><button id="netStart" class="primary" disabled>Започни игра</button></div></dialog>
 <script id="lexicon" type="text/plain">1ааа
 1ааза
 1аба
@@ -1180116,6 +1180131,82 @@ const $=id=>document.getElementById(id), N=15, MID=7, RACK=7, ALL='абвгде�
 const LETTERS={а:[9,1],б:[3,2],в:[4,2],г:[3,3],д:[4,2],е:[8,1],ж:[2,4],з:[2,4],и:[8,1],й:[1,5],к:[3,2],л:[3,2],м:[4,2],н:[4,1],о:[9,1],п:[4,1],р:[4,1],с:[4,1],т:[5,1],у:[3,5],ф:[1,9],х:[1,5],ц:[1,8],ч:[2,5],ш:[1,8],щ:[1,9],ъ:[2,3],ь:[1,9],ю:[1,8],я:[2,5],'?':[2,0]};
 const BAG_TOTAL=Object.values(LETTERS).reduce((sum,[n])=>sum+n,0);
 const SAVE='slovo.game.v2', CUSTOM='slovo.dict.v1', MODE_PREF='slovo.dict.mode.v1'; let lex=[],dict=new Set(),allowed=new Set(),banned=new Set(),state=null,pending=new Map(),selected=null,exchangeMode=false,exchangeIds=new Set(),privacy=false,epoch=0,timerHandle=null,lastNotice='',loaded=false,serial=0;
+// Manual signaling; one reliable encrypted data channel per remote seat.
+const NET_PROTOCOL='SLOVO-1.29', NET_STUN=[{urls:'stun:stun.l.google.com:19302'}];
+let net=null,netWake=null,netWakePending=false;
+async function netKeepAwake(){if(!net?.started||state?.finished||document.hidden||!navigator.wakeLock||netWake||netWakePending)return;netWakePending=true;try{const lock=await navigator.wakeLock.request('screen');if(!net?.started||state?.finished||document.hidden){await lock.release();return}netWake=lock;lock.addEventListener('release',()=>{if(netWake===lock)netWake=null})}catch{}finally{netWakePending=false}}
+function netReleaseAwake(){const lock=netWake;netWake=null;lock?.release().catch(()=>{})}
+document.addEventListener('visibilitychange',netKeepAwake);
+const netOpen=p=>p?.dc?.readyState==='open'&&Date.now()-p.seen<10000;
+function netReady(){return !net||net.role==='host'&&net.slots.every(i=>netOpen(net.peers.get(i)))||net.role==='guest'&&netOpen(net.peer)&&net.ready===true}
+function netCanAct(){return !net||netReady()&&!net.waiting&&state.turn===net.seat}
+function netStatus(s){$('netMessage').textContent=s}
+function netCode(obj){return btoa(JSON.stringify(obj))}
+function netDecode(s,kind){if(s.length>200000)throw Error('Кодът е прекалено дълъг.');let m;try{m=JSON.parse(atob(s.trim().replace(/\s/g,'')))}catch{throw Error('Невалиден код.')}if(m.p!==NET_PROTOCOL||m.kind!==kind||!Number.isInteger(m.seat)||m.seat<1||m.seat>3||typeof m.sid!=='string'||m.sdp?.type!==kind||typeof m.sdp.sdp!=='string')throw Error('Невалиден код или различна версия.');return m}
+function netSend(p,m){if(p?.dc?.readyState!=='open')return false;try{const s=JSON.stringify(m);if(s.length>2000000)throw Error('Прекалено голямо съобщение');for(let i=0;i<s.length;i+=10000)p.dc.send(JSON.stringify([i+10000>=s.length,s.slice(i,i+10000)]));return true}catch{return false}}
+function netBroadcast(m){if(net?.role==='host')for(const p of net.peers.values())netSend(p,m)}
+function netSnapshot(){if(net?.role!=='host'||!net.started||!state)return;net.rev++;netBroadcast({type:'state',rev:net.rev,state,ready:netReady(),allow:[...allowed],ban:[...banned]})}
+function netUpdate(){if(!net)return;
+ if(net.role==='host'){
+  const ready=netReady();$('netSeats').textContent=net.slots.map(i=>net.names[i]+' — '+(netOpen(net.peers.get(i))?'свързан':'изчакване')).join('\n');
+  $('netStart').disabled=net.started||!ready;$('netOffer').disabled=!!net.busy||netOpen(net.peers.get(+$('netSeat').value));$('netAccept').disabled=!!net.busy||!net.peers.get(+$('netSeat').value);
+  if(net.started&&ready!==net.lastReady){net.lastReady=ready;netBroadcast({type:'clock',rev:net.rev,remaining:state.remaining,ready,busy:!!hintRun});if(!ready){epoch++;hintRun=null;disposeBotWorker();clearInterval(timerHandle)}else{netSnapshot();startTimer();if(player().bot&&!state.finished&&netReady()&&net?.role!=='guest'){const token=epoch;setTimeout(()=>botMove(token),180)}}if(!$('game').classList.contains('hidden')){updateButtons();renderRack()}}
+ }else{
+  $('netSeats').textContent=netOpen(net.peer)?'Връзка с домакина':'Изчакване на домакина';
+ }
+ if(net.started&&state){if(state.finished)netReleaseAwake();else void netKeepAwake();const ready=netReady();$('bagInfo').textContent=ready?'Онлайн · '+state.players[net.seat].name:'Онлайн · връзката е прекъсната / пауза';$('netGameBtn').classList.remove('hidden');if(!ready&&$('blankDialog').open)$('blankDialog').close()}
+}
+function netClosePeer(p){if(!p)return;try{p.dc?.close();p.pc.close()}catch{}}
+function netLeave(){const n=net;net=null;netReleaseAwake();if(!n)return;clearInterval(n.loop);if(n.role==='host')for(const p of n.peers.values())netClosePeer(p);else{netClosePeer(n.peer);const custom=storageGet(CUSTOM)||{};allowed=new Set(custom.allow||[]);banned=new Set(custom.ban||[]);dictRevision++}if($('netDialog').open)$('netDialog').close();$('netGameBtn').classList.add('hidden');$('dictEditBtn').disabled=false}
+function netLoop(){if(!net)return;if(net.role==='host'){netUpdate();if(net.started)netBroadcast({type:'clock',rev:net.rev,remaining:state.remaining,ready:netReady(),busy:!!hintRun});else netBroadcast({type:'ping'})}else{netSend(net.peer,{type:'ping'});const ready=netReady();if(net.started&&ready!==net.lastReady){net.lastReady=ready;updateButtons();renderRack()}netUpdate()}}
+function netAttach(p,dc){p.dc=dc;p.seen=Date.now();dc.onopen=()=>{p.seen=Date.now();if(net?.role==='host'&&net.peers.get(p.seat)===p){netUpdate();if(net.started){netSend(p,{type:'state',rev:net.rev,state,ready:netReady(),allow:[...allowed],ban:[...banned]});netUpdate()}}else if(net?.peer===p){netStatus('Свързан. Изчакай домакинът да започне.');netUpdate()}};dc.onclose=()=>{p.seen=0;netUpdate()};dc.onerror=()=>{p.seen=0;netUpdate()};dc.onmessage=e=>{if(!net||net.role==='host'&&net.peers.get(p.seat)!==p||net.role==='guest'&&net.peer!==p)return;try{const f=JSON.parse(e.data);if(!Array.isArray(f)||typeof f[0]!=='boolean'||typeof f[1]!=='string')return;p.buf=(p.buf||'')+f[1];if(p.buf.length>2000000){p.buf='';return}if(!f[0])return;const m=JSON.parse(p.buf);p.buf='';p.seen=Date.now();netReceive(p,m)}catch{p.buf=''}}}
+function netPeer(seat){const pc=new RTCPeerConnection({iceServers:NET_STUN});const p={pc,seat,seen:Date.now(),buf:''};pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))p.seen=0;if(pc.connectionState==='failed')netStatus('Директната връзка не се установи. Опитай нова покана или друга мрежа.');netUpdate()};return p}
+async function netGather(pc){if(pc.iceGatheringState==='complete')return;await new Promise(resolve=>{let t;const done=()=>{clearTimeout(t);pc.removeEventListener('icegatheringstatechange',check);resolve()};const check=()=>{if(pc.iceGatheringState==='complete')done()};pc.addEventListener('icegatheringstatechange',check);t=setTimeout(done,12000);check()})}
+function netView(role){$('netAnswer').classList.toggle('hidden',role!=='guest');$('netAccept').classList.toggle('hidden',role!=='host');$('netStart').classList.toggle('hidden',role!=='host');$('netHost').classList.toggle('hidden',role!=='host');$('netGuest').classList.toggle('hidden',role!=='guest');$('netMessage').textContent='';$('netOut').value='';$('netIn').value='';$('netSeats').textContent='';$('netDialog').showModal()}
+function netHostLobby(){if(!loaded)return;if(!window.RTCPeerConnection){alert('Браузърът не поддържа WebRTC.');return}if(net)netLeave();const rows=[...$('playerFields').children];const slots=rows.map((r,i)=>i>0&&r.children[1].value==='human'?i:-1).filter(i=>i>0);if(!slots.length||rows[0].children[1].value==='bot'){alert('За онлайн игра играч 1 и поне още един трябва да са хора.');return}
+ net={role:'host',seat:0,sid:Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16)).join('-'),slots,names:rows.map((r,i)=>r.children[0].value.trim()||'Играч '+(i+1)),peers:new Map(),rev:0,started:false};$('netSeat').replaceChildren();for(const i of slots){const o=document.createElement('option');o.value=i;o.textContent=net.names[i];$('netSeat').append(o)}netView('host');net.loop=setInterval(netLoop,1000);netUpdate();netStatus('Избери играч и създай покана. Изпрати кода и постави получения отговор.')
+}
+function netGuestLobby(){if(!loaded)return;if(!window.RTCPeerConnection){alert('Браузърът не поддържа WebRTC.');return}if(net)netLeave();net={role:'guest',seat:-1,rev:-1,started:false,ready:false};netView('guest');net.loop=setInterval(netLoop,1000);netStatus('Постави поканата от домакина и му изпрати генерирания отговор.')}
+async function netOffer(){const n=net;if(!n||n.role!=='host'||n.busy)return;const seat=+$('netSeat').value;if(netOpen(n.peers.get(seat)))return;n.busy=true;netUpdate();$('netOut').value='';$('netIn').value='';netStatus('Създаване на покана… (до 12 сек.)');
+ try{netClosePeer(n.peers.get(seat));const p=netPeer(seat);n.peers.set(seat,p);netAttach(p,p.pc.createDataChannel('slovo'));await p.pc.setLocalDescription(await p.pc.createOffer());await netGather(p.pc);if(net!==n)return;if(!p.pc.localDescription.sdp.includes('a=candidate:'))throw Error('Не са намерени мрежови адреси. Провери връзката и опитай отново.');p.offer=netCode({p:NET_PROTOCOL,kind:'offer',sid:n.sid,seat,sdp:p.pc.localDescription.toJSON()});$('netOut').value=p.offer;netStatus('Изпрати поканата на избрания играч и постави неговия отговор.')}catch(e){if(net===n)netStatus('Неуспешна покана: '+e.message)}finally{n.busy=false;if(net===n)netUpdate()}}
+async function netAnswer(){const n=net;if(!n||n.role!=='guest'||n.busy)return;n.busy=true;$('netAnswer').disabled=true;try{const m=netDecode($('netIn').value,'offer');netClosePeer(n.peer);n.ready=false;n.rev=-1;n.sid=m.sid;n.seat=m.seat;const p=netPeer(m.seat);n.peer=p;p.pc.ondatachannel=e=>netAttach(p,e.channel);netStatus('Създаване на отговор… (до 12 сек.)');await p.pc.setRemoteDescription(m.sdp);await p.pc.setLocalDescription(await p.pc.createAnswer());await netGather(p.pc);if(net!==n)return;if(!p.pc.localDescription.sdp.includes('a=candidate:'))throw Error('Не са намерени мрежови адреси. Провери връзката и опитай отново.');$('netOut').value=netCode({p:NET_PROTOCOL,kind:'answer',sid:n.sid,seat:n.seat,sdp:p.pc.localDescription.toJSON()});netStatus('Изпрати отговора на домакина.')}catch(e){if(net===n)netStatus('Грешка: '+e.message)}finally{n.busy=false;$('netAnswer').disabled=false}}
+async function netAccept(){const n=net;if(!n||n.role!=='host'||n.busy)return;n.busy=true;netUpdate();try{const m=netDecode($('netIn').value,'answer'),p=n.peers.get(m.seat);if(m.sid!==n.sid||m.seat!==+$('netSeat').value||!p||p.pc.signalingState!=='have-local-offer')throw Error('Отговорът не е за тази покана.');await p.pc.setRemoteDescription(m.sdp);if(net===n)netStatus('Свързване…')}catch(e){if(net===n)netStatus('Грешка: '+e.message)}finally{n.busy=false;if(net===n)netUpdate()}}
+function netRequest(action,payload={}){if(net?.role!=='guest'||!canAct())return;net.waiting=true;updateButtons();if(!netSend(net.peer,{type:'act',rev:net.rev,action,...payload})){net.waiting=false;notice('Връзката е прекъсната.',true);updateButtons()}}
+function netReceive(p,m){if(!m||typeof m.type!=='string')return;
+ if(m.type==='ping'){netSend(p,{type:'pong'});return}if(m.type==='pong')return;
+ if(net.role==='host'){
+  if(m.type!=='act'||!net.started)return;
+  const reject=msg=>netSend(p,{type:'error',message:msg,rev:net.rev});
+  if(!netReady()||hintRun||state.finished||state.turn!==p.seat||m.rev!==net.rev)return reject('Ходът вече не е активен.');
+  if(m.action==='pass'){pass();return}
+  if(m.action==='hint'){if(!hintAvailable())return reject('Няма подсказки.');void useHint(true).then(()=>{if(net?.role==='host'&&net.rev===m.rev)reject(lastNotice||'Подсказката е запазена.')});return}
+  if(m.action==='play'){
+   if(!Array.isArray(m.tiles)||m.tiles.length<1||m.tiles.length>7)return reject('Невалиден ход.');
+   const placements=new Map(),used=new Set();
+   for(const a of m.tiles){if(!a||!Number.isInteger(a.i)||a.i<0||a.i>=225||state.board[a.i]||placements.has(a.i)||used.has(a.id))return reject('Невалидни полета.');const t=player().rack.find(t=>t.id===a.id);if(!t||t.c==='?'&&(typeof a.as!=='string'||a.as.length!==1||!ALL.includes(a.as)))return reject('Невалидна плочка.');used.add(t.id);placements.set(a.i,t.c==='?'?{...t,as:a.as}:t)}
+   const r=evaluate(placements,state.verify);if(r.error)return reject(r.error);commit(placements);return
+  }
+  if(m.action==='exchange'){if(!exchangeAllowed()||state.bag.length<7||!Array.isArray(m.ids)||!m.ids.length||m.ids.length>7||new Set(m.ids).size!==m.ids.length||!m.ids.every(id=>player().rack.some(t=>t.id===id)))return reject('Невалидна размяна.');exchangeIds=new Set(m.ids);doExchange();return}
+  return reject('Непознат ход.');
+ }
+ if(m.type==='state'){
+  if(!Number.isInteger(m.rev)||m.rev<net.rev||!m.state||m.state.version!==2||!Array.isArray(m.state.board)||m.state.board.length!==225||!Array.isArray(m.state.players)||!m.state.players[net.seat])return;
+  const first=!net.started;net.started=true;net.ready=m.ready===true;net.waiting=false;net.rev=m.rev;epoch++;clearInterval(timerHandle);clearSelection();if($('blankDialog').open)$('blankDialog').close();
+  state=m.state;allowed=new Set(Array.isArray(m.allow)?m.allow:[]);banned=new Set(Array.isArray(m.ban)?m.ban:[]);if(first||activeMode!==state.dictionaryMode||activeObscene!==state.obsceneEnabled)activateDictionary(state.dictionaryMode,state.obsceneEnabled);privacy=false;$('privacy').classList.add('hidden');if(first||$('game').classList.contains('hidden'))showGame();if($('netDialog').open)$('netDialog').close();$('dictEditBtn').disabled=true;notice('');render();netUpdate();if(state.finished)showFinalResults();return
+ }
+ if(m.type==='clock'&&net.started&&m.rev===net.rev){const before=net.ready,old=state.remaining;net.ready=m.ready===true;state.remaining=m.remaining;renderTimer();if(state.turn===net.seat&&old!==m.remaining)playTimerCue(m.remaining);if(before!==net.ready){updateButtons();renderRack()}if(m.busy&&net.waiting)notice('Търсене на най-резултатния ход…');netUpdate();return}
+ if(m.type==='error'&&m.rev===net.rev){net.waiting=false;notice(m.message,true);updateButtons()}
+}
+function netDialogAgain(){if(!net)return;netView(net.role);if(net.role==='host')$('netOut').value=net.peers.get(+$('netSeat').value)?.offer||'';netUpdate();netStatus(net.role==='host'?'При прекъсване създай нова покана за същия играч.':'При прекъсване постави новата покана от домакина.')}
+function netSetupUI(){
+ $('hostBtn').onclick=netHostLobby;$('joinBtn').onclick=netGuestLobby;$('netOffer').onclick=netOffer;$('netAnswer').onclick=netAnswer;$('netAccept').onclick=netAccept;$('netGameBtn').onclick=netDialogAgain;
+ $('netSeat').onchange=()=>{$('netOut').value=net?.peers?.get(+$('netSeat').value)?.offer||'';$('netIn').value='';netUpdate()};
+ $('netCopy').onclick=async()=>{const el=$('netOut');if(!el.value)return;try{await navigator.clipboard.writeText(el.value);netStatus('Кодът е копиран.')}catch{el.focus();el.select();netStatus('Копирай маркирания код.')}};
+ $('netStart').onclick=()=>{if(net?.role!=='host'||!netReady()||net.started)return;net.started=true;net.lastReady=true;$('netDialog').close();newState(true)};
+ $('netClose').onclick=()=>{if(net?.started)$('netDialog').close();else netLeave()};
+ $('netDialog').addEventListener('cancel',e=>{e.preventDefault();if(net?.started)$('netDialog').close();else netLeave()});
+}
+
 function storageGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
 function storageSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 function storageRemove(k){try{localStorage.removeItem(k)}catch{}}
@@ -1180180,7 +1180271,7 @@ function fill(p){while(p.rack.length<RACK&&state.bag.length)p.rack.push(state.ba
 function player(){return state.players[state.turn]}
 function notice(msg,err=false){lastNotice=msg;$('status').textContent=msg;$('status').classList.toggle('err',err)}
 function clearSelection(){pending.clear();selected=null;manualTarget=-1;exchangeMode=false;exchangeIds.clear()}
-function save(){if(!state)return;const ok=storageSet(SAVE,state);$('bagInfo').textContent=(ok?'Автоматично запазване · офлайн':'Локалното запазване е недостъпно в този браузър.')}
+function save(){if(!state)return;if(net){if(net.role==='host')netSnapshot();netUpdate();return;}const ok=storageSet(SAVE,state);$('bagInfo').textContent=(ok?'Автоматично запазване · офлайн':'Локалното запазване е недостъпно в този браузър.')}
 function history(action,score=0,words=[],lines=[]){
  state.history.push({name:player().name,action,score,words,cells:[...new Set(lines.flat())]});
  if(lines.length){highlightedMove=-1;highlightedCells.clear()}
@@ -1180207,10 +1180298,10 @@ function endGame(finisher=null){if(!state||state.finished)return;epoch++;hintRun
 function advance(scored=false,finished=false){state.stalls=scored?0:state.stalls+1;const old=state.turn;clearSelection();notice('');if(finished){endGame(old);return}state.turn=(state.turn+1)%state.players.length;state.remaining=state.seconds;startTurn();}
 function commit(placements){const result=evaluate(placements,state.verify);if(result.error){notice(result.error,true);return false}const p=player(),used=new Set([...placements.values()].map(t=>t.id));for(const[i,t]of placements)state.board[i]=t;p.rack=p.rack.filter(t=>!used.has(t.id));p.score+=result.score;history(result.words.join(' · '),result.score,result.words,result.lines);fill(p);advance(result.score>0,!p.rack.length&&!state.bag.length);return true;}
 function pass(reason='Пропуснат ход'){history(reason);advance(false);}
-function canAct(){return state&&!state.finished&&!privacy&&!hintRun&&!player().bot&&!$('game').classList.contains('hidden')}
+function canAct(){return state&&!state.finished&&!privacy&&!hintRun&&!player().bot&&!$('game').classList.contains('hidden')&&netCanAct()}
 function hintAvailable(p=player()){return state?.allowHints===true&&!p.bot?Math.max(0,1+Math.floor(Math.max(0,p.score)/200)-(p.hintsUsed||0)):0}
 function updateHintButton(){
- const enabled=state.allowHints===true, count=hintAvailable(), b=$('hintBtn');
+ const enabled=state.allowHints===true, count=hintAvailable(net?state.players[net.seat]:player()), b=$('hintBtn');
  b.classList.toggle('hidden',!enabled);b.closest('.play-controls').classList.toggle('hints-enabled',enabled);
  $('hintCount').textContent=count;b.disabled=!canAct()||exchangeMode||count===0;
  const next=(Math.floor(Math.max(0,player().score)/200)+1)*200;
@@ -1180270,7 +1180361,7 @@ function renderBoard(){
   if(mark)el.classList.add('history-mark');
  }
 }
-function renderRack(){const rack=$('rack');rack.replaceChildren();if(!state||privacy||state.finished||player().bot){rack.textContent=!state.finished&&player()?.bot?'Компютърът обмисля хода си…':'';return}const used=new Set([...pending.values()].map(t=>t.id));for(const t of player().rack){const el=document.createElement('button');el.type='button';el.className='rack-tile'+(used.has(t.id)?' used':'')+(selected===t.id?' selected':'')+(exchangeIds.has(t.id)?' exchange':'');tileContent(el,t);el.draggable=!exchangeMode;el.setAttribute('aria-label','Буква '+(t.c==='?'?'жокер':t.c.toUpperCase())+', '+t.v+' точки');el.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));selected=t.id};el.onclick=()=>{if(!canAct())return;if(exchangeMode){exchangeIds.has(t.id)?exchangeIds.delete(t.id):exchangeIds.add(t.id)}else if(moveDirection()){const i=(manualTarget===prevCell()||manualTarget===nextCell())&&manualTarget!==-1?manualTarget:nextCell();if(i===-1)notice('Достигна края. Избери поле преди думата или потвърди хода.',true);else place(i,t.id);return}else selected=selected===t.id?null:t.id;renderRack();updateButtons()};rack.append(el)}}
+function renderRack(){const rack=$('rack');rack.replaceChildren();if(!state||privacy||state.finished||(!net&&player().bot)){rack.textContent=!state?.finished&&player()?.bot?'Компютърът обмисля хода си…':'';return}const used=new Set([...pending.values()].map(t=>t.id));for(const t of (net?state.players[net.seat]:player()).rack){const el=document.createElement('button');el.type='button';el.className='rack-tile'+(used.has(t.id)?' used':'')+(selected===t.id?' selected':'')+(exchangeIds.has(t.id)?' exchange':'');tileContent(el,t);el.draggable=canAct()&&!exchangeMode;el.disabled=!!net&&!canAct();el.setAttribute('aria-label','Буква '+(t.c==='?'?'жокер':t.c.toUpperCase())+', '+t.v+' точки');el.ondragstart=e=>{e.dataTransfer.setData('text/plain',String(t.id));selected=t.id};el.onclick=()=>{if(!canAct())return;if(exchangeMode){exchangeIds.has(t.id)?exchangeIds.delete(t.id):exchangeIds.add(t.id)}else if(moveDirection()){const i=(manualTarget===prevCell()||manualTarget===nextCell())&&manualTarget!==-1?manualTarget:nextCell();if(i===-1)notice('Достигна края. Избери поле преди думата или потвърди хода.',true);else place(i,t.id);return}else selected=selected===t.id?null:t.id;renderRack();updateButtons()};rack.append(el)}}
 function buttonLabel(id,label){const b=$(id);b.title=label;b.setAttribute('aria-label',label)}
 function exchangeAllowed(){return !!state&&state.allowExchange!==false}
 function updateButtons(){const active=canAct();$('playBtn').disabled=!active||(!pending.size&&!exchangeMode)||(exchangeMode&&!exchangeIds.size);buttonLabel('playBtn',exchangeMode?'Потвърди размяна':'Постави дума');$('undoBtn').disabled=!active||(!pending.size&&!exchangeMode);$('shuffleBtn').disabled=!active||exchangeMode;$('exchangeBtn').disabled=!active||!exchangeAllowed()||state.bag.length<7||!!pending.size;buttonLabel('exchangeBtn',!exchangeAllowed()?'Размяната на букви е изключена за тази игра.':state.bag.length<7?'За размяна са необходими поне 7 плочки в торбата.':exchangeMode?'Отказ от размяна':'Размени букви (губиш хода)');$('exchangeBtn').innerHTML=exchangeMode?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg>';$('passBtn').disabled=!active||exchangeMode;updateHintButton();}
@@ -1180343,7 +1180434,7 @@ function render(){
  $('bagCount').textContent=state.bag.length;const jokers=state.bag.filter(t=>t.c==='?').length;
  $('bagJokers').textContent='◇ '+jokers+(jokers===1?' жокер':' жокера');
  $('bagCount').title='Оставащи плочки и жокери в торбата (първоначално '+BAG_TOTAL+' плочки, 2 жокера).';
- $('finishBtn').classList.toggle('hidden',state.finished||state.bag.length!==0);$('finalResultsBtn').classList.toggle('hidden',!state.finished);
+ $('finishBtn').classList.toggle('hidden',state.finished||state.bag.length!==0||net?.role==='guest');$('finalResultsBtn').classList.toggle('hidden',!state.finished);
  renderTimer();renderScores();renderHistory();
  if(pending.size&&!exchangeMode){
   const r=evaluate(pending,state.verify);
@@ -1180382,13 +1180473,13 @@ document.addEventListener('click',unlockTimerAudio,true);
 function renderTimer(){let t=$('timer');if(state.finished){t.textContent='';t.classList.remove('urgent');return}if(!state.seconds){t.textContent='';t.classList.remove('urgent');return}const n=state.remaining??state.seconds;t.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');t.classList.toggle('urgent',n<=10)}
 function startTimer(){
  clearInterval(timerHandle);
- if(!state.seconds||privacy||state.finished||player().bot)return;
+ if(!state.seconds||privacy||state.finished||player().bot||net?.role==='guest'||!netReady())return;
  const token=epoch;
  timerMs=Math.max(0,(state.remaining??state.seconds)*1000);timerLast=performance.now();
  timerHandle=setInterval(()=>{
   if(token!==epoch||privacy||state.finished||$('game').classList.contains('hidden'))return;
   const now=performance.now(),delta=now-timerLast;timerLast=now;
-  if(document.hidden||hintRun)return;
+  if(document.hidden||hintRun||!netReady())return;
   // A long event-loop stall is not playable time (e.g. native gesture or system freeze).
   if(delta<=850)timerMs=Math.max(0,timerMs-delta);
   const remaining=Math.ceil(timerMs/1000);
@@ -1180399,9 +1180490,9 @@ function startTimer(){
 document.addEventListener('visibilitychange',()=>{timerLast=performance.now()});
 function startTurn(first=false){epoch++;hintRun=null;if(botJob)disposeBotWorker();clearInterval(timerHandle);privacy=state.privateTurns&&!player().bot&&state.players.filter(p=>!p.bot).length>1;$('privacy').classList.toggle('hidden',!privacy);if(privacy)$('privacyTitle').textContent=player().name;save();render();startTimer();if(player().bot&&!state.finished){const token=epoch;window.setTimeout(()=>botMove(token),180)}}
 function showGame(){highlightedMove=-1;highlightedCells.clear();historyState=null;scoreSignature='';document.body.classList.add('in-game');window.scrollTo(0,0); $('setup').classList.add('hidden');$('game').classList.remove('hidden');$('menuBtn').classList.remove('hidden');}
-function showMenu(){document.body.classList.remove('in-game');epoch++;hintRun=null;disposeBotWorker();clearInterval(timerHandle);privacy=false;$('privacy').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.remove('hidden');$('menuBtn').classList.add('hidden');updateContinue()}
+function showMenu(){netLeave();document.body.classList.remove('in-game');epoch++;hintRun=null;disposeBotWorker();clearInterval(timerHandle);privacy=false;$('privacy').classList.add('hidden');$('game').classList.add('hidden');$('setup').classList.remove('hidden');$('menuBtn').classList.add('hidden');updateContinue()}
 function setupPlayers(){const prev=[...$('playerFields').querySelectorAll('input')].map(e=>e.value),types=[...$('playerFields').querySelectorAll('select')].map(e=>e.value);$('playerFields').replaceChildren();for(let i=0;i<+$('numPlayers').value;i++){const row=document.createElement('div');row.className='player-config';const inp=document.createElement('input');inp.value=prev[i]||'Играч '+(i+1);inp.maxLength=25;inp.setAttribute('aria-label','Име на играч '+(i+1));const sel=document.createElement('select');sel.innerHTML='<option value="human">Човек</option><option value="bot">Компютър</option>';sel.value=types[i]||'human';sel.onchange=()=>{if(inp.value==='Играч '+(i+1)||inp.value==='Компютър '+(i+1))inp.value=(sel.value==='bot'?'Компютър ':'Играч ')+(i+1)};row.append(inp,sel);$('playerFields').append(row)}}
-function newState(){if(storageGet(SAVE)&&!confirm('Да започне нова игра? Текущата запазена игра ще бъде заменена.'))return;serial=0;const dictionaryMode=$('dictMode').value,obsceneEnabled=$('obsceneEnabled').checked;activateDictionary(dictionaryMode,obsceneEnabled);storageSet(MODE_PREF,dictionaryMode);state={version:2,dictionaryMode,obsceneEnabled,board:Array(N*N).fill(null),bag:bag(),players:[...$('playerFields').children].map((row,i)=>({name:row.children[0].value.trim()||'Играч '+(i+1),bot:row.children[1].value==='bot',score:0,hintsUsed:0,rack:[]})),turn:0,seconds:+$('seconds').value,remaining:+$('seconds').value,verify:$('verify').checked,allowExchange:$('allowExchange').checked,allowHints:$('allowHints').checked,privateTurns:$('privateTurns').checked,stalls:0,history:[],finished:false};if(state.players.every(p=>p.bot)){state.players[0].bot=false;state.players[0].name='Играч 1'}for(const p of state.players)fill(p);clearSelection();notice('');showGame();startTurn(true)}
+function newState(online=false){online=online===true;if(!online&&storageGet(SAVE)&&!confirm('Да започне нова игра? Текущата запазена игра ще бъде заменена.'))return;serial=0;const dictionaryMode=$('dictMode').value,obsceneEnabled=$('obsceneEnabled').checked;activateDictionary(dictionaryMode,obsceneEnabled);storageSet(MODE_PREF,dictionaryMode);state={version:2,dictionaryMode,obsceneEnabled,board:Array(N*N).fill(null),bag:bag(),players:[...$('playerFields').children].map((row,i)=>({name:row.children[0].value.trim()||'Играч '+(i+1),bot:row.children[1].value==='bot',score:0,hintsUsed:0,rack:[]})),turn:0,seconds:+$('seconds').value,remaining:+$('seconds').value,verify:$('verify').checked,allowExchange:$('allowExchange').checked,allowHints:$('allowHints').checked,privateTurns:!online&&$('privateTurns').checked,stalls:0,history:[],finished:false};if(state.players.every(p=>p.bot)){state.players[0].bot=false;state.players[0].name='Играч 1'}for(const p of state.players)fill(p);clearSelection();notice('');showGame();$('dictEditBtn').disabled=online;startTurn(true)}
 function updateContinue(){const saved=storageGet(SAVE);$('continueBtn').disabled=!loaded;$('continueBtn').classList.toggle('hidden',!(saved&&saved.version===2&&Object.hasOwn(MODE_NAMES,saved.dictionaryMode)&&!saved.finished))}
 function resume(){const saved=storageGet(SAVE);if(!saved||saved.version!==2||!Object.hasOwn(MODE_NAMES,saved.dictionaryMode)||saved.finished)return;state=saved;state.obsceneEnabled=state.obsceneEnabled===true;state.allowHints=state.allowHints===true;for(const p of state.players)p.hintsUsed=Number.isSafeInteger(p.hintsUsed)&&p.hintsUsed>=0?p.hintsUsed:0;activateDictionary(state.dictionaryMode,state.obsceneEnabled);serial=Math.max(0,...state.bag.map(t=>t.id),...state.board.filter(Boolean).map(t=>t.id),...state.players.flatMap(p=>p.rack.map(t=>t.id)));clearSelection();notice('');showGame();startTurn(true)}
 function doExchange(){if(!exchangeAllowed())return;const p=player();if(!exchangeIds.size)return;if(state.bag.length<7){notice('За размяна в торбата трябва да има поне 7 плочки.',true);return}const old=p.rack.filter(t=>exchangeIds.has(t.id));p.rack=p.rack.filter(t=>!exchangeIds.has(t.id));fill(p);state.bag.push(...old);shuffle(state.bag);history('Размяна на '+old.length+(old.length===1?' буква':' букви'));advance(false)}
@@ -1180480,7 +1180571,7 @@ function requestBotSearch(token,rack,exact=false){
   catch(error){disposeBotWorker(String(error))}
  });
 }
-function botCurrent(token){return token===epoch&&state&&!state.finished&&player().bot&&!$('game').classList.contains('hidden')}
+function botCurrent(token){return netReady()&&token===epoch&&state&&!state.finished&&player().bot&&!$('game').classList.contains('hidden')}
 async function searchBotFallback(token,rack,exact=false,current=()=>botCurrent(token)){
  const gen=searchBot(rack,exact);let result=gen.next();
  while(!result.done){
@@ -1180507,8 +1180598,8 @@ async function botMove(token){
  if(exchangeAllowed()&&state.bag.length>=7){const p=player(),n=Math.min(state.bag.length,Math.max(1,Math.min(3,p.rack.length)));exchangeIds=new Set(p.rack.slice(0,n).map(t=>t.id));doExchange()}
  else pass('Пропуснат ход');
 }
-async function useHint(){
- if(!canAct()||exchangeMode||!hintAvailable())return;
+async function useHint(remote=false){
+ if((!remote&&!canAct()||remote&&(!netReady()||hintRun||state.finished||player().bot))||exchangeMode||!hintAvailable())return;
  const run={token:epoch,player:player(),revision:dictRevision};hintRun=run;
  const current=()=>hintRun===run&&run.token===epoch&&state&&!state.finished&&player()===run.player;
  updateButtons();notice('Търсене на най-резултатния ход…');
@@ -1180534,19 +1180625,19 @@ async function useHint(){
  }catch(error){if(current())notice('Търсенето не завърши. Подсказката е запазена.',true)}
  finally{if(hintRun===run){hintRun=null;updateButtons()}}
 }
-$('hintBtn').onclick=()=>{void useHint()};
+$('hintBtn').onclick=()=>{if(net?.role==='guest')netRequest('hint');else void useHint()};
 $('revealBtn').onclick=()=>{privacy=false;$('privacy').classList.add('hidden');render();startTimer()};
-$('playBtn').onclick=e=>{if(canAct()&&e.detail<=1){if(exchangeMode)doExchange();else commit(pending)}};
+$('playBtn').onclick=e=>{if(canAct()&&e.detail<=1){if(net?.role==='guest'){if(exchangeMode)netRequest('exchange',{ids:[...exchangeIds]});else netRequest('play',{tiles:[...pending].map(([i,t])=>({i,id:t.id,as:t.as}))})}else if(exchangeMode)doExchange();else commit(pending)}};
 $('undoBtn').onclick=()=>{if(canAct()){clearSelection();notice('');render()}};
-$('shuffleBtn').onclick=()=>{if(canAct()){shuffle(player().rack);selected=null;save();render()}};
+$('shuffleBtn').onclick=()=>{if(canAct()){shuffle(player().rack);selected=null;if(net?.role!=='guest')save();render()}};
 $('exchangeBtn').onclick=()=>{if(!canAct()||!exchangeAllowed())return;if(state.bag.length<7){notice('За размяна в торбата трябва да има поне 7 плочки.',true);return}exchangeMode=!exchangeMode;exchangeIds.clear();selected=null;notice(exchangeMode?'Избери буквите за размяна.':'');renderRack();updateButtons()};
-$('passBtn').onclick=e=>{if(canAct()&&e.detail<=1)pass()};
+$('passBtn').onclick=e=>{if(canAct()&&e.detail<=1){if(net?.role==='guest')netRequest('pass');else pass()}};
 const interactionArea=e=>e.target.closest?.('.board,.rack,.play-controls,.history,.score-panel');
 for(const type of ['contextmenu','auxclick'])$('game').addEventListener(type,e=>{if(interactionArea(e))e.preventDefault()});
 $('game').addEventListener('mousedown',e=>{if(e.button!==0&&interactionArea(e))e.preventDefault()});
-$('dictMode').onchange=()=>{storageSet(MODE_PREF,$('dictMode').value);if(loaded)refreshModeInfo()};$('obsceneEnabled').onchange=()=>{if(loaded)refreshModeInfo()};$('numPlayers').onchange=setupPlayers;$('startBtn').onclick=newState;$('continueBtn').onclick=()=>{if(loaded)resume()};
+$('dictMode').onchange=()=>{storageSet(MODE_PREF,$('dictMode').value);if(loaded)refreshModeInfo()};$('obsceneEnabled').onchange=()=>{if(loaded)refreshModeInfo()};$('numPlayers').onchange=setupPlayers;$('startBtn').onclick=()=>newState();$('continueBtn').onclick=()=>{if(loaded)resume()};
 $('rulesBtn').onclick=()=>{$('rulesDialog').showModal()};$('menuBtn').onclick=()=>$('menuDialog').showModal();
-$('finishBtn').onclick=()=>{if(!state||state.finished||state.bag.length!==0)return;if(confirm('Да приключите играта? От точките на всеки играч ще бъдат извадени стойностите на останалите му букви.'))endGame(null)};$('finalResultsBtn').onclick=showFinalResults;$('backSetup').onclick=()=>{save();$('menuDialog').close();showMenu()};$('newGame').onclick=()=>{$('endDialog').close();storageRemove(SAVE);showMenu()};
+$('finishBtn').onclick=()=>{if(!state||state.finished||state.bag.length!==0||net?.role==='guest'||!netReady())return;if(confirm('Да приключите играта? От точките на всеки играч ще бъдат извадени стойностите на останалите му букви.'))endGame(null)};$('finalResultsBtn').onclick=showFinalResults;$('backSetup').onclick=()=>{if(net&&!confirm('Да напуснеш онлайн играта?'))return;if(!net)save();$('menuDialog').close();showMenu()};$('newGame').onclick=()=>{$('endDialog').close();if(!net)storageRemove(SAVE);showMenu()};
 $('dictForm').onsubmit=e=>{e.preventDefault();const w=norm($('dictInput').value);$('dictResult').textContent=!validFormat(w)?'Въведи от 2 до 15 български букви.':wordOK(w)?'✓ '+w.toUpperCase()+' — допустима дума.':!optionAllows(w)?'✕ '+w.toUpperCase()+' — неприличните думи са изключени.':'✕ '+w.toUpperCase()+' — не е в речника.';$('dictResult').classList.toggle('ok',wordOK(w));$('dictResult').style.color=wordOK(w)?(document.body.classList.contains('dark')?'#8fdbb5':'var(--green)'):(document.body.classList.contains('dark')?'#ff9790':'#b34333')};
 $('dictEditBtn').onclick=()=>{$('addWords').value=[...allowed].sort().join('\n');$('banWords').value=[...banned].sort().join('\n');$('dictDialog').showModal()};
 $('saveDict').onclick=()=>{const parse=s=>new Set(s.split(/\s+/).map(norm).filter(validFormat));allowed=parse($('addWords').value);banned=parse($('banWords').value);dictRevision++;const ok=storageSet(CUSTOM,{allow:[...allowed],ban:[...banned]});$('dictDialog').close();$('dictResult').textContent=ok?'Корекциите са запазени.':'Корекциите са само за текущата сесия.';};
@@ -1180557,15 +1180648,23 @@ applyLook(storageGet('slovo.look.v1')?.tilted!==false);
 function applyTheme(dark){document.body.classList.toggle('dark',dark);buttonLabel('themeBtn',dark?'Светъл режим':'Тъмен режим');$('themeBtn').innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>';$('themeBtn').setAttribute('aria-pressed',String(dark));storageSet('slovo.theme.v1',{dark});if($('dictResult').textContent&&$('dictInput').value){const ok=wordOK(norm($('dictInput').value));$('dictResult').style.color=ok?(dark?'#8fdbb5':'var(--green)'):(dark?'#ff9790':'#b34333')}}
 $('themeBtn').onclick=()=>applyTheme(!document.body.classList.contains('dark'));
 applyTheme(storageGet('slovo.theme.v1')?.dark!==false);
-setupPlayers();buildBoard();updateContinue();
+setupPlayers();buildBoard();updateContinue();netSetupUI();
 $('dictMode').value=storageGet(MODE_PREF)==='expanded'?'expanded':'standard';
-setTimeout(()=>{
- allLex=$('lexicon').textContent.trim().split('\n');$('lexicon').remove();
+setTimeout(async()=>{try{
+ let raw=$('lexicon').textContent;
+ if(!raw.trim()){
+  const response=await fetch('./dictionary.txt.gz');if(!response.ok)throw Error('Речникът не е достъпен.');
+  const bytes=new Uint8Array(await response.arrayBuffer());raw=bytes[0]===31&&bytes[1]===139?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(bytes);
+ }
+ allLex=raw.trim().split('\n');$('lexicon').remove();
  obsceneWords=$('obsceneLexicon').textContent.trim().split('\n').filter(Boolean);$('obsceneLexicon').remove();obsceneSet=new Set(obsceneWords);
  modeFlags=new Uint8Array(allLex.length);
  for(let i=0;i<allLex.length;i++){const f=Number(allLex[i][0]);modeFlags[i]=f;allLex[i]=allLex[i].slice(1);if(!obsceneSet.has(allLex[i])){modeCounts.expanded++;if(f===1)modeCounts.standard++}}
  const custom=storageGet(CUSTOM)||{};allowed=new Set(custom.allow||[]);banned=new Set(custom.ban||[]);
- activateDictionary($('dictMode').value,$('obsceneEnabled').checked);refreshModeInfo();$('startBtn').disabled=false;loaded=true;updateContinue();
-},30);
+ activateDictionary($('dictMode').value,$('obsceneEnabled').checked);refreshModeInfo();$('startBtn').disabled=false;$('hostBtn').disabled=false;$('joinBtn').disabled=false;loaded=true;updateContinue();
+}catch(e){$('loadText').textContent='Речникът не се зареди. Презареди страницата.';console.error(e)}},30);
+if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+ if('serviceWorker' in navigator&&document.querySelector('link[rel="manifest"]'))navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Офлайн кеш:',e));
+}
 </script>
 </body></html>
