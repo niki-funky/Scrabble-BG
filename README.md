@@ -29,6 +29,10 @@ It can be played on mobile browser also.
 Download `Slovo.html` and open it in your preferred web browser.
 No installation or server is required.
 
+## How to install
+
+Open link https://niki-funky.github.io/Scrabble-BG/ in web browser and install on phone or laptop.
+
 ## Screenshot
 
 <img width="959" height="539" alt="Scrabble-BG gameplay" src="https://github.com/user-attachments/assets/2e7cc8c6-ee4c-447f-bcc7-363614d4bc7e" />
