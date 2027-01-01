@@ -2,7 +2,7 @@
 <html lang="bg">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#1d6a53"><link rel="apple-touch-icon" href="./icon-192.png"><title>Слово — игра с думи</title>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#171d21"><link rel="apple-touch-icon" href="./icon-192.png"><title>Слово — игра с думи</title>
 <style>
 :root{--ink:#172e29;--muted:#66756f;--bg:#f4f3ec;--panel:#fffefa;--line:#dedfd5;--green:#1d6a53;--green-dark:#144b3c;--tile:#f5e3b4;--shadow:0 12px 30px #213e2810}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -406,14 +406,178 @@ body.dark .cell.center{--bonus-color:#a7bf91}
 #netDialog{width:min(94vw,570px);max-height:90dvh}#netDialog textarea{width:100%;resize:vertical;min-height:75px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:13px monospace;padding:9px;overflow-wrap:anywhere}
 #netDialog .field{margin:12px 0}#netDialog .buttons{flex-wrap:wrap}#netSeats{white-space:pre-line;font-size:13px;color:var(--muted);margin:8px 0}#netMessage{min-height:32px;font-size:13px;color:var(--ink)}#netGameBtn{padding:5px 9px;font-size:12px;margin-top:5px}
 @media(max-width:600px){#netDialog{padding:16px}.net-actions{gap:6px}.net-actions button{font-size:13px}}
+/* Status is an actual row, never an overlay on the board. */
+body.in-game .rack-wrap{padding-bottom:3px}
+body.in-game .status-row{height:28px;display:grid;place-items:center;min-width:0;margin:4px 0 0}
+body.in-game .rack-wrap .status,body.in-game .connection-status{position:static;transform:none;width:100%;max-width:100%;min-height:0;margin:0;padding:0 3px;border:0;box-shadow:none;background:transparent;line-height:1.15;font-size:12px;font-weight:650;text-align:center;max-height:28px;overflow:auto;overflow-wrap:anywhere;pointer-events:auto}
+body.in-game .status-row.disconnected #status,body.in-game .status-row.recovered #status{display:none}
+.connection-status{color:var(--green)}.connection-status.err{color:#b34333}
+body.dark .connection-status{color:#8fdbb5}body.dark .connection-status.err{color:#ff9790}
+body.in-game .board-stage .board-frame.tilted{top:48%;width:min(86cqw,calc(100cqw - 135px),calc(100cqh * 1.07 - 14px))}
+.mobile-menu-toggle,.mobile-menu-actions{display:none}
+.score-footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.score-footer #bagInfo{flex:1;min-width:60px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#netGameBtn,#chatJump{padding:4px 7px;font-size:11px;margin:0;white-space:nowrap}
+body.in-game .score-panel{flex:0 0 auto;overflow:visible}
+body.in-game #scores{flex:none;overflow:visible}
+body.in-game .details-scroll{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+body.in-game .details-scroll .history-panel{flex:1 0 84px}
+body.in-game .details-scroll .dict-panel{flex:0 0 auto;overflow:visible;max-height:none}
+body.in-game .chat-panel{display:flex;flex-direction:column;flex:0 0 auto;min-height:0}
+.chat-log{height:clamp(72px,15vh,150px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 3px 4px;display:flex;flex-direction:column;gap:5px}
+.chat-line{font-size:12px;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-line strong{color:var(--muted);font-size:11px;margin-right:5px}.chat-line.mine strong{color:var(--green)}body.dark .chat-line.mine strong{color:#8fdbb5}
+.chat-form{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:5px;margin-top:5px}.chat-form input,.chat-form button{padding:6px 8px;font-size:13px}
+.chat-empty{font-size:12px;color:var(--muted)}
+@media(max-width:850px){
+ body.in-game header{display:none}
+ body.in-game main{padding:4px 6px 6px}
+ body.in-game .game{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:5px}
+ body.in-game .play-area{min-height:0}
+ body.in-game .board-top{width:100%;max-width:none;position:relative;min-height:30px;padding:0 36px;margin:0;justify-content:center;gap:6px}
+ body.in-game .board-top .turn{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.in-game .mobile-menu-toggle{display:grid;place-items:center;position:absolute;right:0;top:0;width:30px;height:30px;padding:5px;border-radius:7px}
+ .mobile-menu-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ .mobile-menu-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+ body.in-game .board-stage{flex:none;height:min(calc(100vw + 26px),max(120px,calc(100dvh - 365px)));min-height:0;overflow:visible}
+ body.in-game:not(:has(#scores .scoreline:nth-child(3))) .board-stage{height:min(calc(100vw + 26px),max(120px,calc(100dvh - 332px)))}
+ body.in-game .board-stage .board-frame,body.in-game .board-stage .board-frame.tilted{top:32px;left:50%;width:min(96cqw,calc(100cqh - 46px));padding:5px;transform:translateX(-50%);transform-origin:center}
+ body.in-game .board-stage .board-frame.tilted{transform:translateX(-50%) perspective(1400px) rotateX(10deg)}
+ body.in-game .board-legend{top:2px;right:1px}
+ body.in-game .board-bag{top:1px;left:2px}
+ body.in-game .rack-wrap{padding:2px 0 0}
+ body.in-game .status-row{height:28px;margin-top:5px}
+ body.in-game .sidebar{display:flex;flex-direction:column;gap:5px;overflow:hidden}
+ body.in-game .sidebar .panel{padding:6px}
+ body.in-game .score-panel{flex:0 0 auto}
+ body.in-game .score-panel h2{margin-bottom:3px;font-size:12px}
+ body.in-game #scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0;overflow:visible}
+ body.in-game .scoreline{padding:3px;gap:3px;margin:0}
+ body.in-game .scoreline .avatar{width:19px;height:23px;font-size:11px}
+ body.in-game .scoreline .score{font-size:14px;min-width:22px;text-align:right}
+ body.in-game .mini-rack{gap:1px}
+ body.in-game .mini-tile{font-size:clamp(9px,2.7vw,15px)}
+ body.in-game .score-footer #bagInfo{font-size:10px}
+ body.in-game .details-scroll{gap:5px;flex:1 1 0}
+ body.in-game .details-scroll .history-panel{flex:0 0 auto;min-height:95px!important}
+ body.in-game .details-scroll .history{max-height:145px;min-height:45px}
+ body.in-game .chat-log{height:100px}
+}
+@media(max-width:850px) and (max-height:500px) and (orientation:landscape){
+ body.in-game .game{grid-template-columns:minmax(0,1fr) minmax(235px,36vw);grid-template-rows:minmax(0,1fr)}
+ body.in-game .board-stage,body.in-game:not(:has(#scores .scoreline:nth-child(3))) .board-stage{flex:1 1 0;height:auto}
+ body.in-game .board-stage .board-frame,body.in-game .board-stage .board-frame.tilted{top:30px;width:min(94cqw,calc(100cqh - 42px))}
+ body.in-game #scores{grid-template-columns:minmax(0,1fr)}
+ body.in-game .scoreline .avatar{height:20px}
+ body.in-game .mini-tile{max-height:22px;font-size:12px}
+ body.in-game .scoreline{padding:2px}
+ body.in-game .status-row{height:24px}
+}
+@media(min-width:851px) and (max-height:500px){
+ body.in-game .scoreline{padding:3px;margin:2px 0}
+ body.in-game .mini-tile{max-height:24px;font-size:13px}
+ body.in-game .scoreline .avatar{height:24px}
+}
+
+/* Status is integrated into the lower board rim, outside all 225 cells. */
+body.in-game .board-stage .board-frame{padding-bottom:2px}
+body.in-game .board-frame .status-row{height:20px;margin:1px 0 0;display:grid;place-items:center;min-width:0;overflow:hidden}
+body.in-game .board-frame .status,body.in-game .board-frame .connection-status{position:static;transform:none;width:100%;min-height:0;max-height:20px;margin:0;padding:0 3px;border:0;box-shadow:none;background:transparent;line-height:1.04;font-size:11px;font-weight:700;text-align:center;overflow:auto;overflow-wrap:anywhere;scrollbar-width:none;overscroll-behavior:contain}
+body.in-game .board-frame .status::-webkit-scrollbar,body.in-game .board-frame .connection-status::-webkit-scrollbar{display:none}
+body.in-game .board-stage .board-frame:not(.tilted){width:min(calc(100cqw - 218px),calc(100cqh - 30px))}
+body.in-game .board-stage .board-frame.tilted{top:48%;width:min(86cqw,calc(100cqw - 135px),calc(100cqh * 1.065 - 32px))}
+body.in-game .score-history{display:flex;flex-direction:column;gap:8px;flex:none;min-width:0}
+body.in-game .score-history .history-panel{flex:0 0 auto;min-height:0!important;align-self:stretch}
+body.in-game .history{flex:0 0 auto;min-height:0;max-height:60px;overflow-y:auto;scrollbar-width:none;overscroll-behavior-y:contain;touch-action:pan-y;padding-inline-end:3px}
+body.in-game .history::-webkit-scrollbar,.chat-log::-webkit-scrollbar{display:none}
+body.in-game .history-item{padding:5px 0;min-height:30px}
+body.in-game .history-item.locatable{padding-left:5px}
+body.in-game .chat-log{height:48px;min-height:48px;max-height:48px;overflow:auto;scrollbar-width:none;gap:2px;padding:0 3px 1px;overscroll-behavior-y:contain;touch-action:pan-y}
+body.in-game .chat-line{flex:none}
+body.in-game .details-scroll .dict-panel{margin-top:auto!important}
+@media(min-width:851px) and (max-width:1199px){
+ body.in-game .board-stage .board-frame:not(.tilted){width:min(calc(100cqw - 180px),calc(100cqh - 30px))}
+}
+@media(max-width:850px){
+ body.in-game .board-stage .board-frame,body.in-game .board-stage .board-frame.tilted,body.in-game .board-stage .board-frame:not(.tilted){top:32px;width:min(96cqw,calc(100cqh - 56px));padding-bottom:2px}
+ body.in-game .board-frame .status-row{height:20px}
+ body.in-game .board-frame .status,body.in-game .board-frame .connection-status{font-size:10px;max-height:20px}
+ body.in-game .score-history{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:5px;align-items:start}
+ body.in-game .score-history #scores{grid-template-columns:minmax(0,1fr)}
+ body.in-game .score-history .history-panel{align-self:start;min-width:0}
+ body.in-game .score-history .history-panel h2{font-size:12px;margin-bottom:3px}
+ body.in-game .history{max-height:48px}
+ body.in-game .history-item{padding:3px 0;min-height:24px;gap:2px;grid-template-columns:minmax(0,1fr) minmax(0,auto) 22px}
+ body.in-game .history-item.locatable{padding-left:2px}
+ body.in-game .history-item .history-player{max-width:40px;font-size:9px}
+ body.in-game .history-item strong{font-size:10px}
+ body.in-game .scoreline .avatar{width:18px;height:21px}
+ body.in-game .scoreline .score{font-size:13px}
+ body.in-game .scoreline{padding:2px 3px;gap:2px}
+ body.in-game .score-footer{gap:3px}
+ body.in-game .score-footer:has(#netGameBtn:not(.hidden)) #bagInfo{flex:1 1 100%}
+ body.in-game .score-footer:has(#netGameBtn:not(.hidden)){justify-content:flex-end}
+ body.in-game #netGameBtn,body.in-game #chatJump{padding:3px 6px}
+ body.in-game .chat-log{height:42px;min-height:42px;max-height:42px}
+}
+@media(max-width:339px){
+ body.in-game .score-history{display:flex;flex-direction:column}
+ body.in-game .score-history #scores{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.in-game .score-footer:has(#netGameBtn:not(.hidden)) #bagInfo{flex:1 1 60px}
+}
+@media(max-width:850px) and (max-height:500px) and (orientation:landscape){
+ body.in-game .board-stage .board-frame,body.in-game .board-stage .board-frame.tilted,body.in-game .board-stage .board-frame:not(.tilted){top:30px;width:min(94cqw,calc(100cqh - 53px))}
+ body.in-game .score-history{display:flex;flex-direction:column;gap:5px}
+ body.in-game .score-history #scores{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.in-game .score-footer:has(#netGameBtn:not(.hidden)) #bagInfo{flex:1 1 60px}
+}
+
+/* Flexible history: use spare height; keep all scores visible and chat compact. */
+body.in-game .score-history{flex:1 0 auto;min-height:0}
+body.in-game .score-history .history-panel{flex:1 0 110px;min-height:0!important;align-self:stretch}
+body.in-game .score-history .history{flex:1 1 0;max-height:none;min-height:0;contain:size}
+body.in-game .details-scroll{flex:0 1 auto;min-height:44px}
+@media(min-width:851px) {
+ body.in-game .score-history{gap:10px}
+}
+@media(min-width:340px) and (max-width:850px) and (orientation:portrait),
+       (min-width:340px) and (max-width:850px) and (min-height:501px) {
+ body.in-game .score-history{align-items:stretch;grid-template-rows:minmax(0,1fr)}
+ body.in-game .score-history .history-panel{align-self:stretch}
+ body.in-game .score-history .score-panel{align-self:stretch}
+ body.in-game .sidebar:has(#chatPanel:not(.hidden)) .score-history{flex:0 0 auto}
+ body.in-game .sidebar:has(#chatPanel:not(.hidden)) .details-scroll{flex:1 1 0}
+}
+@media(max-width:339px), (max-width:850px) and (max-height:500px) and (orientation:landscape) {
+ body.in-game .score-history .history-panel{flex-basis:66px}
+ body.in-game .sidebar:has(#chatPanel:not(.hidden)) .score-history{flex:0 0 auto}
+ body.in-game .sidebar:has(#chatPanel:not(.hidden)) .details-scroll{flex:1 1 0}
+}
+
+/* Lookup preview does not open a modal automatically or obscure the board. */
+.meaning-preview{display:block;width:100%;margin-top:5px;text-align:left;padding:5px 7px;background:var(--panel);color:var(--muted);font-size:11px;line-height:1.3;border-radius:7px;overflow:hidden}
+.meaning-preview:disabled{opacity:1;cursor:default}
+.meaning-preview:not(:disabled){color:var(--ink);border-color:var(--line)}
+.meaning-preview span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.meaning-preview strong{font-size:11px}
+#meaningDialog{width:min(92vw,600px);max-height:82vh;max-height:82dvh}
+#meaningDialog[open]{display:flex;flex-direction:column;overflow:hidden}
+#meaningArticles{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+#meaningDialog h2,#meaningDialog .meaning-source,#meaningDialog .buttons{flex:none}
+#meaningDialog .meaning-article{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.48;font-size:14px}
+#meaningDialog .meaning-lemma{font-weight:750;color:var(--green);font-size:16px;margin:9px 0 2px}
+body.dark #meaningDialog .meaning-lemma{color:#8fdbb5}
+#meaningDialog .meaning-article+.meaning-lemma{border-top:1px solid var(--line);padding-top:12px}
+#meaningDialog .meaning-source{font-size:11px;color:var(--muted)}
+#meaningDialog .meaning-source a{color:inherit}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="logo" title="Слово">С</span><span class="brand-name">Слово</span></div><div class="head-actions"><button id="themeBtn" class="" title="Тъмен режим" aria-label="Тъмен режим" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></button><button id="rulesBtn" class="" title="Правила" aria-label="Правила" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-1 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></svg></button><button id="menuBtn" class="hidden" title="Меню" aria-label="Меню" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><span class="game-version" title="Версия на играта" aria-label="Версия 1.29">v1.29</span></header>
+<header><div class="brand"><span class="logo" title="Слово">С</span><span class="brand-name">Слово</span></div><div class="head-actions"><button id="themeBtn" class="" title="Тъмен режим" aria-label="Тъмен режим" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></button><button id="rulesBtn" class="" title="Правила" aria-label="Правила" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-1 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></svg></button><button id="menuBtn" class="hidden" title="Меню" aria-label="Меню" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><span class="game-version" title="Версия на играта" aria-label="Версия 1.39">v1.39</span></header>
 <main>
 <section id="setup" class="setup panel">
 <h1>Нова игра</h1><p>Нареждайте български думи, свързвайте буквите и събирайте точки.</p>
-<div class="fields"><div class="field"><label for="numPlayers">Брой играчи</label><select id="numPlayers"><option value="2">2 играчи</option><option value="3">3 играчи</option><option value="4">4 играчи</option></select></div><div class="field"><label for="seconds">Време за ход</label><select id="seconds"><option value="0">Без ограничение</option><option value="60">60 секунди</option><option value="90">90 секунди</option><option value="120">2 минути</option><option value="180">3 минути</option></select></div></div>
+<div class="fields"><div class="field"><label for="numPlayers">Брой играчи</label><select id="numPlayers"><option value="2">2 играчи</option><option value="3">3 играчи</option><option value="4">4 играчи</option></select></div><div class="field"><label for="seconds">Време за ход</label><select id="seconds"><option value="0">Без ограничение</option><option value="60">60 секунди</option><option value="90" selected>90 секунди</option><option value="120">2 минути</option><option value="180">3 минути</option></select></div></div>
 <div style="margin-top:20px" class="section-label">Играчи</div><div id="playerFields"></div>
 <label class="checkrow"><input id="privateTurns" type="checkbox"> Пауза при смяна на играча</label>
 <div class="field" style="margin-top:14px"><label for="dictMode">Режим на речника</label><select id="dictMode"><option value="standard">Стандартен</option><option value="expanded">Разширен</option></select><div class="help-text" id="dictModeInfo" aria-live="polite"></div></div>
@@ -428,16 +592,19 @@ body.dark .cell.center{--bonus-color:#a7bf91}
 </section>
 <section id="game" class="game hidden">
 <div class="play-area">
-<div class="board-top"><div class="turn" id="turnLabel">Ход</div><div class="counter"><span id="timer" class="timer"></span></div></div>
-<div class="board-stage"><div id="boardFrame" class="board-frame tilted"><div id="board" class="board" aria-label="Игрално поле"></div></div>
+<div class="board-top"><div class="turn" id="turnLabel">Ход</div><div class="counter"><span id="timer" class="timer"></span></div><button id="mobileMenu" class="mobile-menu-toggle" title="Меню" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+<div class="board-stage"><div id="boardFrame" class="board-frame tilted"><div id="board" class="board" aria-label="Игрално поле"></div><div id="statusRow" class="status-row"><div id="status" class="status" role="status"></div><div id="connectionStatus" class="connection-status hidden" role="status" aria-live="polite"></div></div></div>
 <div class="board-legend"><h2>Бонус полета</h2><div class="legend"><span><b style="background:#d3e6ee"></b>2× буква</span><span><b style="background:#9dc5d8"></b>3× буква</span><span><b style="background:#f4dbca"></b>2× дума</span><span><b style="background:#dba7a0"></b>3× дума</span><span>★ Начало</span></div></div><div class="board-bag"><div class="bag-illustration"><div id="bagCount" class="bag-number"></div></div><div class="bag-caption">Оставащи плочки</div><div id="bagJokers" class="bag-jokers"></div></div></div>
-<div class="rack-wrap"><div class="play-controls"><div class="mini-commands"><button id="undoBtn" class="" title="Прибери буквите" aria-label="Прибери буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12h-2"/></svg></button><button id="shuffleBtn" class="" title="Разбъркай буквите" aria-label="Разбъркай буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c5 0 7-12 12-12h3M17 2l4 4-4 4"/></svg></button><button id="exchangeBtn" class="" title="Размени букви" aria-label="Размени букви" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></button></div><button id="passBtn" class="physical red" title="Пропусни ход" aria-label="Пропусни ход" >→</button><div id="rack" class="rack" aria-label="Твоите букви"></div><button id="playBtn" class="primary physical green" title="Постави дума" aria-label="Постави дума" >✓</button><button id="hintBtn" type="button" class="physical amber hidden" title="Подсказка" aria-label="Подсказка" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7l-.5 1h-7z"/></svg><span id="hintCount" class="hint-count">0</span></button></div><div id="status" class="status" role="status"></div></div>
+<div class="rack-wrap"><div class="play-controls"><div class="mini-commands"><button id="undoBtn" class="" title="Прибери буквите" aria-label="Прибери буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12h-2"/></svg></button><button id="shuffleBtn" class="" title="Разбъркай буквите" aria-label="Разбъркай буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c5 0 7-12 12-12h3M17 2l4 4-4 4"/></svg></button><button id="exchangeBtn" class="" title="Размени букви" aria-label="Размени букви" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></button></div><button id="passBtn" class="physical red" title="Пропусни ход" aria-label="Пропусни ход" >→</button><div id="rack" class="rack" aria-label="Твоите букви"></div><button id="playBtn" class="primary physical green" title="Постави дума" aria-label="Постави дума" >✓</button><button id="hintBtn" type="button" class="physical amber hidden" title="Подсказка" aria-label="Подсказка" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7l-.5 1h-7z"/></svg><span id="hintCount" class="hint-count">0</span></button></div></div>
 </div>
 <aside class="sidebar">
-<section class="panel score-panel"><h2>Резултат</h2><div id="scores"></div><div id="bagInfo" class="fineprint"></div><button id="netGameBtn" class="hidden">Онлайн връзка</button><button id="finishBtn" class="danger hidden">Приключи играта</button><button id="finalResultsBtn" class="primary hidden">Крайно класиране</button></section>
+<div class="score-history"><section class="panel score-panel"><h2>Резултат</h2><div id="scores"></div><div class="score-footer"><div id="bagInfo" class="fineprint"></div><button id="chatJump" class="hidden">Чат</button><button id="netGameBtn" class="hidden">Връзка</button></div><button id="finishBtn" class="danger hidden">Приключи играта</button><button id="finalResultsBtn" class="primary hidden">Крайно класиране</button></section>
 <section class="panel history-panel"><h2>Последни ходове</h2><div id="history" class="history"></div></section>
-<section class="panel dict-panel"><h2>Проверка на дума</h2><form id="dictForm" class="dictionary-form"><input id="dictInput" placeholder="Напиши дума…" autocomplete="off" lang="bg"><button type="submit">Провери</button><div class="dict-info"><div id="dictResult" class="dict-result" aria-live="polite"></div><div class="fineprint" id="dictCount"></div></div><button id="dictEditBtn" type="button" title="Лични корекции на речника">Корекции</button></form></section>
-</aside>
+</div>
+<div id="detailsScroll" class="details-scroll">
+<section id="chatPanel" class="panel chat-panel hidden"><h2>Чат</h2><div id="chatLog" class="chat-log" role="log" aria-live="polite"><div class="chat-empty">Няма съобщения.</div></div><form id="chatForm" class="chat-form"><input id="chatInput" autocomplete="off" maxlength="300" placeholder="Напиши съобщение…" aria-label="Съобщение"><button id="chatSend" type="submit">Изпрати</button></form></section>
+<section class="panel dict-panel"><h2>Проверка на дума</h2><form id="dictForm" class="dictionary-form"><input id="dictInput" placeholder="Напиши дума…" autocomplete="off" lang="bg"><button type="submit">Провери</button><div class="dict-info"><div id="dictResult" class="dict-result" aria-live="polite"></div><div class="fineprint" id="dictCount"></div></div><button id="dictEditBtn" type="button" title="Лични корекции на речника">Корекции</button></form><button type="button" id="meaningPreview" class="meaning-preview hidden" disabled aria-live="polite"><span id="meaningSnippet"></span></button></section>
+</div></aside>
 </section>
 </main>
 <div id="privacy" class="privacy hidden"><div class="panel"><h2 id="privacyTitle"></h2><p>Предай лаптопа на следващия играч.</p><button id="revealBtn" class="primary">Започни хода</button></div></div>
@@ -445,21 +612,22 @@ body.dark .cell.center{--bonus-color:#a7bf91}
 <h2>Правила на „Слово“</h2>
 <h3>Начало</h3>
 <ul>
-<li>2–4 играчи (хора или компютър), дъска 15×15, обща торба със 100 букви и 2 жокера. Всеки получава 7 плочки. Буквите на всички са видими.</li>
-<li>Играе се по ред. Първата дума минава през ★; следващите ходове се свързват с вече поставена буква.</li>
+<li>2–4 играчи (поне един човек; останалите могат да са компютри), дъска 15×15, обща торба със 100 букви и 2 жокера. Всеки получава 7 плочки. Буквите на всички са видими.</li>
+<li>Играе се по ред. Първата дума минава през ★; следващите ходове се свързват с дъската чрез поне една вече поставена буква.</li>
 </ul>
 <h3>Нареждане и ход</h3>
 <ul>
 <li>Думите се четат отляво надясно или отгоре надолу. Новите плочки са на един ред или колона, без празнини; старите не се местят.</li>
 <li>Избери буква и поле или влачи плочките. Втората нова буква фиксира посоката; следващите полета се маркират автоматично. За дописване отпред избери маркираното поле вляво или отгоре.</li>
 <li>Щракни върху пробна плочка, за да прибереш нея и следващите. „Прибери“ връща всички; при 0 или 1 нова плочка посоката отново е свободна.</li>
-<li>Зеленият бутон ✓ потвърждава хода и допълва поставката до 7, докато има плочки. Червеният → пропуска хода. Щракване върху дума в историята показва мястото ѝ.</li>
+<li>Зеленият бутон ✓ потвърждава хода и допълва поставката до 7, докато има плочки. Червеният → пропуска хода. Щракване върху ход в историята маркира образуваните думи на дъската.</li>
 </ul>
 <h3>Речник</h3>
 <ul>
 <li>Думи и словоформи от 2 до 15 букви. По правило без собствени имена, съкращения, тирета и апострофи. Проверяват се всички нови и удължени думи, включително пресичащите.</li>
-<li>Стандартен: обичайни думи. Разширен: допълнителни, редки, диалектни и остарели форми. Речникът не е официален турнирен.</li>
-<li>„Неприлични думи“ е изключено по подразбиране и важи и за компютъра. „Корекции“ добавя или забранява думи. Общата проверка може да се изключи, но филтърът за неприлични думи остава.</li>
+<li>Стандартен: обичайни думи. Разширен: допълнителни, редки, диалектни и остарели форми. Броят на словоформите се показва при избор на режим. Речникът не е официален турнирен.</li>
+<li>„Неприлични думи“ е изключено по подразбиране и важи и за компютъра. „Корекции“ добавя или забранява думи и запазва промените локално. Общата проверка може да се изключи, но филтърът за неприлични думи остава.</li>
+<li>В „Проверка на дума“ напиши дума и натисни Enter или „Провери“. Ако има тълкуване, се показва откъс; щракни върху него за пълната статия, включително за основната форма на думата. Тълкуването е отделно от допустимостта за игра и работи офлайн, когато данните са налични.</li>
 </ul>
 <h3>Точкуване</h3>
 <ul>
@@ -483,23 +651,27 @@ body.dark .cell.center{--bonus-color:#a7bf91}
 </ul>
 <h3>Време и подсказки</h3>
 <ul>
-<li>При изтичане на таймера ходът се пропуска. Тих сигнал звучи при 10, 3, 2 и 1 секунда; изключва се от менюто. Часовникът изчаква при скрит раздел, продължителен блокаж на браузъра, пауза между играчите и търсене на подсказка.</li>
+<li>По подразбиране ходът е 90 секунди; може да избереш друго време или без ограничение. При изтичане ходът се пропуска. Тих сигнал звучи при 10, 3, 2 и 1 секунда; изключва се от менюто. Часовникът изчаква при скрит раздел, продължителен блокаж на браузъра, пауза между играчите и търсене на подсказка. Отварянето на правилата или речника не спира часовника.</li>
+<li>При локална игра „Пауза при смяна на играча“ изчаква следващият човек да натисне „Започни хода“. Компютърът играе автоматично, без ограничение от таймера.</li>
 <li>Подсказките са изключени по подразбиране. Ако са разрешени, всеки човек има 1 в началото и още 1 при 200, 400, 600 и т.н. точки. Натрупват се.</li>
 <li>Жълтият бутон показва наличните подсказки и изиграва най-резултатния валиден ход с текущите букви. Ходът приключва. Търсенето няма фиксиран лимит; ако няма ход или е прекъснато, подсказката не се губи.</li>
 </ul>
 <h3>Край на играта</h3>
 <ul>
 <li>При празна торба и играч без плочки играта приключва. Останалите губят стойността на своите плочки; завършилият получава същата сума като бонус.</li>
-<li>При празна торба и липса на възможни ходове натиснете „Приключи играта“ по общо съгласие. Всеки губи стойността на своите останали плочки, без бонус.</li>
-<li>Печели най-високият краен резултат. При равенство мястото е поделено.</li>
+<li>При празна торба и липса на възможни ходове натиснете „Приключи играта“ по общо съгласие (онлайн — от домакина). Всеки губи стойността на своите останали плочки, без бонус.</li>
+<li>Печели най-високият краен резултат. При равенство мястото е поделено. След края се показва класиране на почетна стълбичка.</li>
 </ul>
-<h3>Онлайн игра</h3><ul><li>Домакинът избира играчите и изпраща отделна покана на всеки човек. Гостът поставя поканата и връща отговора. Домакинът поставя отговора и стартира, когато всички са свързани.</li><li>Ходовете, торбата, точките и часовникът се управляват от домакина. При прекъсване играта изчаква; използвайте „Онлайн връзка“ за нова покана. Не затваряйте играта на домакина. Онлайн играта не заменя локалния запис.</li><li>Няма сървър за играта. Използва се WebRTC и публичен STUN; при някои мрежи директното свързване може да не е възможно. Корекциите на домакина важат за всички.</li></ul>
-<h3>Запазване</h3>
-<ul><li>Завършените ходове, избраните настройки и броят на подсказките се запазват автоматично в същия браузър. Играта работи офлайн.</li></ul>
+<h3>Онлайн игра</h3><ul><li>Играч 1 е домакинът. Той избира играчите и настройките и изпраща отделна покана на всеки гост. Гостът поставя поканата и връща отговора. Домакинът поставя отговора и стартира, когато всички са свързани.</li><li>Ходовете, торбата, точките и часовникът се управляват от домакина. При прекъсване играта изчаква; използвайте „Връзка“ за нова покана. Не затваряйте играта на домакина. При прекъсване статусът под дъската показва пауза. Онлайн играта не заменя локалния запис. Чатът е общ за участниците и пази последните 100 съобщения само в текущата сесия; при прекъсване изпращането е спряно.</li><li>Няма сървър за играта. Използва се WebRTC и публичен STUN; при някои мрежи директното свързване може да не е възможно. Корекциите на домакина важат за всички. Дръжте приложението на домакина отворено и екрана активен; при поддръжка играта предотвратява автоматичното му заспиване.</li></ul>
+<h3>Запазване и настройки</h3>
+<ul><li>Завършените локални ходове, настройките на играта и подсказките се запазват автоматично в същия браузър. „Продължи запазена игра“ възстановява незавършена игра, ако браузърът позволява съхранение.</li>
+<li>Локалната игра работи без интернет; инсталираната уеб версия — след първоначално зареждане и кеширане. За онлайн игра е необходима мрежова връзка.</li>
+<li>Светъл/тъмен режим и наклонът на дъската се сменят от менюто, без да влияят на правилата. На телефон менюто е до часовника, а историята и чатът се скролват.</li></ul>
 <div class="buttons"><button onclick="this.closest('dialog').close()" class="primary">Разбрах</button></div>
 </dialog>
 <dialog id="blankDialog"><h2>Избери буква за жокера</h2><div id="alphabet" class="alphabet"></div><div class="buttons"><button onclick="this.closest('dialog').close()">Отказ</button></div></dialog>
-<dialog id="menuDialog"><h2>Меню</h2><p>Играта се запазва автоматично на този браузър, ако той позволява локално съхранение.</p><label class="checkrow"><input id="tiltMenu" type="checkbox" checked> Леко наклонена дъска</label><label class="checkrow"><input id="timerSoundMenu" type="checkbox" checked> Тих звук при изтичащо време</label><div class="buttons"><button id="backSetup">Начален екран</button><button onclick="this.closest('dialog').close()" class="primary">Продължи</button></div></dialog>
+<dialog id="menuDialog"><h2>Меню</h2><div class="mobile-menu-actions"><button id="mobileTheme">Светъл / тъмен режим</button><button id="mobileRules">Правила</button></div><p>Играта се запазва автоматично на този браузър, ако той позволява локално съхранение.</p><label class="checkrow"><input id="tiltMenu" type="checkbox" checked> Леко наклонена дъска</label><label class="checkrow"><input id="timerSoundMenu" type="checkbox" checked> Тих звук при изтичащо време</label><div class="buttons"><button id="backSetup">Начален екран</button><button onclick="this.closest('dialog').close()" class="primary">Продължи</button></div><div class="game-version" style="margin-top:12px;text-align:right">v1.39</div></dialog>
+<dialog id="meaningDialog"><h2 id="meaningTitle">Тълкуване</h2><div id="meaningArticles"></div><p class="meaning-source">Източник: Речко · <a href="https://github.com/dnaeon/bg-dict-stardict" target="_blank" rel="noopener noreferrer">BG Dict StarDict v1.0.0</a>. Тълкуването не определя допустимостта на думата в избрания режим.</p><div class="buttons"><button class="primary" type="button" id="meaningClose">Затвори</button></div></dialog>
 <dialog id="dictDialog"><h2>Лични корекции</h2><p>Въведи по една дума на ред. Промените остават на този браузър и не променят оригиналния речник.</p><div class="field"><label>Допълнително разрешени думи</label><textarea id="addWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="field" style="margin-top:12px"><label>Забранени думи</label><textarea id="banWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="buttons"><button onclick="this.closest('dialog').close()">Отказ</button><button id="saveDict" class="primary">Запази</button></div></dialog>
 <dialog id="endDialog"><h2>Крайно класиране</h2><p id="finalWinner"></p><div id="finalScores" class="podium" aria-label="Почетна стълбичка"></div><div class="podium-base"></div><div class="buttons"><button id="newGame" class="primary">Нова игра</button><button onclick="this.closest('dialog').close()">Затвори</button></div></dialog>
 <dialog id="netDialog"><h2>Онлайн игра</h2><p id="netMessage" role="status" aria-live="polite"></p><div id="netSeats"></div>
@@ -510,6 +682,28 @@ body.dark .cell.center{--bonus-color:#a7bf91}
 <div class="field"><label for="netOut">Код за изпращане</label><textarea id="netOut" readonly rows="3"></textarea><button id="netCopy">Копирай кода</button></div>
 <p class="fineprint">Изпрати кода лично на приятеля си. Не е необходим акаунт.</p>
 <div class="buttons"><button id="netClose">Назад</button><button id="netStart" class="primary" disabled>Започни игра</button></div></dialog>
+<script id="meaningData" type="application/octet-stream"></script>
+<script id="meaningWorkerCode" type="text/plain">
+let data=null;
+function lowerBound(a,key){let l=0,r=a.length;while(l<r){let m=(l+r)>>>1;if(a[m]<key)l=m+1;else r=m}return l}
+self.onmessage=async e=>{const m=e.data;try{
+ if(m.type==='init'){
+  const bytes=new Uint8Array(m.bytes);
+  const raw=bytes[0]===31&&bytes[1]===139?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(bytes);
+  const parsed=JSON.parse(raw);
+  if(!Array.isArray(parsed.keys)||!Array.isArray(parsed.entries))throw Error('Невалиден речник');
+  data=parsed;self.postMessage({id:m.id,ok:true});return
+ }
+ if(m.type==='lookup'){
+  if(!data)throw Error('Речникът не е зареден');
+  const prefix=m.word+'\t';const row=data.keys[lowerBound(data.keys,prefix)];
+  const result=row?.startsWith(prefix)?row.slice(prefix.length).split(',').map(i=>data.entries[Number(i)]).filter(Boolean):[];
+  // Sort exact headwords first, then grammatically related articles.
+  result.sort((a,b)=>Number(b[0].toLowerCase()===m.word)-Number(a[0].toLowerCase()===m.word));
+  self.postMessage({id:m.id,ok:true,result})
+ }
+}catch(err){self.postMessage({id:m.id,ok:false,error:String(err.message||err)})}};
+</script>
 <script id="lexicon" type="text/plain"></script>
 <script id="obsceneLexicon" type="text/plain">абдал
 абдали
@@ -1742,7 +1936,7 @@ const LETTERS={а:[9,1],б:[3,2],в:[4,2],г:[3,3],д:[4,2],е:[8,1],ж:[2,4],з
 const BAG_TOTAL=Object.values(LETTERS).reduce((sum,[n])=>sum+n,0);
 const SAVE='slovo.game.v2', CUSTOM='slovo.dict.v1', MODE_PREF='slovo.dict.mode.v1'; let lex=[],dict=new Set(),allowed=new Set(),banned=new Set(),state=null,pending=new Map(),selected=null,exchangeMode=false,exchangeIds=new Set(),privacy=false,epoch=0,timerHandle=null,lastNotice='',loaded=false,serial=0;
 // Manual signaling; one reliable encrypted data channel per remote seat.
-const NET_PROTOCOL='SLOVO-1.29', NET_STUN=[{urls:'stun:stun.l.google.com:19302'}];
+const NET_PROTOCOL='SLOVO-1.39', NET_STUN=[{urls:'stun:stun.l.google.com:19302'}];
 let net=null,netWake=null,netWakePending=false;
 async function netKeepAwake(){if(!net?.started||state?.finished||document.hidden||!navigator.wakeLock||netWake||netWakePending)return;netWakePending=true;try{const lock=await navigator.wakeLock.request('screen');if(!net?.started||state?.finished||document.hidden){await lock.release();return}netWake=lock;lock.addEventListener('release',()=>{if(netWake===lock)netWake=null})}catch{}finally{netWakePending=false}}
 function netReleaseAwake(){const lock=netWake;netWake=null;lock?.release().catch(()=>{})}
@@ -1755,7 +1949,41 @@ function netCode(obj){return btoa(JSON.stringify(obj))}
 function netDecode(s,kind){if(s.length>200000)throw Error('Кодът е прекалено дълъг.');let m;try{m=JSON.parse(atob(s.trim().replace(/\s/g,'')))}catch{throw Error('Невалиден код.')}if(m.p!==NET_PROTOCOL||m.kind!==kind||!Number.isInteger(m.seat)||m.seat<1||m.seat>3||typeof m.sid!=='string'||m.sdp?.type!==kind||typeof m.sdp.sdp!=='string')throw Error('Невалиден код или различна версия.');return m}
 function netSend(p,m){if(p?.dc?.readyState!=='open')return false;try{const s=JSON.stringify(m);if(s.length>2000000)throw Error('Прекалено голямо съобщение');for(let i=0;i<s.length;i+=10000)p.dc.send(JSON.stringify([i+10000>=s.length,s.slice(i,i+10000)]));return true}catch{return false}}
 function netBroadcast(m){if(net?.role==='host')for(const p of net.peers.values())netSend(p,m)}
-function netSnapshot(){if(net?.role!=='host'||!net.started||!state)return;net.rev++;netBroadcast({type:'state',rev:net.rev,state,ready:netReady(),allow:[...allowed],ban:[...banned]})}
+function netStatusGame(ready){
+ const row=$('statusRow'),el=$('connectionStatus');if(!net?.started||!state||state.finished){row.classList.remove('disconnected','recovered');el.classList.add('hidden');return}
+ if(net.displayReady===false&&ready)net.recoveredUntil=Date.now()+3500;
+ net.displayReady=ready;const recovered=ready&&Date.now()<(net.recoveredUntil||0);
+ row.classList.toggle('disconnected',!ready);row.classList.toggle('recovered',recovered);el.classList.toggle('hidden',ready&&!recovered);el.classList.toggle('err',!ready);
+ const msg=!ready?'Връзката е прекъсната · играта е на пауза.':recovered?'Връзката е възстановена.':'';
+ if(el.textContent!==msg){el.textContent=msg;el.title=msg;}
+}
+function chatSet(rows,force=false){
+ if(!net||!Array.isArray(rows))return;
+ const prev=net.chat||[],ids=new Set(prev.map(m=>m.id));
+ net.chat=rows.filter(m=>m&&Number.isSafeInteger(m.id)&&Number.isInteger(m.seat)&&state?.players[m.seat]&&!state.players[m.seat].bot&&typeof m.text==='string'&&m.text.trim()).slice(-100).map(m=>({id:m.id,seat:m.seat,text:m.text.slice(0,300)}));
+ const panel=$('chatPanel').getBoundingClientRect(),scroll=$('detailsScroll').getBoundingClientRect();const reading=!$('chatPanel').classList.contains('hidden')&&panel.top>=scroll.top-2&&panel.bottom<=scroll.bottom+2;
+ if(reading)net.unread=0;
+ else if(!force&&!prev.length&&net.chat.length)net.unread=(net.unread||0)+net.chat.filter(m=>m.seat!==net.seat).length;
+ else if(!force)net.unread=(net.unread||0)+net.chat.filter(m=>!ids.has(m.id)&&m.seat!==net.seat).length;
+ chatRender();
+}
+function chatRender(){
+ if(!net?.started||!state)return;const log=$('chatLog'),rows=net.chat||[],atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<20,scroll=log.scrollTop;
+ const sig=JSON.stringify(rows);if(log.dataset.signature!==sig){log.dataset.signature=sig;log.replaceChildren();
+ if(!rows.length){const empty=document.createElement('div');empty.className='chat-empty';empty.textContent='Няма съобщения.';log.append(empty)}
+ for(const m of rows){const line=document.createElement('div');line.className='chat-line'+(m.seat===net.seat?' mine':'');const name=document.createElement('strong');name.textContent=state.players[m.seat]?.name+':';line.append(name,document.createTextNode(m.text));log.append(line)}
+ log.scrollTop=atBottom||rows.at(-1)?.seat===net.seat?log.scrollHeight:scroll;
+ }
+ $('chatJump').textContent=net.unread?'Чат ('+Math.min(net.unread,99)+')':'Чат';
+}
+function chatHost(seat,value){if(net?.role!=='host'||!net.started||!state?.players[seat]||state.players[seat].bot||typeof value!=='string')return;const text=value.trim().slice(0,300);if(!text)return;
+ const m={id:(net.chatSeq=(net.chatSeq||0)+1),seat,text};chatSet([...(net.chat||[]),m]);netBroadcast({type:'chat',entry:m});
+}
+function chatUI(ready){
+ const first=$('chatPanel').classList.contains('hidden');$('chatPanel').classList.remove('hidden');$('chatJump').classList.remove('hidden');$('chatInput').disabled=!ready;$('chatSend').disabled=!ready;if(first)chatRender();
+}
+function chatReset(){$('chatPanel').classList.add('hidden');$('chatJump').classList.add('hidden');$('chatInput').value='';$('chatLog').replaceChildren();delete $('chatLog').dataset.signature;$('chatJump').textContent='Чат';$('statusRow').classList.remove('disconnected','recovered');$('connectionStatus').classList.add('hidden')}
+function netSnapshot(){if(net?.role!=='host'||!net.started||!state)return;net.rev++;netBroadcast({type:'state',rev:net.rev,state,ready:netReady(),allow:[...allowed],ban:[...banned],chat:net.chat||[]})}
 function netUpdate(){if(!net)return;
  if(net.role==='host'){
   const ready=netReady();$('netSeats').textContent=net.slots.map(i=>net.names[i]+' — '+(netOpen(net.peers.get(i))?'свързан':'изчакване')).join('\n');
@@ -1764,12 +1992,12 @@ function netUpdate(){if(!net)return;
  }else{
   $('netSeats').textContent=netOpen(net.peer)?'Връзка с домакина':'Изчакване на домакина';
  }
- if(net.started&&state){if(state.finished)netReleaseAwake();else void netKeepAwake();const ready=netReady();$('bagInfo').textContent=ready?'Онлайн · '+state.players[net.seat].name:'Онлайн · връзката е прекъсната / пауза';$('netGameBtn').classList.remove('hidden');if(!ready&&$('blankDialog').open)$('blankDialog').close()}
+ if(net.started&&state){if(state.finished)netReleaseAwake();else void netKeepAwake();const ready=netReady();$('bagInfo').textContent=ready?'Онлайн · '+state.players[net.seat].name:'Онлайн · връзката е прекъсната / пауза';$('netGameBtn').classList.remove('hidden');if(!ready&&$('blankDialog').open)$('blankDialog').close();netStatusGame(ready);chatUI(ready)}
 }
 function netClosePeer(p){if(!p)return;try{p.dc?.close();p.pc.close()}catch{}}
-function netLeave(){const n=net;net=null;netReleaseAwake();if(!n)return;clearInterval(n.loop);if(n.role==='host')for(const p of n.peers.values())netClosePeer(p);else{netClosePeer(n.peer);const custom=storageGet(CUSTOM)||{};allowed=new Set(custom.allow||[]);banned=new Set(custom.ban||[]);dictRevision++}if($('netDialog').open)$('netDialog').close();$('netGameBtn').classList.add('hidden');$('dictEditBtn').disabled=false}
+function netLeave(){const n=net;net=null;netReleaseAwake();chatReset();if(!n)return;clearInterval(n.loop);if(n.role==='host')for(const p of n.peers.values())netClosePeer(p);else{netClosePeer(n.peer);const custom=storageGet(CUSTOM)||{};allowed=new Set(custom.allow||[]);banned=new Set(custom.ban||[]);dictRevision++}if($('netDialog').open)$('netDialog').close();$('netGameBtn').classList.add('hidden');$('dictEditBtn').disabled=false}
 function netLoop(){if(!net)return;if(net.role==='host'){netUpdate();if(net.started)netBroadcast({type:'clock',rev:net.rev,remaining:state.remaining,ready:netReady(),busy:!!hintRun});else netBroadcast({type:'ping'})}else{netSend(net.peer,{type:'ping'});const ready=netReady();if(net.started&&ready!==net.lastReady){net.lastReady=ready;updateButtons();renderRack()}netUpdate()}}
-function netAttach(p,dc){p.dc=dc;p.seen=Date.now();dc.onopen=()=>{p.seen=Date.now();if(net?.role==='host'&&net.peers.get(p.seat)===p){netUpdate();if(net.started){netSend(p,{type:'state',rev:net.rev,state,ready:netReady(),allow:[...allowed],ban:[...banned]});netUpdate()}}else if(net?.peer===p){netStatus('Свързан. Изчакай домакинът да започне.');netUpdate()}};dc.onclose=()=>{p.seen=0;netUpdate()};dc.onerror=()=>{p.seen=0;netUpdate()};dc.onmessage=e=>{if(!net||net.role==='host'&&net.peers.get(p.seat)!==p||net.role==='guest'&&net.peer!==p)return;try{const f=JSON.parse(e.data);if(!Array.isArray(f)||typeof f[0]!=='boolean'||typeof f[1]!=='string')return;p.buf=(p.buf||'')+f[1];if(p.buf.length>2000000){p.buf='';return}if(!f[0])return;const m=JSON.parse(p.buf);p.buf='';p.seen=Date.now();netReceive(p,m)}catch{p.buf=''}}}
+function netAttach(p,dc){p.dc=dc;p.seen=Date.now();dc.onopen=()=>{p.seen=Date.now();if(net?.role==='host'&&net.peers.get(p.seat)===p){netUpdate();if(net.started){netSend(p,{type:'state',rev:net.rev,state,ready:netReady(),allow:[...allowed],ban:[...banned],chat:net.chat||[]});netUpdate()}}else if(net?.peer===p){netStatus('Свързан. Изчакай домакинът да започне.');netUpdate()}};dc.onclose=()=>{p.seen=0;netUpdate()};dc.onerror=()=>{p.seen=0;netUpdate()};dc.onmessage=e=>{if(!net||net.role==='host'&&net.peers.get(p.seat)!==p||net.role==='guest'&&net.peer!==p)return;try{const f=JSON.parse(e.data);if(!Array.isArray(f)||typeof f[0]!=='boolean'||typeof f[1]!=='string')return;p.buf=(p.buf||'')+f[1];if(p.buf.length>2000000){p.buf='';return}if(!f[0])return;const m=JSON.parse(p.buf);p.buf='';p.seen=Date.now();netReceive(p,m)}catch{p.buf=''}}}
 function netPeer(seat){const pc=new RTCPeerConnection({iceServers:NET_STUN});const p={pc,seat,seen:Date.now(),buf:''};pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))p.seen=0;if(pc.connectionState==='failed')netStatus('Директната връзка не се установи. Опитай нова покана или друга мрежа.');netUpdate()};return p}
 async function netGather(pc){if(pc.iceGatheringState==='complete')return;await new Promise(resolve=>{let t;const done=()=>{clearTimeout(t);pc.removeEventListener('icegatheringstatechange',check);resolve()};const check=()=>{if(pc.iceGatheringState==='complete')done()};pc.addEventListener('icegatheringstatechange',check);t=setTimeout(done,12000);check()})}
 function netView(role){$('netAnswer').classList.toggle('hidden',role!=='guest');$('netAccept').classList.toggle('hidden',role!=='host');$('netStart').classList.toggle('hidden',role!=='host');$('netHost').classList.toggle('hidden',role!=='host');$('netGuest').classList.toggle('hidden',role!=='guest');$('netMessage').textContent='';$('netOut').value='';$('netIn').value='';$('netSeats').textContent='';$('netDialog').showModal()}
@@ -1785,6 +2013,7 @@ function netRequest(action,payload={}){if(net?.role!=='guest'||!canAct())return;
 function netReceive(p,m){if(!m||typeof m.type!=='string')return;
  if(m.type==='ping'){netSend(p,{type:'pong'});return}if(m.type==='pong')return;
  if(net.role==='host'){
+  if(m.type==='chatSend'&&net.started&&netReady()){chatHost(p.seat,m.text);return}
   if(m.type!=='act'||!net.started)return;
   const reject=msg=>netSend(p,{type:'error',message:msg,rev:net.rev});
   if(!netReady()||hintRun||state.finished||state.turn!==p.seat||m.rev!==net.rev)return reject('Ходът вече не е активен.');
@@ -1799,16 +2028,22 @@ function netReceive(p,m){if(!m||typeof m.type!=='string')return;
   if(m.action==='exchange'){if(!exchangeAllowed()||state.bag.length<7||!Array.isArray(m.ids)||!m.ids.length||m.ids.length>7||new Set(m.ids).size!==m.ids.length||!m.ids.every(id=>player().rack.some(t=>t.id===id)))return reject('Невалидна размяна.');exchangeIds=new Set(m.ids);doExchange();return}
   return reject('Непознат ход.');
  }
+ if(m.type==='chat'&&net.started&&m.entry&&!(net.chat||[]).some(x=>x.id===m.entry.id)){chatSet([...(net.chat||[]),m.entry]);return}
  if(m.type==='state'){
   if(!Number.isInteger(m.rev)||m.rev<net.rev||!m.state||m.state.version!==2||!Array.isArray(m.state.board)||m.state.board.length!==225||!Array.isArray(m.state.players)||!m.state.players[net.seat])return;
   const first=!net.started;net.started=true;net.ready=m.ready===true;net.waiting=false;net.rev=m.rev;epoch++;clearInterval(timerHandle);clearSelection();if($('blankDialog').open)$('blankDialog').close();
-  state=m.state;allowed=new Set(Array.isArray(m.allow)?m.allow:[]);banned=new Set(Array.isArray(m.ban)?m.ban:[]);if(first||activeMode!==state.dictionaryMode||activeObscene!==state.obsceneEnabled)activateDictionary(state.dictionaryMode,state.obsceneEnabled);privacy=false;$('privacy').classList.add('hidden');if(first||$('game').classList.contains('hidden'))showGame();if($('netDialog').open)$('netDialog').close();$('dictEditBtn').disabled=true;notice('');render();netUpdate();if(state.finished)showFinalResults();return
+  state=m.state;chatSet(m.chat||[],first);allowed=new Set(Array.isArray(m.allow)?m.allow:[]);banned=new Set(Array.isArray(m.ban)?m.ban:[]);if(first||activeMode!==state.dictionaryMode||activeObscene!==state.obsceneEnabled)activateDictionary(state.dictionaryMode,state.obsceneEnabled);privacy=false;$('privacy').classList.add('hidden');if(first||$('game').classList.contains('hidden'))showGame();if($('netDialog').open)$('netDialog').close();$('dictEditBtn').disabled=true;notice('');render();netUpdate();if(state.finished)showFinalResults();return
  }
  if(m.type==='clock'&&net.started&&m.rev===net.rev){const before=net.ready,old=state.remaining;net.ready=m.ready===true;state.remaining=m.remaining;renderTimer();if(state.turn===net.seat&&old!==m.remaining)playTimerCue(m.remaining);if(before!==net.ready){updateButtons();renderRack()}if(m.busy&&net.waiting)notice('Търсене на най-резултатния ход…');netUpdate();return}
  if(m.type==='error'&&m.rev===net.rev){net.waiting=false;notice(m.message,true);updateButtons()}
 }
 function netDialogAgain(){if(!net)return;netView(net.role);if(net.role==='host')$('netOut').value=net.peers.get(+$('netSeat').value)?.offer||'';netUpdate();netStatus(net.role==='host'?'При прекъсване създай нова покана за същия играч.':'При прекъсване постави новата покана от домакина.')}
 function netSetupUI(){
+ $('chatForm').onsubmit=e=>{e.preventDefault();if(!net?.started||!netReady())return;const input=$('chatInput'),value=input.value.trim().slice(0,300);if(!value)return;if(net.role==='host')chatHost(net.seat,value);else if(!netSend(net.peer,{type:'chatSend',text:value}))return;input.value='';net.unread=0;chatRender()};
+ $('chatJump').onclick=()=>{if(!net)return;const scroll=$('detailsScroll'),panel=$('chatPanel'),r=panel.getBoundingClientRect(),v=scroll.getBoundingClientRect();if(r.top<v.top||r.bottom>v.bottom)scroll.scrollTop+=r.bottom-v.bottom;net.unread=0;chatRender()};
+ $('chatInput').onfocus=()=>{if(net){net.unread=0;chatRender()}};
+ $('mobileMenu').onclick=()=>$('menuDialog').showModal();$('mobileTheme').onclick=()=>applyTheme(!document.body.classList.contains('dark'));$('mobileRules').onclick=()=>{$('menuDialog').close();$('rulesDialog').showModal()};
+
  $('hostBtn').onclick=netHostLobby;$('joinBtn').onclick=netGuestLobby;$('netOffer').onclick=netOffer;$('netAnswer').onclick=netAnswer;$('netAccept').onclick=netAccept;$('netGameBtn').onclick=netDialogAgain;
  $('netSeat').onchange=()=>{$('netOut').value=net?.peers?.get(+$('netSeat').value)?.offer||'';$('netIn').value='';netUpdate()};
  $('netCopy').onclick=async()=>{const el=$('netOut');if(!el.value)return;try{await navigator.clipboard.writeText(el.value);netStatus('Кодът е копиран.')}catch{el.focus();el.select();netStatus('Копирай маркирания код.')}};
@@ -1839,7 +2074,7 @@ function activateDictionary(mode,include=false){
     dict=new Set(lex);activeMode=mode;activeObscene=include;
   }
   $('dictCount').textContent=MODE_NAMES[mode]+(include?' + неприлични':'')+' · '+formatCount(lex.length)+' словоформи';
-  $('dictResult').textContent='';$('dictInput').value='';
+  $('dictResult').textContent='';$('dictInput').value='';resetMeaning();
 }
 function refreshModeInfo(){
  const mode=$('dictMode').value,include=$('obsceneEnabled').checked;
@@ -1879,7 +2114,7 @@ function evaluate(placements,check=true){if(!placements.size)return {error:'По
  if(placements.size===RACK)score+=50;return {words,score,lines};}
 function fill(p){while(p.rack.length<RACK&&state.bag.length)p.rack.push(state.bag.pop())}
 function player(){return state.players[state.turn]}
-function notice(msg,err=false){lastNotice=msg;$('status').textContent=msg;$('status').classList.toggle('err',err)}
+function notice(msg,err=false){lastNotice=msg;$('status').textContent=msg;$('status').title=msg;$('status').classList.toggle('err',err)}
 function clearSelection(){pending.clear();selected=null;manualTarget=-1;exchangeMode=false;exchangeIds.clear()}
 function save(){if(!state)return;if(net){if(net.role==='host')netSnapshot();netUpdate();return;}const ok=storageSet(SAVE,state);$('bagInfo').textContent=(ok?'Автоматично запазване · офлайн':'Локалното запазване е недостъпно в този браузър.')}
 function history(action,score=0,words=[],lines=[]){
@@ -2248,14 +2483,71 @@ $('game').addEventListener('mousedown',e=>{if(e.button!==0&&interactionArea(e))e
 $('dictMode').onchange=()=>{storageSet(MODE_PREF,$('dictMode').value);if(loaded)refreshModeInfo()};$('obsceneEnabled').onchange=()=>{if(loaded)refreshModeInfo()};$('numPlayers').onchange=setupPlayers;$('startBtn').onclick=()=>newState();$('continueBtn').onclick=()=>{if(loaded)resume()};
 $('rulesBtn').onclick=()=>{$('rulesDialog').showModal()};$('menuBtn').onclick=()=>$('menuDialog').showModal();
 $('finishBtn').onclick=()=>{if(!state||state.finished||state.bag.length!==0||net?.role==='guest'||!netReady())return;if(confirm('Да приключите играта? От точките на всеки играч ще бъдат извадени стойностите на останалите му букви.'))endGame(null)};$('finalResultsBtn').onclick=showFinalResults;$('backSetup').onclick=()=>{if(net&&!confirm('Да напуснеш онлайн играта?'))return;if(!net)save();$('menuDialog').close();showMenu()};$('newGame').onclick=()=>{$('endDialog').close();if(!net)storageRemove(SAVE);showMenu()};
-$('dictForm').onsubmit=e=>{e.preventDefault();const w=norm($('dictInput').value);$('dictResult').textContent=!validFormat(w)?'Въведи от 2 до 15 български букви.':wordOK(w)?'✓ '+w.toUpperCase()+' — допустима дума.':!optionAllows(w)?'✕ '+w.toUpperCase()+' — неприличните думи са изключени.':'✕ '+w.toUpperCase()+' — не е в речника.';$('dictResult').classList.toggle('ok',wordOK(w));$('dictResult').style.color=wordOK(w)?(document.body.classList.contains('dark')?'#8fdbb5':'var(--green)'):(document.body.classList.contains('dark')?'#ff9790':'#b34333')};
+
+let meaningWorker=null,meaningInit=null,meaningSeq=0,meaningRequest=0,meaningSelected=null;
+const meaningPending=new Map();
+function meaningCall(type,args={},transfer=[]){return new Promise((resolve,reject)=>{
+ const id=++meaningRequest;meaningPending.set(id,{resolve,reject});try{meaningWorker.postMessage({id,type,...args},transfer)}catch(e){meaningPending.delete(id);reject(e)}
+})}
+function meaningStop(error){
+ if(meaningWorker)meaningWorker.terminate();meaningWorker=null;meaningInit=null;
+ for(const p of meaningPending.values())p.reject(error);meaningPending.clear()
+}
+function ensureMeaningWorker(){
+ if(meaningInit)return meaningInit;
+ meaningInit=(async()=>{
+  const url=URL.createObjectURL(new Blob([$('meaningWorkerCode').textContent],{type:'text/javascript'}));
+  try{meaningWorker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+  meaningWorker.onmessage=e=>{const m=e.data,p=meaningPending.get(m.id);if(!p)return;meaningPending.delete(m.id);m.ok?p.resolve(m.result):p.reject(Error(m.error||'Грешка при тълкуване'))};
+  meaningWorker.onerror=e=>{e.preventDefault();meaningStop(Error('Речникът не се зареди.'))};
+  let bytes;const embedded=$('meaningData')?.textContent.trim();
+  if(embedded){const decoded=atob(embedded);bytes=new Uint8Array(decoded.length);for(let i=0;i<decoded.length;i++)bytes[i]=decoded.charCodeAt(i)}
+  else{const response=await fetch('./meanings.json.gz');if(!response.ok)throw Error('Няма локален файл с тълкувания.');bytes=new Uint8Array(await response.arrayBuffer())}
+  await meaningCall('init',{bytes:bytes.buffer},[bytes.buffer]);
+  $('meaningData')?.remove()
+ })().catch(e=>{meaningStop(e);throw e});
+ return meaningInit
+}
+function resetMeaning(){meaningSeq++;meaningSelected=null;$('meaningPreview').classList.add('hidden');$('meaningPreview').disabled=true;$('meaningSnippet').textContent=''}
+async function lookupMeaning(w){
+ resetMeaning();const seq=meaningSeq;
+ if(!validFormat(w))return;
+ const btn=$('meaningPreview'),snippet=$('meaningSnippet');
+ btn.classList.remove('hidden');snippet.textContent='Търсене на тълкуване…';
+ try{
+  await ensureMeaningWorker();
+  const articles=await meaningCall('lookup',{word:w});
+  if(seq!==meaningSeq)return;
+  if(!articles.length){snippet.textContent='Няма тълкуване за тази дума.';return}
+  meaningSelected={word:w,articles};
+  // Keep the meaning in the panel short; the full article is always available on a click.
+  const [lemma,body]=articles[0];
+  snippet.textContent='Тълкуване'+(articles.length>1?' ('+articles.length+')':'')+' · '+lemma+': '+body.replace(/\s+/g,' ').slice(0,230);
+  btn.disabled=false;btn.title='Покажи пълното тълкуване'
+ }catch(e){if(seq===meaningSeq)snippet.textContent='Тълковният речник не е достъпен.'}
+}
+$('meaningPreview').onclick=()=>{
+ if(!meaningSelected)return;
+ $('meaningTitle').textContent='Тълкуване: '+meaningSelected.word.toUpperCase();
+ const root=$('meaningArticles');root.replaceChildren();
+ for(const [lemma,body] of meaningSelected.articles){
+  const head=document.createElement('div');head.className='meaning-lemma';head.textContent=lemma;
+  const article=document.createElement('div');article.className='meaning-article';article.textContent=body;
+  root.append(head,article)
+ }
+ $('meaningDialog').showModal();root.scrollTop=0;
+ $('meaningClose').focus({preventScroll:true})
+};
+$('meaningClose').onclick=()=>$('meaningDialog').close();
+$('dictInput').addEventListener('input',resetMeaning);
+$('dictForm').onsubmit=e=>{e.preventDefault();const w=norm($('dictInput').value);$('dictResult').textContent=!validFormat(w)?'Въведи от 2 до 15 български букви.':wordOK(w)?'✓ '+w.toUpperCase()+' — допустима дума.':!optionAllows(w)?'✕ '+w.toUpperCase()+' — неприличните думи са изключени.':'✕ '+w.toUpperCase()+' — не е в речника.';$('dictResult').classList.toggle('ok',wordOK(w));$('dictResult').style.color=wordOK(w)?(document.body.classList.contains('dark')?'#8fdbb5':'var(--green)'):(document.body.classList.contains('dark')?'#ff9790':'#b34333');void lookupMeaning(w)};
 $('dictEditBtn').onclick=()=>{$('addWords').value=[...allowed].sort().join('\n');$('banWords').value=[...banned].sort().join('\n');$('dictDialog').showModal()};
 $('saveDict').onclick=()=>{const parse=s=>new Set(s.split(/\s+/).map(norm).filter(validFormat));allowed=parse($('addWords').value);banned=parse($('banWords').value);dictRevision++;const ok=storageSet(CUSTOM,{allow:[...allowed],ban:[...banned]});$('dictDialog').close();$('dictResult').textContent=ok?'Корекциите са запазени.':'Корекциите са само за текущата сесия.';};
 document.addEventListener('keydown',e=>{if(!canAct()||document.querySelector('dialog[open]')||['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.key==='Escape'){clearSelection();notice('');render()}});
 function applyLook(tilted){$('boardFrame').classList.toggle('tilted',tilted);$('tiltSetup').checked=tilted;$('tiltMenu').checked=tilted;storageSet('slovo.look.v1',{tilted})}
 $('tiltSetup').onchange=()=>applyLook($('tiltSetup').checked);$('tiltMenu').onchange=()=>applyLook($('tiltMenu').checked);
 applyLook(storageGet('slovo.look.v1')?.tilted!==false);
-function applyTheme(dark){document.body.classList.toggle('dark',dark);buttonLabel('themeBtn',dark?'Светъл режим':'Тъмен режим');$('themeBtn').innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>';$('themeBtn').setAttribute('aria-pressed',String(dark));storageSet('slovo.theme.v1',{dark});if($('dictResult').textContent&&$('dictInput').value){const ok=wordOK(norm($('dictInput').value));$('dictResult').style.color=ok?(dark?'#8fdbb5':'var(--green)'):(dark?'#ff9790':'#b34333')}}
+function applyTheme(dark){document.body.classList.toggle('dark',dark);const theme=document.querySelector('meta[name=theme-color]');if(theme)theme.content=dark?'#171d21':'#f4f3ec';buttonLabel('themeBtn',dark?'Светъл режим':'Тъмен режим');$('themeBtn').innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>';$('themeBtn').setAttribute('aria-pressed',String(dark));storageSet('slovo.theme.v1',{dark});if($('dictResult').textContent&&$('dictInput').value){const ok=wordOK(norm($('dictInput').value));$('dictResult').style.color=ok?(dark?'#8fdbb5':'var(--green)'):(dark?'#ff9790':'#b34333')}}
 $('themeBtn').onclick=()=>applyTheme(!document.body.classList.contains('dark'));
 applyTheme(storageGet('slovo.theme.v1')?.dark!==false);
 setupPlayers();buildBoard();updateContinue();netSetupUI();
