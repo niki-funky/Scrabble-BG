@@ -31,6 +31,11 @@
 Изтеглете файла `Slovo.html` и го отворете в предпочитания от вас
 уеб браузър. Не е необходима инсталация или сървър.
 
+## Как да инсталирате
+
+Отворете линка https://niki-funky.github.io/Scrabble-BG/ в уеб браузър и 
+инсталирайте на телефон или лаптоп.
+
 ## Изглед на играта
 
 <img width="959" height="539" alt="Изглед на Scrabble-BG" src="https://github.com/user-attachments/assets/2e7cc8c6-ee4c-447f-bcc7-363614d4bc7e" />
