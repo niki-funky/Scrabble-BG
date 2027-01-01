@@ -1,4 +1,4 @@
-const CACHE='slovo-1.39';
+const CACHE='slovo-1.40';
 const FILES=['./','./index.html','./dictionary.txt.gz','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const OPTIONAL=['./meanings.json.gz'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await Promise.allSettled(OPTIONAL.map(f=>cache.add(f)))})()));
