@@ -36,3 +36,7 @@ Open link https://niki-funky.github.io/Scrabble-BG/ in web browser and install o
 ## Screenshot
 
 <img width="959" height="539" alt="Scrabble-BG gameplay" src="https://github.com/user-attachments/assets/2e7cc8c6-ee4c-447f-bcc7-363614d4bc7e" />
+
+
+<img width="949" height="539" alt="image" src="https://github.com/user-attachments/assets/74450954-c715-44bc-9bcf-e82efc39ff5a" />
+
