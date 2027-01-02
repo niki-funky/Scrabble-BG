@@ -411,6 +411,11 @@ body.in-game .rack-wrap{padding-bottom:3px}
 body.in-game .status-row{height:28px;display:grid;place-items:center;min-width:0;margin:4px 0 0}
 body.in-game .rack-wrap .status,body.in-game .connection-status{position:static;transform:none;width:100%;max-width:100%;min-height:0;margin:0;padding:0 3px;border:0;box-shadow:none;background:transparent;line-height:1.15;font-size:12px;font-weight:650;text-align:center;max-height:28px;overflow:auto;overflow-wrap:anywhere;pointer-events:auto}
 body.in-game .status-row.disconnected #status,body.in-game .status-row.recovered #status{display:none}
+/* Chat uses the existing row only when no game or network status is present. */
+body.in-game .status-row.chat-preview #status:empty{display:none}
+body.in-game .status-row.disconnected #chatStatus,body.in-game .status-row.recovered #chatStatus,body.in-game #status:not(:empty)~#chatStatus{display:none!important}
+body.in-game .board-frame #chatStatus{max-width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#173c42}
+body.in-game.dark .board-frame #chatStatus{color:#c6eef4}
 .connection-status{color:var(--green)}.connection-status.err{color:#b34333}
 body.dark .connection-status{color:#8fdbb5}body.dark .connection-status.err{color:#ff9790}
 body.in-game .board-stage .board-frame.tilted{top:48%;width:min(86cqw,calc(100cqw - 135px),calc(100cqh * 1.07 - 14px))}
@@ -574,7 +579,7 @@ body.dark #meaningDialog .meaning-lemma{color:#8fdbb5}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="logo" title="Слово">С</span><span class="brand-name">Слово</span></div><div class="head-actions"><button id="themeBtn" class="" title="Тъмен режим" aria-label="Тъмен режим" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></button><button id="rulesBtn" class="" title="Правила" aria-label="Правила" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-1 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></svg></button><button id="menuBtn" class="hidden" title="Меню" aria-label="Меню" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><span class="game-version" title="Версия на играта" aria-label="Версия 1.40">v1.40</span></header>
+<header><div class="brand"><span class="logo" title="Слово">С</span><span class="brand-name">Слово</span></div><div class="head-actions"><button id="themeBtn" class="" title="Тъмен режим" aria-label="Тъмен режим" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></button><button id="rulesBtn" class="" title="Правила" aria-label="Правила" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-1 9-1V4c-3-1-6-1-9 1zM12 5v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></svg></button><button id="menuBtn" class="hidden" title="Меню" aria-label="Меню" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><span class="game-version" title="Версия на играта" aria-label="Версия 1.46">v1.46</span></header>
 <main>
 <section id="setup" class="setup panel">
 <h1>Нова игра</h1><p>Нареждайте български думи, свързвайте буквите и събирайте точки.</p>
@@ -594,7 +599,7 @@ body.dark #meaningDialog .meaning-lemma{color:#8fdbb5}
 <section id="game" class="game hidden">
 <div class="play-area">
 <div class="board-top"><div class="turn" id="turnLabel">Ход</div><div class="counter"><span id="timer" class="timer"></span></div><button id="mobileMenu" class="mobile-menu-toggle" title="Меню" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
-<div class="board-stage"><div id="boardFrame" class="board-frame tilted"><div id="board" class="board" aria-label="Игрално поле"></div><div id="statusRow" class="status-row"><div id="status" class="status" role="status"></div><div id="connectionStatus" class="connection-status hidden" role="status" aria-live="polite"></div></div></div>
+<div class="board-stage"><div id="boardFrame" class="board-frame tilted"><div id="board" class="board" aria-label="Игрално поле"></div><div id="statusRow" class="status-row"><div id="status" class="status" role="status"></div><div id="chatStatus" class="connection-status hidden" aria-hidden="true"></div><div id="connectionStatus" class="connection-status hidden" role="status" aria-live="polite"></div></div></div>
 <div class="board-legend"><h2>Бонус полета</h2><div class="legend"><span><b style="background:#d3e6ee"></b>2× буква</span><span><b style="background:#9dc5d8"></b>3× буква</span><span><b style="background:#f4dbca"></b>2× дума</span><span><b style="background:#dba7a0"></b>3× дума</span><span>★ Начало</span></div></div><div class="board-bag"><div class="bag-illustration"><div id="bagCount" class="bag-number"></div></div><div class="bag-caption">Оставащи плочки</div><div id="bagJokers" class="bag-jokers"></div></div></div>
 <div class="rack-wrap"><div class="play-controls"><div class="mini-commands"><button id="undoBtn" class="" title="Прибери буквите" aria-label="Прибери буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12h-2"/></svg></button><button id="shuffleBtn" class="" title="Разбъркай буквите" aria-label="Разбъркай буквите" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3M17 14l4 4-4 4M3 18h3c5 0 7-12 12-12h3M17 2l4 4-4 4"/></svg></button><button id="exchangeBtn" class="" title="Размени букви" aria-label="Размени букви" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></button></div><button id="passBtn" class="physical red" title="Пропусни ход" aria-label="Пропусни ход" >→</button><div id="rack" class="rack" aria-label="Твоите букви"></div><button id="playBtn" class="primary physical green" title="Постави дума" aria-label="Постави дума" >✓</button><button id="hintBtn" type="button" class="physical amber hidden" title="Подсказка" aria-label="Подсказка" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7l-.5 1h-7z"/></svg><span id="hintCount" class="hint-count">0</span></button></div></div>
 </div>
@@ -625,7 +630,7 @@ body.dark #meaningDialog .meaning-lemma{color:#8fdbb5}
 </ul>
 <h3>Речник</h3>
 <ul>
-<li>Думи и словоформи от 2 до 15 букви. По правило без собствени имена, съкращения, тирета и апострофи. Проверяват се всички нови и удължени думи, включително пресичащите.</li>
+<li>Думи и словоформи от 2 до 15 букви. Без собствени имена (освен ако имат и нарицателно значение), съкращения, тирета и апострофи. В разширения режим се допускат и изрично включените съставни части на сложни думи. Проверяват се всички нови и удължени думи, включително пресичащите.</li>
 <li>Стандартен: обичайни думи. Разширен: допълнителни, редки, диалектни и остарели форми. Броят на словоформите се показва при избор на режим. Речникът не е официален турнирен.</li>
 <li>„Неприлични думи“ е изключено по подразбиране и важи и за компютъра. „Корекции“ добавя или забранява думи и запазва промените локално. Общата проверка може да се изключи, но филтърът за неприлични думи остава.</li>
 <li>В „Проверка на дума“ напиши дума и натисни Enter или „Провери“. Ако има тълкуване, се показва откъс; щракни върху него за пълната статия, включително за основната форма на думата. Тълкуването е отделно от допустимостта за игра и работи офлайн, когато данните са налични.</li>
@@ -663,7 +668,7 @@ body.dark #meaningDialog .meaning-lemma{color:#8fdbb5}
 <li>При празна торба и липса на възможни ходове натиснете „Приключи играта“ по общо съгласие (онлайн — от домакина). Всеки губи стойността на своите останали плочки, без бонус.</li>
 <li>Печели най-високият краен резултат. При равенство мястото е поделено. След края се показва класиране на почетна стълбичка.</li>
 </ul>
-<h3>Онлайн игра</h3><ul><li>Играч 1 е домакинът. Той избира играчите и настройките и изпраща отделна покана на всеки гост. Гостът поставя поканата и връща отговора. Домакинът поставя отговора и стартира, когато всички са свързани.</li><li>Ходовете, торбата, точките и часовникът се управляват от домакина. При прекъсване играта изчаква; използвайте „Връзка“ за нова покана. Не затваряйте играта на домакина. При прекъсване статусът под дъската показва пауза. Онлайн играта не заменя локалния запис. Чатът е общ за участниците и пази последните 100 съобщения само в текущата сесия; при прекъсване изпращането е спряно.</li><li>Няма сървър за играта. Използва се WebRTC и публичен STUN; при някои мрежи директното свързване може да не е възможно. Корекциите на домакина важат за всички. Дръжте приложението на домакина отворено и екрана активен; при поддръжка играта предотвратява автоматичното му заспиване.</li></ul>
+<h3>Онлайн игра</h3><ul><li>Играч 1 е домакинът. Той избира играчите и настройките и изпраща отделна покана на всеки гост. Гостът поставя поканата и връща отговора. Домакинът поставя отговора и стартира, когато всички са свързани.</li><li>Ходовете, торбата, точките и часовникът се управляват от домакина. При прекъсване играта изчаква; използвайте „Връзка“ за нова покана. Не затваряйте играта на домакина. При прекъсване статусът под дъската показва пауза. Онлайн играта не заменя локалния запис. Чатът е общ за участниците и пази последните 100 съобщения само в текущата сесия; при прекъсване изпращането е спряно. При ново съобщение от друг играч се чува тих звук (може да се изключи от менюто) и при свободен статус се показва съобщението под дъската за до 5 секунди. Всички игрови известия го заменят веднага.</li><li>Няма сървър за играта. Използва се WebRTC и публичен STUN; при някои мрежи директното свързване може да не е възможно. Корекциите на домакина важат за всички. Дръжте приложението на домакина отворено и екрана активен; при поддръжка играта предотвратява автоматичното му заспиване.</li></ul>
 <h3>Запазване и настройки</h3>
 <ul><li>Завършените локални ходове, настройките на играта и подсказките се запазват автоматично в същия браузър. „Продължи запазена игра“ възстановява незавършена игра, ако браузърът позволява съхранение.</li>
 <li>Локалната игра работи без интернет; инсталираната уеб версия — след първоначално зареждане и кеширане. За онлайн игра е необходима мрежова връзка.</li>
@@ -671,8 +676,8 @@ body.dark #meaningDialog .meaning-lemma{color:#8fdbb5}
 <div class="buttons"><button onclick="this.closest('dialog').close()" class="primary">Разбрах</button></div>
 </dialog>
 <dialog id="blankDialog"><h2>Избери буква за жокера</h2><div id="alphabet" class="alphabet"></div><div class="buttons"><button onclick="this.closest('dialog').close()">Отказ</button></div></dialog>
-<dialog id="menuDialog"><h2>Меню</h2><div class="mobile-menu-actions"><button id="mobileTheme">Светъл / тъмен режим</button><button id="mobileRules">Правила</button></div><p>Играта се запазва автоматично на този браузър, ако той позволява локално съхранение.</p><label class="checkrow"><input id="tiltMenu" type="checkbox" checked> Леко наклонена дъска</label><label class="checkrow"><input id="timerSoundMenu" type="checkbox" checked> Тих звук при изтичащо време</label><div class="buttons"><button id="backSetup">Начален екран</button><button onclick="this.closest('dialog').close()" class="primary">Продължи</button></div><div class="game-version" style="margin-top:12px;text-align:right">v1.40</div></dialog>
-<dialog id="meaningDialog"><h2 id="meaningTitle">Тълкуване</h2><div id="meaningArticles"></div><p class="meaning-source">Източник: Речко · <a href="https://github.com/dnaeon/bg-dict-stardict" target="_blank" rel="noopener noreferrer">BG Dict StarDict v1.0.0</a>. Тълкуването не определя допустимостта на думата в избрания режим.</p><div class="buttons"><button class="primary" type="button" id="meaningClose">Затвори</button></div></dialog>
+<dialog id="menuDialog"><h2>Меню</h2><div class="mobile-menu-actions"><button id="mobileTheme">Светъл / тъмен режим</button><button id="mobileRules">Правила</button></div><p>Играта се запазва автоматично на този браузър, ако той позволява локално съхранение.</p><label class="checkrow"><input id="tiltMenu" type="checkbox" checked> Леко наклонена дъска</label><label class="checkrow"><input id="timerSoundMenu" type="checkbox" checked> Тих звук при изтичащо време</label><label class="checkrow"><input id="chatSoundMenu" type="checkbox" checked> Тих звук при ново съобщение в чата</label><div class="buttons"><button id="backSetup">Начален екран</button><button onclick="this.closest('dialog').close()" class="primary">Продължи</button></div><div class="game-version" style="margin-top:12px;text-align:right">v1.46</div></dialog>
+<dialog id="meaningDialog"><h2 id="meaningTitle">Тълкуване</h2><div id="meaningArticles"></div><p class="meaning-source">Източник: Речко · <a href="https://github.com/dnaeon/bg-dict-stardict" target="_blank" rel="noopener noreferrer">BG Dict StarDict v1.0.0</a> · Самостоятелно съставени архитектурни тълкувания · Предоставени списъци с думи и тълкувания. Тълкуването не определя допустимостта на думата в избрания режим.</p><div class="buttons"><button class="primary" type="button" id="meaningClose">Затвори</button></div></dialog>
 <dialog id="dictDialog"><h2>Лични корекции</h2><p>Въведи по една дума на ред. Промените остават на този браузър и не променят оригиналния речник.</p><div class="field"><label>Допълнително разрешени думи</label><textarea id="addWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="field" style="margin-top:12px"><label>Забранени думи</label><textarea id="banWords" rows="4" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit"></textarea></div><div class="buttons"><button onclick="this.closest('dialog').close()">Отказ</button><button id="saveDict" class="primary">Запази</button></div></dialog>
 <dialog id="endDialog"><h2>Крайно класиране</h2><p id="finalWinner"></p><div id="finalScores" class="podium" aria-label="Почетна стълбичка"></div><div class="podium-base"></div><div class="buttons"><button id="newGame" class="primary">Нова игра</button><button onclick="this.closest('dialog').close()">Затвори</button></div></dialog>
 <dialog id="netDialog"><h2>Онлайн игра</h2><p id="netMessage" role="status" aria-live="polite"></p><div id="netSeats"></div>
@@ -1937,8 +1942,9 @@ const LETTERS={а:[9,1],б:[3,2],в:[4,2],г:[3,3],д:[4,2],е:[8,1],ж:[2,4],з
 const BAG_TOTAL=Object.values(LETTERS).reduce((sum,[n])=>sum+n,0);
 const SAVE='slovo.game.v2', CUSTOM='slovo.dict.v1', MODE_PREF='slovo.dict.mode.v1'; let lex=[],dict=new Set(),allowed=new Set(),banned=new Set(),state=null,pending=new Map(),selected=null,exchangeMode=false,exchangeIds=new Set(),privacy=false,epoch=0,timerHandle=null,lastNotice='',loaded=false,serial=0;
 // Manual signaling; one reliable encrypted data channel per remote seat.
-const NET_PROTOCOL='SLOVO-1.39', NET_STUN=[{urls:'stun:stun.l.google.com:19302'}];
-let net=null,netWake=null,netWakePending=false;
+const NET_PROTOCOL='SLOVO-1.44', NET_STUN=[{urls:'stun:stun.l.google.com:19302'}];
+let net=null,netWake=null,netWakePending=false,chatPreviewTimer=null;
+const CHAT_PREVIEW_MS=5000;
 async function netKeepAwake(){if(!net?.started||state?.finished||document.hidden||!navigator.wakeLock||netWake||netWakePending)return;netWakePending=true;try{const lock=await navigator.wakeLock.request('screen');if(!net?.started||state?.finished||document.hidden){await lock.release();return}netWake=lock;lock.addEventListener('release',()=>{if(netWake===lock)netWake=null})}catch{}finally{netWakePending=false}}
 function netReleaseAwake(){const lock=netWake;netWake=null;lock?.release().catch(()=>{})}
 document.addEventListener('visibilitychange',netKeepAwake);
@@ -1956,17 +1962,30 @@ function netStatusGame(ready){
  net.displayReady=ready;const recovered=ready&&Date.now()<(net.recoveredUntil||0);
  row.classList.toggle('disconnected',!ready);row.classList.toggle('recovered',recovered);el.classList.toggle('hidden',ready&&!recovered);el.classList.toggle('err',!ready);
  const msg=!ready?'Връзката е прекъсната · играта е на пауза.':recovered?'Връзката е възстановена.':'';
+ if(msg&&chatPreviewTimer!==null)clearChatPreview();
  if(el.textContent!==msg){el.textContent=msg;el.title=msg;}
+}
+function clearChatPreview(){
+ clearTimeout(chatPreviewTimer);chatPreviewTimer=null;
+ $('statusRow').classList.remove('chat-preview');const el=$('chatStatus');el.classList.add('hidden');el.textContent='';el.title='';
+}
+function showChatPreview(m){
+ if(!net?.started||!state||!m||$('status').textContent.trim()||!$('connectionStatus').classList.contains('hidden'))return;
+ clearTimeout(chatPreviewTimer);
+ const msg=(state.players[m.seat]?.name||'Играч')+': '+m.text.replace(/\s+/g,' ').trim();
+ const el=$('chatStatus');el.textContent=msg;el.title=msg;el.classList.remove('hidden');$('statusRow').classList.add('chat-preview');
+ chatPreviewTimer=setTimeout(clearChatPreview,CHAT_PREVIEW_MS);
 }
 function chatSet(rows,force=false){
  if(!net||!Array.isArray(rows))return;
  const prev=net.chat||[],ids=new Set(prev.map(m=>m.id));
  net.chat=rows.filter(m=>m&&Number.isSafeInteger(m.id)&&Number.isInteger(m.seat)&&state?.players[m.seat]&&!state.players[m.seat].bot&&typeof m.text==='string'&&m.text.trim()).slice(-100).map(m=>({id:m.id,seat:m.seat,text:m.text.slice(0,300)}));
  const panel=$('chatPanel').getBoundingClientRect(),scroll=$('detailsScroll').getBoundingClientRect();const reading=!$('chatPanel').classList.contains('hidden')&&panel.top>=scroll.top-2&&panel.bottom<=scroll.bottom+2;
+ const incoming=force?[]:net.chat.filter(m=>!ids.has(m.id)&&m.seat!==net.seat);
  if(reading)net.unread=0;
- else if(!force&&!prev.length&&net.chat.length)net.unread=(net.unread||0)+net.chat.filter(m=>m.seat!==net.seat).length;
- else if(!force)net.unread=(net.unread||0)+net.chat.filter(m=>!ids.has(m.id)&&m.seat!==net.seat).length;
+ else if(incoming.length)net.unread=(net.unread||0)+incoming.length;
  chatRender();
+ if(incoming.length){showChatPreview(incoming.at(-1));playChatCue()}
 }
 function chatRender(){
  if(!net?.started||!state)return;const log=$('chatLog'),rows=net.chat||[],atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<20,scroll=log.scrollTop;
@@ -1983,7 +2002,7 @@ function chatHost(seat,value){if(net?.role!=='host'||!net.started||!state?.playe
 function chatUI(ready){
  const first=$('chatPanel').classList.contains('hidden');$('chatPanel').classList.remove('hidden');$('chatJump').classList.remove('hidden');$('chatInput').disabled=!ready;$('chatSend').disabled=!ready;if(first)chatRender();
 }
-function chatReset(){$('chatPanel').classList.add('hidden');$('chatJump').classList.add('hidden');$('chatInput').value='';$('chatLog').replaceChildren();delete $('chatLog').dataset.signature;$('chatJump').textContent='Чат';$('statusRow').classList.remove('disconnected','recovered');$('connectionStatus').classList.add('hidden')}
+function chatReset(){clearChatPreview();$('chatPanel').classList.add('hidden');$('chatJump').classList.add('hidden');$('chatInput').value='';$('chatLog').replaceChildren();delete $('chatLog').dataset.signature;$('chatJump').textContent='Чат';$('statusRow').classList.remove('disconnected','recovered');$('connectionStatus').classList.add('hidden')}
 function netSnapshot(){if(net?.role!=='host'||!net.started||!state)return;net.rev++;netBroadcast({type:'state',rev:net.rev,state,ready:netReady(),allow:[...allowed],ban:[...banned],chat:net.chat||[]})}
 function netUpdate(){if(!net)return;
  if(net.role==='host'){
@@ -2115,7 +2134,7 @@ function evaluate(placements,check=true){if(!placements.size)return {error:'По
  if(placements.size===RACK)score+=50;return {words,score,lines};}
 function fill(p){while(p.rack.length<RACK&&state.bag.length)p.rack.push(state.bag.pop())}
 function player(){return state.players[state.turn]}
-function notice(msg,err=false){lastNotice=msg;$('status').textContent=msg;$('status').title=msg;$('status').classList.toggle('err',err)}
+function notice(msg,err=false){if(msg&&chatPreviewTimer!==null)clearChatPreview();lastNotice=msg;$('status').textContent=msg;$('status').title=msg;$('status').classList.toggle('err',err)}
 function clearSelection(){pending.clear();selected=null;manualTarget=-1;exchangeMode=false;exchangeIds.clear()}
 function save(){if(!state)return;if(net){if(net.role==='host')netSnapshot();netUpdate();return;}const ok=storageSet(SAVE,state);$('bagInfo').textContent=(ok?'Автоматично запазване · офлайн':'Локалното запазване е недостъпно в този браузър.')}
 function history(action,score=0,words=[],lines=[]){
@@ -2290,9 +2309,9 @@ function render(){
  }
 }
 // A brief, low-volume notification generated locally, without loading sound files.
-let timerSoundEnabled=storageGet('slovo.sound.v1')?.enabled!==false,timerAudio=null;
+let timerSoundEnabled=storageGet('slovo.sound.v1')?.enabled!==false,chatSoundEnabled=storageGet('slovo.chat.sound.v1')?.enabled!==false,timerAudio=null;
 function unlockTimerAudio(){
- if(!timerSoundEnabled||!(state?.seconds||Number($('seconds').value)))return;
+ if(!chatSoundEnabled&&(!timerSoundEnabled||!(state?.seconds||Number($('seconds').value))))return;
  try{
   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
   if(!timerAudio||timerAudio.state==='closed')timerAudio=new Audio();
@@ -2309,6 +2328,24 @@ function playTimerCue(n){
   osc.connect(gain);gain.connect(timerAudio.destination);osc.onended=()=>{osc.disconnect();gain.disconnect()};osc.start(now);osc.stop(now+.14);
  }catch(_){}
 }
+// Distinct short two-note cue; reuse the unlocked local audio context, also in games without a time limit.
+function playChatCue(){
+ if(!chatSoundEnabled||!timerAudio||timerAudio.state!=='running')return;
+ try{
+  const base=timerAudio.currentTime;
+  for(const [offset,freq] of [[0,740],[.115,988]]){
+   const now=base+offset,osc=timerAudio.createOscillator(),gain=timerAudio.createGain();
+   osc.type='sine';osc.frequency.value=freq;
+   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.028,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.105);
+   osc.connect(gain);gain.connect(timerAudio.destination);osc.onended=()=>{osc.disconnect();gain.disconnect()};osc.start(now);osc.stop(now+.115);
+  }
+ }catch(_){}
+}
+$('chatSoundMenu').checked=chatSoundEnabled;
+$('chatSoundMenu').onchange=()=>{
+ chatSoundEnabled=$('chatSoundMenu').checked;storageSet('slovo.chat.sound.v1',{enabled:chatSoundEnabled});
+ if(chatSoundEnabled)unlockTimerAudio();
+};
 $('timerSoundMenu').checked=timerSoundEnabled;
 $('timerSoundMenu').onchange=()=>{
  timerSoundEnabled=$('timerSoundMenu').checked;storageSet('slovo.sound.v1',{enabled:timerSoundEnabled});
